@@ -1,0 +1,272 @@
+\subsection{A curve of genus eighty}\label{sec:curve}
+
+The preceding tests used only the rational residue parameters.
+We now include every geometric parameter of the same line at
+$233$. This both explains the appearance of quintics and
+determines what happens inside a disc when the reduction acquires
+a double point.
+
+\begin{proposition}\label{prop:curve}
+The thin three-spaces through the moving direction
+on $\ell$ form a degree-five cover of $\PP^1$ over
+$\mathbb Z_{233}$. Its source is a smooth proper curve over
+this ring. The generic and special fibres are geometrically
+connected of genus $80$, with geometric monodromy $S_5$ and
+$168$ simple branch points. Over $\mathbb F_{233}$ the branch
+points and the three simple sheets over each have the following
+Frobenius data. In the second row take Frobenius over the
+residue field of the indicated closed point.
+\begin{equation}\label{eq:branches}
+\begin{array}{c|cccc}
+ \text{degree of branch point}&11&13&27&117\\ \hline
+ \text{degrees of simple sheets}&1,2&3&1,2&1,1,1 .
+\end{array}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give the details for checking the branch locus, including
+how to remove factors introduced by the elimination. All the
+finite calculations in this proof are in \code{cover.py}.
+
+\smallskip
+\secmark{The bundles.}
+On the special fibre let $M$ be the eight by fourteen matrix
+of~\eqref{eq:pleading}, homogeneous of degree one in $T_0,T_1$.
+Its maximal minors have no common zero. Its kernel as a map
+$\mathcal O^{14}\to\mathcal O(1)^8$ is generated fibrewise
+by the marked column $x$, three other linear columns and
+two quadratic columns. In particular its quotient by the
+marked subbundle $\mathcal O(-1)$ is
+\[
+       H\simeq\bigoplus_{i=0}^4\mathcal O(-a_i),\qquad
+                 (a_i)=(1,1,1,2,2).
+\]
+The matrix $P$ of the six alternating forms from
+\eqref{eq:pluckerlinear} on $\bigwedge^2 H$ has column
+degrees $a_i+a_j$ and is surjective onto $\mathcal O^6$
+at every geometric point. Its kernel is $\mathcal O(-7)^4$.
+Thus we have a family of four-dimensional spaces of bivectors
+in which to impose~\eqref{eq:fiveplucker}.
+
+Here are reproducible linear checks for these splittings.
+Order coordinate coefficients in increasing powers of
+$T=T_0/T_1$. Solving for homogeneous kernel columns of $M$
+in degrees one and two gives dimensions four and ten.
+Start with $x$. In each degree scan the free-coordinate
+basis in order, appending a column if independent of the
+earlier columns and their monomial multiples in that degree.
+For $P$ solve for entries of degree $7-a_i-a_j$ in row
+$ij$ of a kernel column. There are $52$ unknown coefficients
+and $48$ equations, of full rank. Use the four free-coordinate
+basis columns in order and denote the resulting matrix by $B$.
+For $M$, its six kernel columns, $P$ and $B$ the gcd of
+maximal minors on the affine line is one, and the ranks at
+infinity are $8,6,6,4$. The minor degree bounds $8,8,24,20$
+suffice for interpolation. This verifies the bundle assertions
+without choosing a splitting in characteristic zero.
+
+\smallskip
+\secmark{Two determinants.}
+Write $b=Bt$ in homogeneous coordinates $t_0,\ldots,t_3$.
+The five quadrics in~\eqref{eq:fiveplucker}, ordered by their
+increasing four-tuples of indices, have coefficient degrees
+$7+a_i$ in the parameter, where $i$ is the omitted index.
+Form $20$ rows of cubic coefficients by multiplying these
+quadrics by each variable in turn, in four blocks of five.
+Number rows and monomials from zero, using the monomial order
+of the previous calculation. Keep $15$ rows and append five
+rows for
+\[
+                  (X t_i-t_j)m
+\]
+with $m$ in a list of five quadratic monomials. Write $F$
+for the determinant of the resulting matrix, a polynomial in
+$X$ of degree at most five. Use both of the following choices.
+\[
+\begin{array}{c|c|c|rr}
+ (i,j)&\text{retained rows}&\text{quadratic indices}
+  &\deg_T [X^5]F&\deg_T\operatorname{disc}_X F\\ \hline
+ (0,1)&0,\ldots,13,15&5,\ldots,9&127&1016\\
+ (1,2)&4,6,\ldots,19&0,\ldots,4&125&1000
+\end{array}
+\]
+The degree bounds $127,125$ follow by summing the row degrees.
+Interpolate on consecutive residues starting at zero, and in
+$X$ use $0,\ldots,5$. The two leading coefficients in $X$
+are relatively prime in the parameter and nonzero at infinity
+after homogenization. For the monic gcd $\Delta$ of the two
+discriminants the results are
+\begin{align*}
+ \deg\Delta&=168,\qquad \gcd(\Delta,\Delta')=1,\\
+ \gcd(\Delta,[X^5]F)&=\gcd(\Delta,(\operatorname{disc}_X F)')=1
+                                  \qquad\text{for each choice}.
+\end{align*}
+As checks on the normalization the first five coefficients
+of $\Delta$ starting with the constant are $176,105,158,52,157$,
+and the last five in ascending order are $9,181,168,86,1$.
+Frobenius gcds yield the four irreducible factor degrees in
+\eqref{eq:branches}. In each residue field divide the monic
+quintic by the square of its monic gcd with its $X$-derivative.
+This gcd is linear. The number of roots of the remaining
+separable cubic is $1,0,1,3$ in order, verified for both
+determinants. This gives the second row of~\eqref{eq:branches}.
+
+\smallskip
+\secmark{Finiteness and flatness.}
+Where a leading coefficient is a unit, all cubics are spanned
+by the selected ideal cubics and the five multiples $t_i m$.
+No point has $t_i=0$. On dehomogenizing, every function is
+spanned by the five indicated monomials since the degree of
+every cubic can be reduced. This proves finiteness on the
+special fibre. Intrinsically the incidence is cut out by
+six linear Pl\"ucker equations in the relative Grassmannian
+of planes in $H$, of relative dimension six over the parameter
+line. Each nonempty component thus has dimension at least one
+and finiteness gives equality. It is a local complete intersection,
+Cohen--Macaulay and flat over the line. The rank is five by
+any one of the simple fibres already checked.
+
+All this lifts over $\mathbb Z_{233}$. Indeed the rank
+conditions on $M$ and the marked subbundle hold everywhere
+by properness over the local base, giving a vector bundle $H$
+as the same quotient of a kernel. The incidence of planes
+in $H$ with the six specified rank conditions is projective.
+The image on the base of the closed locus of positive-dimensional
+fibres misses the closed point, hence is empty. The map to
+the parameter line is finite. The same dimension argument,
+now over the regular base of dimension two, gives a local
+complete intersection and flatness, with rank five. We use
+proper quasi-finiteness and miracle flatness in the forms
+of~\cite[Tags 02LS and 00R4]{Stacks}.
+
+\smallskip
+\secmark{Branching.}
+Return to a special-fibre chart with invertible leading
+coefficient. Since the algebra has rank five, the spanning
+monomials after dehomogenization are a basis. Eliminating
+the $15$ selected ideal cubics shows that the determinant
+divided by its leading coefficient is the characteristic
+polynomial of multiplication by $t_j/t_i$. The discriminant of
+this polynomial equals the trace discriminant of the algebra
+times the square of the determinant of the five power columns
+of $t_j/t_i$ in the given basis. This follows by changing
+basis in the trace matrix, or first on the generically
+separable locus by the Vandermonde determinant. The locus
+is nonempty by the nonzero discriminants.
+
+The two leading coefficients have no common zero. At a
+branch point both polynomial discriminants must vanish.
+For the chart where the leading coefficient might vanish
+one can see this directly as follows. If the cubic rows
+and the five chosen quadratic classes fail to have the
+necessary ranks, the entire determinant vanishes. Otherwise
+the binary determinant is a nonzero scalar times the
+determinant of multiplication by the corresponding linear
+form between the spaces of sections on the fibre in degrees
+two and three. It is a product of five linear factors over
+the algebraic closure, with multiplicities the local lengths.
+To justify the rank alternative, choose a chart with nonzero
+leading coefficient at this point. It shows that restriction
+of cubics onto the length-five fibre is surjective, with
+kernel of dimension $15$. Quadratics also restrict onto it,
+since the five monomials of the good chart give a basis.
+A dependence in either selected list therefore makes the
+other determinant identically zero. In all cases a nonreduced
+point forces both binary discriminants to vanish.
+
+Conversely every zero of $\Delta$ is simple in each
+discriminant and is away from both leading coefficients.
+The trace identity now gives a true branch point, with a
+power basis and discriminant valuation one. There are no
+zeros at infinity. The local factor at the double point
+is quadratic after an unramified extension and separation of
+the simple factors. Completing the square gives a square root
+of a local parameter times a unit. This proves smoothness
+and simple branching. Over $\mathbb Z_{233}$ the trace
+discriminant commutes with base change~\cite[Tag 0BVH]{Stacks}.
+Its divisor is finite \'etale of degree $168$ over the base
+by simplicity and properness. The source is smooth over the
+base by flatness, the smooth special fibre and properness.
+The generic branch points are again simple.
+
+\smallskip
+\secmark{The group.}
+In each characteristic the arithmetic monodromy contains
+a five-cycle and a transposition by the unramified fibres
+in~\eqref{eq:descentcounts}. In characteristic zero take
+Frobenius in the unramified specializations over $\mathbb Q_{233}$.
+The conjugates of the transposition by a five-cycle give
+edges of a connected graph, hence generate $S_5$. Geometric
+monodromy is normal and contains a transposition by inertia
+at a simple branch point. It too is $S_5$. In particular both
+fibres are geometrically connected. By Riemann--Hurwitz
+\cite[Tag 0C1B]{Stacks}, $2g-2=-10+168$, giving $g=80$.
+\end{proof}
+
+\subsection{An exact boundary criterion over every coefficient field}
+
+Let $L/\mathbb Q_{233}$ be finite with residue field of size
+$Q=233^f$. Write $S_L$ for the intersection of $\ell(L)$
+with the closure of the second superlevel for the extended
+linear system. Give the parameter line its
+$\operatorname{PGL}_2(\mathcal O_L)$-invariant probability.
+It gives each residue disc mass $1/(Q+1)$ and uses normalized
+additive Haar measure inside a disc. Let $N_f$ be the number
+of parameters over the residue field where the special cover
+in Proposition~\ref{prop:curve} has at least one \emph{simple}
+rational point in the fibre. This is a finite field count, with
+no lifting condition.
+
+\begin{corollary}\label{cor:branchmeasure}
+The relative boundary of $S_L$ in the parameter line has
+exactly thirteen points if $13\mid f$ and $39\nmid f$.
+Otherwise it is empty. Furthermore
+\begin{equation}\label{eq:branchmeasure}
+ \Pr(S_L)=\frac{N_f}{Q+1}
+   +\mathbf 1_{13\mid f,\ 39\nmid f}\frac{13}{2(Q+1)^2}
+   =\frac{19}{30}+O(Q^{-1/2}).
+\end{equation}
+These answers are independent of the ramification index of $L$.
+\end{corollary}
+\begin{proof}
+The parameter calculations in the proof of
+Proposition~\ref{prop:curve} and the eight rank-two tests on
+the marked two-space apply at every residue point. The same
+description by thin three-spaces therefore works over $L$.
+A simple rational point gives a lift throughout its disc.
+Away from the branch points the absence of such a point
+excludes every lift. At a branch point all three simple
+points can be nonrational only in the degree-$13$ row of
+\eqref{eq:branches}, and this happens over the stated fields
+of definition.
+
+In each of those thirteen discs the double factor separates
+from the cubic by Hensel's lemma. After completing the square
+the local problem is
+\[
+                       y^2=u(T),
+\]
+where $u$ has integral coefficients in a local power series
+coordinate, a simple zero in the disc and unit derivative
+there. Indeed at the closed point the special fibre has a
+rational double point. Its local degree-two algebra lifts as
+a factor over the completed base by lifting idempotents.
+A lift of a generator of the special algebra generates by
+Nakayama, and the discriminant cuts out the simple branch
+divisor. Thus $u$ maps the disc isometrically onto the
+maximal ideal. The squares there contain zero, and for
+nonzero elements require even valuation and a square leading
+unit. The only boundary point is zero and the relative mass is
+\[
+             \frac12(1-Q^{-1})\sum_{j\ge1} Q^{1-2j}
+                       =\frac1{2(Q+1)} .
+\]
+This gives the exact term. For the limit apply finite-field
+Chebotarev \cite[Theorem 3]{Ent} to the cover off the branch
+divisor. The geometric and arithmetic groups are both $S_5$.
+Of the $120$ permutations, $24$ five-cycles and $20$ products
+of a disjoint two-cycle and three-cycle have no fixed point.
+The finitely many branch parameters contribute $O(Q^{-1})$
+to the probability. This gives the last equality.
+\end{proof}

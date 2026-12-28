@@ -1,0 +1,163 @@
+\section{Which supports and degrees are possible?}\label{sec:sharp}
+
+The joint bound has a consequence even when neither individual
+bound is an equality. If $q=k(k+z)<s$, the slopes and the direction
+cannot both have their minimum transcendence degrees. The following
+construction determines the whole lower boundary after scalar
+extension.
+
+\begin{proposition}\label{prop:frontier}
+Let $E$ be algebraically closed of characteristic zero, $F$ a subfield,
+and $R\in E^{d\times d}$ a matrix with entries algebraically independent
+over $F$. Use the signed linear problem over $E$. Fix disjoint index
+sets $I,Z$ of sizes $s,z$ and an integer $k\ge1$. There is a minus
+direction of support exactly $I$, silent set exactly $Z$ and defect
+exactly $k-1$ if and only if $q=k(k+z)\le s$.
+
+More precisely, when $q\le s$, for each $a,b\ge0$ with $a+b=s-q$
+there is such a direction with
+\begin{equation}\label{eq:frontier}
+ \tau_F(\lambda)=q+b,\qquad \tau_F([x])=q-k+a,\qquad
+ \tau_F(\lambda,[x])=s+q-k .
+\end{equation}
+Every direction attaining this joint degree has $w=\max(k,z)$.
+\end{proposition}
+
+\noindent The necessity follows from~\eqref{eq:costs}. We prove
+sufficiency by constructing a matrix with a prescribed kernel and
+then passing to an arbitrary independent matrix. We give the
+construction in detail because an existence theorem for a diagonal
+completion alone would give little control over a vector in its
+kernel.
+
+\subsection{A polynomial change of parameters}
+
+We use the following elementary observation. For $n$ indeterminates
+$D=(D_1,\ldots,D_n)$ over $F$, suppose a tuple of polynomials has the
+form
+\begin{equation}\label{eq:change}
+          \Phi(D)=M_0+D+Q(D),
+\end{equation}
+where $M_0$ is constant and every monomial of $Q$ has degree at least
+two. Then the $n$ entries of $\Phi$ are algebraically independent.
+In fact for any nonzero polynomial $P$ translate by $M_0$. The
+nonzero homogeneous part of least degree in $P(M_0+D)$ is unchanged
+by substituting $D+Q(D)$ for $D$.
+
+Consequently $F(D)$ is algebraic over $F(\Phi)$. Given $n$
+independent entries in $E$, the isomorphism from $F(\Phi)$ sending
+$\Phi$ to those entries extends to an embedding of $F(D)$ into $E$,
+since $E$ is algebraically closed. Every nonzero rational function
+of $D$ stays nonzero under this embedding. We use this for the
+$(s+z)s$ entries of
+\[
+              M=\begin{pmatrix}R_{I,I}\\R_{Z,I}\end{pmatrix},
+\]
+extending the change by the identity in the other positions of $R$.
+
+\subsection{The linear terms}
+
+Reorder $I$ as a rectangle of $q$ positions $(j,i)$, with
+$1\le j\le k+z$, $1\le i\le k$, followed by two further sets
+$A,B$ of sizes $a,b$. For each $j$ call its $k$ positions a group.
+For each $i$ choose one pivot $(j_i,i)$ in the rectangle.
+Write $P$ for projection to the pivots in order of $i$. Let $U$ be
+the $s$ by $k$ matrix whose row at $(j,i)$ is the $i$th coordinate
+row $e_i$, and whose rows on $A,B$ are arbitrary coordinate rows. Thus $PU=1_k$ and $U\mathbf 1=\mathbf 1$.
+
+Construct a constant $(s+z)$ by $s$ matrix $N_0$. For each nonpivot
+position $c$ form the difference row
+\[
+              f_c=e_c-U_{c,*}P
+\]
+where $e_c$ is now a coordinate row of length $s$. Place $f_c$
+in row $c$ for $c\in A\cup B$. Assign the remaining $q-k$
+difference rows bijectively to all but one position in each group
+and to the $z$ bottom rows. This is possible because
+$(k+z)(k-1)+z=q-k$. In each group fill the one vacant row with
+minus the sum of the other rows in that group. For example one may
+take $j_i=i$, leave the pivot row vacant in each of the first $k$
+groups and leave the first row vacant in the other $z$ groups. Then $N_0 U=0$.
+When $k=1$ each group is a single zero row.
+
+Let $D$ be an $(s+z)$ by $s$ matrix of indeterminates. For a tuple
+$\lambda$ write $\Delta(\lambda)$ for the rectangular diagonal
+matrix with $z$ zero rows appended. Set
+\begin{equation}\label{eq:lambda}
+ \lambda_{j,i}=\sum_{\ell=1}^k(DU)_{(j,\ell),i},\qquad
+ \lambda_c=\begin{cases}
+      0& c\in A,\\
+      (DU)_{c,*}\mathbf 1&c\in B.
+ \end{cases}
+\end{equation}
+Put $T=D-\Delta(\lambda)$ and $V=TU$. The rows of $V$ sum to
+zero within each group. Each row of $V$ indexed by $B$ has coordinate
+sum zero.
+
+There is an $s$ by $k$ matrix $H$ of linear forms satisfying
+\begin{equation}\label{eq:firstorder}
+       PH=0,\qquad N_0H=-V,\qquad H_{c,*}\mathbf 1=0\quad(c\in B).
+\end{equation}
+Set the pivot rows to zero. If $f_c$ was put in row $r$, set
+$H_{c,*}=-V_{r,*}$. Then $f_cH=H_{c,*}$. The missing row in each
+group follows by summing, and on $B$ we have $r=c$.
+
+\subsection{The exact identity and the degree count}
+
+Put $Y=U+H$ and define
+\begin{equation}\label{eq:quadratic}
+               \Phi(D)=N_0+D-THP .
+\end{equation}
+The correction is quadratic and $PY=1_k$. Direct multiplication gives
+\begin{align*}
+     \big(\Phi(D)-\Delta(\lambda)\big)Y
+       &=(N_0+T)(U+H)-THPY\\
+       &=N_0H+TU=0 .
+\end{align*}
+Thus one quadratic term makes the first-order solution exact.
+Set $v=Y\mathbf 1$. Each coordinate of $v$ has constant term one.
+Its pivot coordinates and all coordinates indexed by $B$ are
+identically one.
+
+Apply~\eqref{eq:change} to send $\Phi(D)$ to $M$. The image of $v$
+still has full support. Extend it by zero outside $I$ to get $x$.
+On $I$ its slopes are precisely the images of~\eqref{eq:lambda},
+and the rows in $Z$ are silent. To justify the defect lower bound,
+first note that no additional row outside $I\cup Z$ can be silent.
+In the polynomial model its pairing with $v$ has nonzero linear
+part, the sum of the additional indeterminates in that row on the
+columns $I$. It remains nonzero after the embedding. Hence the
+solution space in~\eqref{eq:rect} contains
+the $k$ independent columns of $Y$.
+
+Write $k'=1+\delta(x)\ge k$. At most $s-a=q+b$ slopes can contribute
+to the transcendence degree. Since the $k+b$ marked coordinates of
+$v$ are one, the projective direction contributes at most
+$s-k-b=q-k+a$. Consequently~\eqref{eq:costs} gives
+\[
+ s+k'(k'+z-1)\ \le\ \tau_F(\lambda,[x])\
+ \le\ \tau_F(\lambda)+\tau_F([x])\ \le\ s+q-k .
+\]
+As $k\ge1$, the outer bounds force $k'=k$ and equality throughout.
+For any direction attaining the stated joint degree,
+Proposition~\ref{prop:both} forces $(w-z)(w-k)=0$. Since $w\ge k,z$,
+this gives the asserted wedge nullity and completes the proof of
+Proposition~\ref{prop:frontier}.
+
+\begin{corollary}\label{prop:geometric}
+In this signed problem for $d\ge1$,
+$\max_{[u:x]}\delta(u,x)=\lfloor\sqrt d\rfloor-1$.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{cor:square} and take $s=d$, $z=0$ and
+$k=\lfloor\sqrt d\rfloor$ in Proposition~\ref{prop:frontier}.
+\end{proof}
+
+The generic rank $d-\lfloor\sqrt d\rfloor$ for square matrices with
+missing diagonal was obtained by Bernstein, Blekherman and Sinn
+\cite[Proposition 5.7]{BBS}. Our argument keeps additional rows
+and tracks a marked kernel vector and the diagonal simultaneously.
+Over $\overline{\Q}_p$ it applies to the regulator in Theorem~\ref{thm:D}.
+Only a rational direction gives a $\Zp$-extension as in
+Section~\ref{sec:problem}. The two primes of the octic example
+in Section~\ref{sec:examples} illustrate the descent issue.

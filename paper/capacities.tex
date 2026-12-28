@@ -1,0 +1,485 @@
+\section{Local degrees and the exceptional strata}\label{sec:capacities}
+
+We now study exceptional directions within each support of
+Section~\ref{sec:places}. Concentrating many local degrees at
+just one place can make a stratum empty even though its expected
+dimension is positive.
+
+\subsection{The rank assumptions at an arbitrary prime}
+
+Let $T_0\colon\Qp^g\to\bigoplus_j E_j$ use the local trace
+functional in each split block and zero in nonsplit blocks.
+Suppose that
+\begin{equation}\label{eq:rankpartial}
+ \dim V^+=1,\qquad R T_0\text{ is invertible}.
+\end{equation}
+The first condition is the plus unit rank $d-1$, by
+\eqref{eq:cft}. Indeed the valuation vectors of $p$-units span
+after tensoring with $\Q$, so the valuation coordinates are
+determined uniquely once the unit functionals kill the ordinary
+units. The cyclotomic character has the local trace functional
+and valuation coordinate zero at every place by the norm identity.
+At a nonsplit place this means trace from the full local field.
+
+\begin{lemma}\label{lem:partial}
+Under~\eqref{eq:rankpartial} a direction with a nonzero cyclotomic
+component has wedge nullity one. For a pure minus vector $x$ the
+whole fibre is the solution space of~\eqref{eq:act}--\eqref{eq:off}.
+With just the first rank condition, the defect of the cyclotomic
+line is the nullity of $RT_0$.
+\end{lemma}
+\begin{proof}
+Write a vector with nonzero cyclotomic component as $(a,x)$.
+Given a member of its wedge kernel, subtract a multiple of the
+vector to leave a minus member $y$. At each nonsplit place the
+even part of the original restriction is nonzero, so the odd
+restriction of $y$ vanishes. At a split place, after identifying
+the two completions and changing one sign, the same local vector
+$(y_i,R_i y)$ has zero wedge with each of
+$(a\operatorname{Tr}_i\pm x_i,\pm R_i x)$. Adding the two
+equations gives $y_i\in\Qp\operatorname{Tr}_i$ and $R_i y=0$.
+Together with nonsplit vanishing this gives $y\in T_0\ker(RT_0)$.
+For $x=0$ these conditions suffice even for the exact fibre.
+Under both ranks, $y=0$. Symmetry of wedge vanishing then excludes
+a member with nonzero cyclotomic component from the wedge kernel
+of a pure minus direction. The fibre calculation in the proof of
+Proposition~\ref{prop:generic} gives the result.
+\end{proof}
+
+For the next step use the following larger domain in
+\cite[Theorem~1.1]{LG}.
+
+\medskip
+\noindent\textbf{Hypothesis $\mathrm{Log}_{\Cp}$.}
+For a fixed embedding of $\overline{\Q}$ in $\Cp$, the normalized
+logarithms of any finite list of nonzero algebraic numbers are
+algebraically independent over $\overline{\Q}$ whenever they are
+linearly independent over $\Q$.
+\medskip
+
+Here the arguments need not belong to $\Qp$. Let $N$ be the
+normal closure, with fixed embedding $\iota\colon N\to\Cp$. Take
+$E$ to be the algebraic closure inside $\Cp$ of the field generated
+over $\Q$ by the $\log_p\iota(u)$ for $u\in\OO_N^\times$. Use the
+countable field $F=E\cap\Qp$. Choose bases of the local logarithm
+spaces consisting of algebraic elements, and the corresponding
+dual bases. This is possible since global elements span the
+completions and we can project to the minus part at a nonsplit
+place. The transcendence degrees below are unchanged by any such
+change of basis, whose transition entries are algebraic by the
+embedding matrices.
+
+\begin{proposition}\label{prop:partialind}
+Under $\mathrm{Log}_{\Cp}$, conditions~\eqref{eq:rankpartial} hold for
+every CM field. If the signed representation on the differences
+of conjugate embeddings is absolutely irreducible, the $gd$
+entries of $R$ in~\eqref{eq:blocks} are algebraically independent
+over $E$. In particular they are independent over $F$.
+\end{proposition}
+\begin{proof}
+For the first rank use Lemma~\ref{lem:plus} with all $d$
+embeddings into $\Cp$. Injectivity on units modulo torsion follows
+from the local argument in Lemma~\ref{lem:localtypes}. The same
+real specialization and $\mathrm{Log}_{\Cp}$ give rank $d-1$
+over $\Cp$. Changing from the $d$ embeddings to bases of the
+completions uses invertible matrices by separability. Hence the
+rank over $\Qp$ is also $d-1$.
+
+Select embeddings $\tau_a\colon K\to N$, one per conjugate pair,
+using at a split block all $e_j$ embeddings inducing $v_j$ under
+$\iota$. At a nonsplit block the $2e_j$ embeddings come in pairs
+within that block. Let $P$ be the $g$ by $d$ matrix of indicators
+of the split blocks in these columns. Write $b_i$ for the absolute
+ramification index at $v_i$, and let
+\[
+             L_{ia}=h_i^{-1}\log_p\iota\tau_a(q_i).
+\]
+On evaluating by $v_\sigma=v_p\circ\iota\sigma$ for $\sigma\in
+\Gal(N/\Q)$, $v_p(p)=1$, we have
+\begin{equation}\label{eq:partialval}
+ \big(h_i^{-1}v_\sigma(\tau_a(q_i))\big)_{ia}
+       =\diag(b_i^{-1})P\rho(\sigma).
+\end{equation}
+Indeed the sign records whether the embedding at the selected
+split place has been interchanged with its conjugate. The
+normalization of the valuation accounts for $b_i$.
+
+Any rational relation among the entries of $L$ and a finite basis
+of ordinary unit logarithms gives, after clearing denominators,
+a product with a power equal to a power of $p$. All its valuations
+above $p$ are constant. Replacing $\sigma$ by $c\sigma$ reverses
+the signs in~\eqref{eq:partialval} and all unit valuations vanish.
+Thus the constant is zero. Each valuation array, with zero
+entries for the ordinary units, satisfies every such rational
+relation. Choose a basis of the rational span of all the listed
+logarithms. By $\mathrm{Log}_{\Cp}$ any polynomial with algebraic
+coefficients vanishing on the list must vanish identically on
+the common kernel of its rational linear relations. In particular
+one may specialize $L$ to any array in~\eqref{eq:partialval}.
+
+The trace matrix $RT_0$ equals $LP^\top$. At the identity
+valuation it specializes to the invertible diagonal with entries
+$e_i/b_i$. This proves the second rank, including the empty case.
+If the signed action is absolutely irreducible, its span is the
+full matrix algebra by~\eqref{eq:decomp}. Since $P$ has full row
+rank, the valuation arrays span all $g$ by $d$ matrices. The
+entries of $L$ are therefore rationally independent together
+with any rational basis of the ordinary unit logarithms.
+Hypothesis $\mathrm{Log}_{\Cp}$ gives independence over $E$.
+
+Finally $L$ is obtained from $R$ by an invertible algebraic
+column operation. At a split place use the embedding matrix of
+the local basis. At a nonsplit place the matrix of all embeddings
+identifies the minus space after scalar extension with the space
+of lists opposite in each pair. Keeping one coordinate per pair
+is an isomorphism there. This gives the required square matrix
+after including the factor in~\eqref{eq:blocks}. Independence is
+preserved.
+\end{proof}
+
+Thus under $\mathrm{Log}_{\Cp}$ the closure of the positive locus
+is the entire minus projective space whenever $H_p(K)\ge2$. For
+$H_p(K)\le1$ it is contained in a proper closed subset of that
+space, by the nonvanishing minors in Proposition~\ref{prop:generic}.
+Neither conclusion here requires irreducibility of the action.
+
+\subsection{A criterion using the degree of each place}
+
+For the rest of the section assume~\eqref{eq:rankpartial} and
+independence of the $gd$ entries over the countable field $F$.
+These are precisely the inputs from Proposition~\ref{prop:partialind}
+that we use. Equivalently one can study the following linear
+system with arbitrary independent entries and take kernel
+dimension minus one as the defect.
+
+Fix $I\ne\varnothing$ and $Z\subset D\setminus I$. Use $s,t,h,z$
+from Section~\ref{sec:places}. To prescribe $k=1+\delta$ put
+\begin{equation}\label{eq:placepars}
+ \begin{gathered}
+ d_I=\sum_{j\in I} e_j,\quad
+ f_j=e_j-1+\mathbf1_{j\in T},\quad n=\sum_{j\in I} f_j=d_I-h,\\
+ q=t+z,\qquad r=s-k,\qquad m=q-r=k+z-h .
+ \end{gathered}
+\end{equation}
+On a chart write $x_j=v_j u_j$ with one coordinate of $u_j$
+equal to one and $v_j\ne0$. In this section $v_j$ denotes this
+scalar. Normalize one $v_j$ to one. For $i\in T$ let
+$\lambda_i=R_i x/v_i$. Record as $l$ the $n$ free entries of
+$(u,\lambda)$, the local lines at the active places. The matrix
+\begin{equation}\label{eq:placeM}
+ M_{ij}=R_{ij}u_j-\mathbf1_{i=j}\lambda_i,\qquad
+ i\in T\cup Z,\quad j\in I,
+\end{equation}
+has no subtraction on rows in $Z$. We have $Mv=0$, and the
+dimension of $\ker M$ is $k$ by the variable change $c_j\mapsto
+v_jc_j$ in~\eqref{eq:act}--\eqref{eq:off}. Conversely, require
+rank $r$, a marked $[v]\in\PP(\ker M)$ with all entries nonzero,
+and $R_i x\ne0$ for $i\in D\setminus(I\cup Z)$. These data recover
+exactly the stratum, with the original $l$ recovered from $[x]$.
+
+\begin{proposition}\label{prop:capacity}
+Over an algebraic closure the stratum is nonempty if and only if
+\begin{equation}\label{eq:capacity}
+       1\le k\le s,\qquad m\ge0,\qquad
+       \sum_{j\in I}\min(f_j,m)\ \ge\ km .
+\end{equation}
+Over $\Qp$ every nonempty stratum is smooth of dimension
+$D_0=n-km+k-1$. The map to the local lines has rank $n-km$.
+A sufficient condition for a point over $F(R)\subset\Qp$ is
+that at least $k$ of the $f_j$ be at least $m$, with
+$1\le k\le s$ and $m\ge0$.
+\end{proposition}
+\begin{proof}
+The first two inequalities express rank and marking constraints.
+Work on a minor chart of rank $r$, with right and left kernel
+frames $X$ of size $s$ by $k$ and $Y$ of size $q$ by $m$.
+The normal differential to the rank stratum is
+\[
+                         Y^\top(dM)X.
+\]
+For example reduce the pivot block to an identity and differentiate
+the Schur complement. At rank zero the whole matrix is the normal
+coordinate. With $R$ variable, variation of the coefficient in each
+block at the normalized coordinate gives arbitrary $dM$. In fact
+the total space before marking is rational and smooth. Its charts
+use $l$, a rank-$r$ matrix $M$ and all entries of $R$ except the
+$qs$ just used to solve~\eqref{eq:placeM}. Marking adds $k-1$
+parameters and open conditions. These charts are irreducible
+because rank-$r$ matrices form a single orbit, and the kernel is a
+vector bundle there. The conditions on the marked vector and
+the external rows give a nonempty open in the total space by
+taking a general right frame and then choosing the external rows.
+
+At any point above independent $R$, arbitrary differential changes
+in $R$ lift by the derivation argument in
+Section~\ref{sec:spectrum}, applied to the rational charts.
+Consequently variations of $l$ alone must cover the $km$ normal
+coordinates, since changes of $R$ alone already cover them.
+Column $j$ contributes matrices of the form $w X_{j,*}$ with
+$w$ in a subspace of dimension at most $\min(f_j,m)$.
+This proves necessity. It proves smoothness and the rank assertion
+by local inversion, since marking adds an open of a projective
+$(k-1)$-space and the chart is recovered from the direction.
+
+For sufficiency we exhibit a surjective normal differential
+in $l$. Choose a right frame $X$ with every $k$ rows independent,
+for example a Vandermonde frame. For $m>0$ allocate $km$ symbols
+to the $s$ columns, giving column $j$ at most $\min(f_j,m)$.
+List these symbols by columns and assign them cyclically to the
+$m$ basis positions of the left kernel. Each position is met by
+$k$ distinct columns. For every split column receiving a symbol,
+use one of its symbols for the slope derivative $-Y_{j,*}^\top$.
+The other derivatives in column $j$ use $Y^\top$ times the
+remaining freely variable coefficient columns of $R$. Regard
+these latter images first as independent variables. Assigning the
+indicated standard basis vectors makes the normal determinant
+nonzero, since the $k$ selected rows of $X$ for each position
+are independent. This is a polynomial open condition in those
+images and the entries of $Y$. It meets the nonempty open where
+$Y$ has full rank. Now every prescribed image lifts under $Y^\top$.
+Take $M$ with exactly the given kernels, by choosing an isomorphism
+from the quotient by the right kernel to the annihilator of the
+left kernel. The remaining entries of $R$ realize $M$.
+For $m=0$ no normal directions are required. In all cases choose a
+marking and external rows as above.
+
+The projection to the $R$ entries is therefore dominant. Indeed
+its differential is onto, so in characteristic zero its coordinate
+functions are algebraically independent, by differentiation at
+the generic point. The image contains an open of the base, and
+independent $R$ gives the generic fibre over $F$. A nonempty
+variety of finite type over $F(R)$ has a point over an algebraic
+closure. This proves the criterion.
+
+Finally, choose $k$ columns with $f_j\ge m$ as the dependent ones.
+Fix the line parameters in every other column at constants in
+$F$ in the chart. These $r$ columns span a general $r$-space
+in $q$ dimensions. Project each dependent column to the quotient
+by this space and solve $m$ affine equations in its $f_j$ variables.
+The linear parts are onto. In fact, the derivatives in the
+$u_j$ coordinates are general vectors and the one possible
+fixed slope derivative projects to a nonzero vector for $m>0$.
+Fix surplus coordinates and solve by minors. The resulting
+columns are general within the $r$-space: their constant terms
+were independent, and adding any vector in that space to a
+constant term leaves the solve unchanged. Hence each coordinate
+is nonzero on some kernel vector. This includes $r=0$, when all
+columns are zero. A general marking avoids the coordinate
+hyperplanes and the remaining external equations, since those
+rows were independent. All steps work over $F(R)$.
+\end{proof}
+
+\begin{example}
+Take $s=t=5$, $z=3$, $k=2$. Then $m=5$. For active local
+degrees $(9,1,1,1,1)$ the expected dimension of the lines is
+$13-10=3$, but the sum in~\eqref{eq:capacity} is only nine.
+With the same total and degrees $(5,5,1,1,1)$, there is even
+a point over $F(R)$. These are parameter examples for the
+independent matrix calculation.
+\end{example}
+
+\subsection{Four simultaneous degrees}
+
+The local lines and the global direction now share the tuple $u$.
+Write $U=d_I-s$, $V_0=s-1$, so $n=U+t$. In this subsection all
+transcendence degrees have base $F$. Record the four numbers
+\[
+  d_u=\tau_F(u),\qquad a=\tau_F(l),\qquad b=\tau_F([x]),\qquad
+  c=\tau_F(l,[x]).
+\]
+They do not depend on the local normalizations. Define the integers
+\begin{equation}\label{eq:loss}
+ \alpha=U-d_u,\qquad \beta=t+d_u-a,\qquad
+ \gamma=V_0+d_u-b,\qquad \omega=a+b-d_u-c .
+\end{equation}
+
+\begin{proposition}\label{prop:fourdegrees}
+In every nonempty open part of the $\Qp$ stratum the four degrees
+occur precisely for nonnegative integers $\alpha,\beta,\gamma,\omega$
+such that
+\begin{equation}\label{eq:fourdegrees}
+ \begin{gathered}
+ \alpha\le U,\qquad \beta+\omega\le t,\qquad
+ \gamma+\omega\le V_0,\\
+ \alpha+\beta\le n-km,\qquad
+ \alpha+\beta+\gamma+\omega\le D_0 .
+ \end{gathered}
+\end{equation}
+Each such set has Hausdorff dimension $c-km-r$ in the open part.
+In particular the degrees of the direction range over the interval
+\begin{equation}\label{eq:ineqplaces}
+       z+(k-1)m\le b\le d_I-1,
+\end{equation}
+and for a specified $b$ alone the Hausdorff dimension is
+$b-z-(k-1)m$.
+\end{proposition}
+\begin{proof}
+The coordinates for the two tuples are $(u,\lambda)$ and $(u,[v])$.
+The nonnegativities and the first line of~\eqref{eq:fourdegrees}
+follow by subadditivity over $F(u)$ and containment. Given $l$,
+the $qs$ entries eliminated in~\eqref{eq:placeM} can be recovered
+from a rank-$r$ matrix, at a cost of $r(q+s-r)=qs-km$. Hence
+$a\ge km$. Given also $[v]$, one column is determined by the
+others. Those remaining still have rank $r$ and cost at most
+$r(q+s-1-r)$. Since $R$ has $gd$ independent entries, this gives
+\begin{equation}\label{eq:relativeplaces}
+ km+r+\tau_{F(R)}(l,[v])\le c .
+\end{equation}
+In fact the joint degree of $R,l,[v]$ over $F$ is at most
+$c+gd-qs+r(q+s-1-r)$. This proves the second line. It also
+gives the Hausdorff upper bound by the countable algebraic charts
+of Section~\ref{sec:spectrum} over $F(R)$.
+
+We need the rank of projection to $u$. In any nonempty open
+part we can choose a point where this rank is
+\begin{equation}\label{eq:projectu}
+                         \min(U,n-km).
+\end{equation}
+Indeed the slope derivatives alone in the normal calculation have
+generic rank $\min(t,km)$. In the allocation proof, when $t\le km$
+and $m>0$, first give one symbol to each of the $t$ split columns
+and distribute the remainder within the capacities. When $t>km$,
+give one to each of $km$ split columns. This gives the claimed
+rank, also clear for $m=0$. Thus the rank drop is a proper closed
+condition on the total incidence on the chart, over $F$.
+It cannot hold throughout a local open set at independent $R$.
+Otherwise take $D_0$ independent local chart coordinates over
+$F(R)$ there by local inversion and countability. They can be
+chosen among the coordinates of $l,[v]$. The resulting joint point
+has degree $gd+D_0$ over $F$, the whole dimension of the irreducible
+total incidence. A proper closed subset has smaller dimension.
+The tangent directions with $du=0$ at a point of maximal slope
+rank have dimension $t-\min(t,km)+k-1$. Subtraction from $D_0$
+gives~\eqref{eq:projectu}.
+
+At such a point choose linear forms over $F$ as follows, always
+using the affine coordinates with one entry of $v$ normalized.
+Choose $\alpha$ forms on $u$, $\beta$ on $(u,\lambda)$,
+$\gamma$ on $(u,v)$, and $\omega$ on all variables. We can
+require all their differentials to be independent on the stratum.
+Indeed these four spaces of differentials are nested on the
+tangent space, of dimensions~\eqref{eq:projectu}, $n-km$, $D_0$,
+$D_0$. For the third space use the recovery of $l$ from $[x]$.
+The inequalities permit these successive choices. Require also
+that the second and fourth groups together have independent
+coefficient rows on $\lambda$, and the third and fourth groups
+have independent rows on the free coordinates of $v$. Both
+requirements give nonempty polynomial open conditions by the
+first line of~\eqref{eq:fourdegrees}. The intersection remains
+nonempty, and coefficients in $F$ suffice by Zariski density.
+
+Complete the forms to local coordinates by adding $c-km-r$
+further linear forms over $F$. This is possible because
+$c=n+V_0-\alpha-\beta-\gamma-\omega$. Choose the values of the
+first four groups in $F$ close to their original values, using
+density of $\Q$. Choose the extra values algebraically independent
+over $F(R)$ in their balls. Local inversion realizes these choices.
+The first four groups bound the joint degree above by the target
+$c$, and~\eqref{eq:relativeplaces} forces equality. In particular
+all remaining affine parameters after linear elimination over
+$F$ are independent. Projection of that affine solution space to
+$u$ has dimension $U-\alpha$, since the $\beta$ and $\gamma$ rows
+can be solved on separate tuples and the mixed rows are independent
+modulo them. Projection to $(u,\lambda)$ gives dimension
+$U-\alpha+t-\beta$ because the $\gamma+\omega$ rows can be
+solved in $v$. The other projection is symmetric. This proves
+the three remaining exact degrees. Almost every choice of extra
+values is independent, giving the lower dimension by local
+bi-Lipschitz inversion.
+
+Finally $b=d_I-1-\alpha-\gamma$. Each loss between zero and
+$D_0$ is possible with $\beta=\omega=0$. Use as much of $\gamma$
+as possible up to $V_0$, and the remainder as $\alpha$.
+Here $D_0-V_0=n-km-r\le U$, since $km+r\ge t$.
+Now $d_I-1-D_0=h+km-k=z+(k-1)m$.
+For fixed $b$ the largest dimension is reached by this choice,
+and there are only finitely many profiles.
+\end{proof}
+
+For completely split $p$ these formulas concern fixed defect and
+silent set without fixing wedge nullity. The common tuple is
+empty. The additional cost of prescribing the second nullity in
+Section~\ref{sec:both} records an extra rank constraint which need
+not be imposed here.
+
+\subsection{An index with repeated variables}
+
+There is also a generalization of the field-of-definition test of
+Section~\ref{sec:index}. For nonnegative integer lists $w=(w_j)$
+write $H^w=\prod_j H_j^{w_j}$ and let
+\[
+  h_i(H)=[T^i]\prod_{j\in I}(1-H_j T)^{-1}
+\]
+with $h_i=0$ for $i<0$. Use the integer
+\[
+ K_{\nu,w}=[H^w]\det\big(h_{\nu_i-i+j}(H)\big)_{1\le i,j\le k}.
+\]
+This coefficient definition of the Kostka number suffices here.
+
+\begin{proposition}\label{prop:localindex}
+Under~\eqref{eq:capacity}, the index over $F(R)$ of the stratum,
+or of any nonempty Zariski open part over that field, is
+\begin{equation}\label{eq:weightindex}
+ \gcd\{ K_{\nu,w}:\ \nu_1\ge\cdots\ge\nu_k\ge m,\quad
+         0\le w_j\le f_j,\quad |\nu|=\textstyle\sum_j w_j\}.
+\end{equation}
+When $n=km$ there are exactly $K_{(m^k),f}$ geometric sets of
+local lines. In particular a coefficient of one in this finite
+case gives a point over $F(R)$.
+\end{proposition}
+\begin{proof}
+Apply the incidence calculation of Section~\ref{sec:index} with
+one change of base variety and one change of target dimension.
+Replace the $n$ projective lines there by
+$\prod_{j\in I}\PP^{f_j}$. At a split position homogenize the
+slope together with the coordinates of $u_j$. Thus one column is
+a linear combination of $e_j$ coefficient vectors and a fixed
+negative basis vector. At a nonsplit position there are just the
+$e_j$ coefficient vectors. We can make all vectors independent
+parameters after a purely transcendental extension. Indeed replace
+the $t$ fixed vectors by general vectors in dimension $q$, and
+send them to the prescribed ones by an invertible row operation
+over the field of those vectors. This carries the other generic
+entries to independent entries. External rows are independent
+extra parameters. Take the open on which the chosen coordinate
+of each $u_j$ is nonzero and normalize it as before.
+
+On the product let $H_j$ be the hyperplane classes. Use the flags
+up to rank $k$ in $\bigoplus_j\mathcal O(-H_j)$ and impose
+vanishing on the last space for the map to $\mathcal O^q$.
+As in Section~\ref{sec:index}, evaluation of the variable columns
+is onto, so the total incidence is a vector bundle and is
+integral. It dominates by Proposition~\ref{prop:capacity}.
+The relative dimension with flags is
+$n-km+\binom{k}{2}$. The same open conditions retain rank $r$,
+nonzero coordinate forms on the kernel and the external
+nonvanishing for a general marking. The resulting solution
+variety of lines over the generic field is integral. This remains
+true for the original model by the purely transcendental
+comparison. Adding a general marking is taking an open of a
+projective bundle, and all intermediate flags can be chosen
+rationally over a point. The open-set argument of
+Section~\ref{sec:index} therefore applies to all these indices.
+
+The top Chern class is $\prod_{i=1}^k x_i^q$ in the flag
+notation there. For a monomial $H^{f-w}\prod_i x_i^{d_i}$ of the
+relative codimension, formula~\eqref{eq:flagformula} uses $N_i=s$,
+$a_i=q+d_i$ and $c_j=h_j(H)$. Sort $d_i+q-s$ strictly decreasingly,
+discarding repetitions which give determinant zero. Adding $i$
+to the sorted values gives $\nu_i\ge m$ since $q-s=m-k$.
+The codimension condition gives $|\nu|=\sum w_j$, and integration
+over the product takes the coefficient of $H^w$. Conversely choose
+$d_i=\nu_i-i-m+k$ for any indicated list. This proves the gcd
+formula. For $n=km$, integration on flags alone uses $d_i=k-i$,
+giving the count for lines by separability. A unique set of lines
+descends, and one may choose a marking over the infinite base field.
+\end{proof}
+
+For example take $s=t=3$, $z=1$, $k=2$, all $e_j=2$ on $I$.
+Then $m=3$ and $K_{(3,3),(2,2,2)}=1$, since the coefficients
+of $H_1^2H_2^2H_3^2$ in $h_3^2$ and $h_2h_4$ are $7$ and $6$.
+Geometrically the three projective planes in $\PP^3$ have a
+unique common point. This gives rational attainment even though
+none of the three $f_j$ reaches $m$. For $e_j=1$ throughout and
+all places split, the factorial formula~\eqref{eq:tableaux} is
+recovered by taking square-free coefficients.

@@ -1,0 +1,265 @@
+\section{The local spectrum of transcendence degrees}\label{sec:spectrum}
+
+Fix a countable subfield $F\subset\Qp$ and a matrix $R$ with entries
+algebraically independent over $F$. Theorem~\ref{thm:D} supplies such
+a setting under its hypotheses, also with $F=F_*$, since the
+algebraic numbers form a countable set. We study a nonempty locus
+$\mathcal S$ of projective minus directions on which $I,Z,k,w$
+are fixed exactly. The matrix is fixed throughout. As in
+\eqref{eq:twokernels}, let $t=w-z$. Write
+\[
+       Q=k(k+z)+t(w-k),\qquad L=s+Q-k,\qquad D=s-Q+k-1 .
+\]
+The case of an empty locus is deliberately excluded. In particular,
+the geometric criterion~\eqref{eq:prescribed} alone gives no
+rational point.
+
+\begin{proposition}\label{prop:spectrum}
+The locus $\mathcal S$ is a $p$-adic analytic manifold of dimension
+$D$. The slope map has constant rank $s-Q$. In every nonempty
+relatively open subset, the triples
+\[
+ (\alpha,\beta,\gamma)=
+ \bigl(\tau_F(\lambda),\ \tau_F([x]),\ \tau_F(\lambda,[x])\bigr)
+\]
+are exactly the integer triples satisfying
+\begin{equation}\label{eq:spectrum}
+ Q\le\alpha\le s,\qquad Q-k\le\beta\le s-1,\qquad
+ L\le\gamma\le\alpha+\beta .
+\end{equation}
+For each triple the set realizing it has Hausdorff dimension
+$\gamma-L$ in every such open subset, for $|p|_p=p^{-1}$.
+\end{proposition}
+
+For instance on the two lines in Theorem~\ref{thm:E} at $1619$,
+under the hypotheses of Theorem~\ref{thm:D} the triples are
+$(4,2,6)$, $(4,3,6)$ and $(4,3,7)$. The first two occur on countable
+dense subsets of each punctured line. The last occurs off a
+countable set. On the support sizes in Proposition~\ref{prop:rational}
+the whole range~\eqref{eq:spectrum} is available over $\Qp$, with
+the slopes allowed to vary.
+
+\subsection{A smooth fibre at every independent value}
+
+Here is the differential observation we use. Suppose a polynomial
+map $\Phi$ over $F$ has value $y$ at $a\in\Qp^n$, and the $m$
+coordinates of $y$ are algebraically independent over $F$. Then
+$d\Phi_a$ is onto. Indeed, prescribe arbitrary values for an
+$F$-derivation on the $m$ coordinates. Extend them to a transcendence
+basis of $\Qp/F$ by assigning zero on the remaining elements.
+The product and quotient rules define the derivation on the rational
+function field. It extends uniquely over the algebraic extension in
+characteristic zero. Explicitly, for a simple algebraic element $u$
+with minimal polynomial $f$, the equation
+\[
+            f'(u)\partial u=-(\partial f)(u)
+\]
+defines the extension. This respects the defining relation and hence
+the entire ideal it generates. Uniqueness makes the extensions on
+finite subextensions compatible. Applying $\partial$ to
+$y=\Phi(a)$ gives $d\Phi_a(\partial a)=\partial y$.
+No continuity of the field derivation is asserted or needed.
+
+We use local inversion only for analytic maps. Recall that after
+translation and composition with the inverse linear part, the map
+on a sufficiently small closed ball has the form $f(u)=u+g(u)$ with
+$g(0)=0$ and Lipschitz constant less than one for $g$. Indeed rescale
+the ball to the unit ball. The coefficients of degrees at least two
+then have supremum less than one and tend to zero. The iteration
+$u_0=0$, $u_{n+1}=v-g(u_n)$ converges there, even in the supremum norm of
+coefficients of restricted power series in $v$. This proves analytic
+inversion. In particular the map and its inverse are locally Lipschitz.
+For a surjective differential, adjoining complementary linear
+coordinates gives the corresponding assertion with free parameters.
+
+Use the notation $A,C,D_0$ for the three blocks of
+\eqref{eq:twokernels}, with $D_0=R_{Z,I}$. Choose $s-k$ basis
+columns and $s-t$ basis rows as in the proof of
+Proposition~\ref{prop:both}. In that proof the retained coefficients
+are free coordinates. In detail, let $P$ be the $(s-k)$ by $s$
+matrix expressing every column in the chosen basis, and $B$ the
+$s$ by $(s-t)$ matrix expressing every row. The basis positions of
+$P$ and $B$ are identity matrices. Write
+\begin{equation}\label{eq:chart}
+         A=BGP,\qquad C=BC_0,\qquad D_0=G_0 P .
+\end{equation}
+Here $G$ is the common submatrix on the chosen rows and columns,
+$C_0$ uses the chosen rows, and $G_0$ the chosen columns. These
+entries and the nonfixed parts of $B,P$ are arbitrary subject to open
+rank conditions. The exact ranks ensure that the basis coefficients
+can be recovered by solving systems with invertible minors. No rank
+assumption on $G$ itself is required.
+
+Adjoin $s$ slope parameters and map these data to
+\[
+              Y=(A+\diag\lambda,C,D_0).
+\]
+There are $n=s^2+2sz$ output coordinates and $n+s-Q$ input
+coordinates. At the required value of $Y$ the differential is
+surjective by the preceding observation. Holding $Y$ fixed leaves
+a smooth fibre of dimension $s-Q$. Its projection to $\lambda$
+has a local rational inverse onto the fibre, by the minor formulas.
+The differential of the projection is therefore injective.
+
+To mark the direction, use the $k$ coordinates outside the chosen
+basis columns, normalizing one of these to one. The other coordinates
+of $x_I$ are determined by $P x_I=0$. This adds $k-1$ free
+parameters. Nonvanishing of the coordinates on $I$ and of $(Rx)_i$
+outside $I\cup Z$ gives open conditions. The projection to the
+normalized vector has a local analytic inverse because $x$ recovers
+$\lambda$ by~\eqref{eq:support} and then all the other data.
+This proves the dimension and rank assertions, including at points
+where $A$ has smaller rank than either rectangle.
+
+\subsection{Selecting the three degrees}
+
+Necessity in~\eqref{eq:spectrum} follows from
+Proposition~\ref{prop:both} and the numbers of coordinates. For
+sufficiency put
+\[
+  a=s-\alpha,\quad b=s-1-\beta,\quad h=\alpha+\beta-\gamma,
+       \quad c=\gamma-L .
+\]
+These are nonnegative, $a\le s-Q$ and $a+b+h+c=D\le s-1$.
+At an arbitrary point of the prescribed open set choose $a$
+slope coordinates with independent differentials on the locus.
+Complete them to a system of local coordinates with $b+h+c$
+entries of the normalized vector other than the fixed one.
+This is possible since those vector coordinates alone give an
+injective differential.
+
+Pair $h$ of the selected vector entries with $h$ distinct unused
+slope coordinates. There are enough since $a+h\le s$. In the
+local coordinates replace each such vector entry by
+\[
+                         x_i-\epsilon\lambda_{j(i)}
+\]
+for a common nonzero rational $\epsilon$ sufficiently small in
+$\Qp$. The determinant remains nonzero by continuity. These are
+again local coordinates, so their values range over a product of
+open balls after shrinking.
+
+Choose rational values in the appropriate balls for the $a$ slope
+entries, $b$ unpaired vector entries and the $h$ displayed
+differences. For the remaining $c$ vector entries choose values
+algebraically independent over $F(R)$. This is possible successively,
+since the algebraic closure of a countable subfield in $\Qp$ is
+countable. We claim that the resulting point has precisely the
+three specified degrees.
+
+Indeed the entries of $Y$ and those $c$ vector entries together
+have degree $n+c$. Given the slopes and vector, the recovery in
+Proposition~\ref{prop:both} requires at most $n-L$ more entries to
+recover $Y$, by omitting one column of coefficients. Consequently
+\begin{equation}\label{eq:save}
+              \tau_F(\lambda,[x])\ge L+c=\gamma .
+\end{equation}
+Conversely all values are generated by the $s-a$ remaining slopes
+and $s-1-b-h$ remaining vector entries, a total of $\gamma$.
+They must be jointly algebraically independent. The slopes have
+degree $s-a=\alpha$. The vector recovers the $h$ paired slopes by
+the nonzero rational coefficient, as well as the $s-1-b-h$ remaining
+vector entries. Its degree is therefore $\beta$. This proves
+existence and density.
+
+\subsection{Hausdorff dimension}
+
+In the same local coordinates, vary the last $c$ entries. Almost
+every choice in the product of balls is independent over $F(R)$
+for additive Haar measure. Indeed there are countably many nonzero
+polynomials, and each zero set has measure zero by induction and
+Fubini's theorem. A full-measure subset of such a product has
+Hausdorff dimension $c$, since a ball of radius $p^{-j}$ has
+measure proportional to $p^{-jc}$ and subdivides into $p^c$ balls
+of the next radius. Local analytic coordinates and their inverses
+are locally Lipschitz. This gives the lower bound, also when $c=0$.
+
+Conversely let $x$ be any normalized vector with joint degree
+$\gamma$. Choose a maximal subtuple of its coordinates independent
+over $F(Y)$, of size $q$. The same recovery as in~\eqref{eq:save}
+gives $\gamma\ge L+q$. The remaining coordinates are algebraic over
+the chosen ones over $F(Y)$. After clearing denominators each satisfies
+a polynomial equation with nonzero derivative in that coordinate,
+by separability. For each choice of coordinates and equations the
+points with these nonzero derivatives lie locally on analytic graphs
+over $q$ variables, by local inversion. There are countably many
+choices and a countable cover by such charts, by second countability.
+Their dimensions are at most $q\le c$. Taking their union proves
+the upper bound, and gives countability when $c=0$. This completes
+the proof of Proposition~\ref{prop:spectrum}.
+
+\subsection{Adjoining the matrix one entry at a time}
+
+A stratum may have positive dimension even when all its points
+of interest are required to be algebraic over the matrix field.
+We show that this requirement still allows \emph{every} triple
+in~\eqref{eq:spectrum} densely. In fact we can control the change
+of degree as individual entries are supplied.
+
+Write $U=(\lambda,[x])$ and $f=d^2-L$. On a neighborhood of any
+point of $\mathcal S$ we can select a fixed list $P$ of $f$ distinct
+entries of $R$ such that $U,P$ recover $R$ rationally. The first
+$n-L$ suffice for $Y$. The others are precisely the entries outside
+$Y$. Here and below neighborhoods are relative to $\mathcal S$.
+
+To see this, revisit the recovery of
+Proposition~\ref{prop:both}. Keep all the entries of $G,C_0,G_0$
+in~\eqref{eq:chart}. When an entry is on the shifted diagonal,
+keep the actual matrix entry in its place and use the slope to
+shift it back. In the horizontal rectangle, the basis columns of
+the vertical rectangle together with the columns of $C$ still
+span the column space, since every column of $A$ is a combination
+of the selected columns of $A$. Among these columns choose $s-t$
+giving an invertible minor on the basis rows. In place of the
+coefficients for each omitted row, keep its entries at these
+columns. This determines the coefficients and recovers the basis
+columns of the full vertical rectangle. Fix $s-k$ rows on which
+those columns have an invertible minor. For each omitted column
+except one, keep its entries on these rows to determine its
+coefficients. The last column follows as before. The sets retained
+are disjoint, the count is unchanged, and the selected minors stay
+nonzero locally. This argument includes the empty minor.
+
+\begin{proposition}\label{prop:flag}
+Fix such a neighborhood and order the $f$ entries of $P$ arbitrarily.
+Prescribe a triple $(\alpha,\beta,\gamma)$ in~\eqref{eq:spectrum}.
+As the entries are adjoined to $U$ in order, record the increase in
+transcendence degree over $F$ at each step. The possible words are
+precisely the binary words with at most $c=\gamma-L$ zeros.
+For a word with $m$ zeros, the set realizing the triple and word
+has Hausdorff dimension $c-m$ in every nonempty open part of the
+neighborhood. It is countable when $m=c$. The same holds if the
+word is required to apply in every order, with its letters attached
+to their respective entries.
+\end{proposition}
+\begin{proof}
+Since $F(U,P)=F(U,R)$ contains the $d^2$ independent entries, the
+number of zeros is at most $\gamma+f-d^2=c$. The remaining degree
+over $F(R)$ is $c-m$, so the countable graph argument of the
+preceding subsection gives the upper bound and countability.
+
+For sufficiency repeat the selection of local coordinates in that
+subsection. Use the same rational values for the $a,b,h$ groups.
+Among the last $c$ slots use $m$ distinct slots for nonconstant
+rational affine functions of the entries marked zero, one for
+each. These functions can be chosen to give values in any prescribed
+balls. The last $c-m$ slots can be taken independent over $F(R)$.
+They and the $d^2$ matrix entries have degree $d^2+c-m$.
+All are recovered from $U$ and just the $f-m$ remaining entries.
+Thus $U$ has degree at least $\gamma$, and the upper bounds and
+the individual degrees follow as in~\eqref{eq:save}. All $f-m$
+entries must contribute their full degrees even if adjoined last.
+The $m$ marked entries are already recovered from $U$. Local variation
+of the last $c-m$ slots gives the lower dimension bound.
+\end{proof}
+
+Since $n\ge s^2\ge 2s-1\ge\gamma$, there are at least $c$ available
+positions even in the first $n-L$ entries. Marking $c$ of these
+gives the promised density with $U$ algebraic over $F(Y)$.
+In the arithmetic situation of Corollary~\ref{cor:jump} one can take
+$F=F_{\le 2d-1}$. Thus at degree $2d$ the algebraic closure of
+$F_{\le 2d}$ inside $\Qp$ already realizes every allowed triple
+over the smaller base densely. The corresponding closure of $F_{\le 2d-1}$ contains
+no direction of positive defect. This is a statement about the
+degrees of the logarithm inputs, independent of the algebraic
+degrees of the coordinates over the resulting field.

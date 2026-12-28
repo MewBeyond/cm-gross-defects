@@ -1,0 +1,260 @@
+\section{Arbitrary splitting in CM fields}\label{sec:places}
+
+Return to the question of positive Gross defect, now allowing every
+prime in every CM field. In this section no logarithmic independence
+hypothesis is needed. In particular there are fields where positive
+defect in the anticyclotomic family is the rule at some primes, while
+at others it is confined to a proper closed set or absent.
+
+\subsection{Local degrees and the two signs}
+
+Let $J$ be the places over $p$ in $K^+$, let $D\subset J$ be the
+ones that split in $K$, and set
+\[
+  e_j=[K^+_j:\Qp],\qquad \sum_{j\in J} e_j=d,\qquad g=|D|.
+\]
+Both inert and ramified places count as nonsplit. Choose a place
+$v_j$ in $K$ over each $j$. Use $\ord_{v_j}$ with value one on a
+uniformizer. The other coordinate of a local character is a
+$\Qp$-linear functional on $K_{v_j}$ composed with $-\log_p$,
+where $\log_p p=0$. Indeed on sufficiently deep principal units the
+series and its inverse identify open subgroups, and the logarithm
+extends by the chosen normalization and powers. If $j\in D$ we
+identify the two completions with $K^+_j$.
+
+Write $E_j$ for the linear dual of $K^+_j$ at a split place and
+the dual of the minus eigenspace of $K_{v_j}$ otherwise. In the
+latter case extend by zero on the plus eigenspace. In either case
+$\dim E_j=e_j$. For $i\in D$ take $(\pi_i)=\mathfrak p_{v_i}^{h_i}$
+and $q_i=\pi_i/\bar\pi_i$ as before. With arguments embedded at the
+places indicated by the subscripts, put
+\begin{equation}\label{eq:blocks}
+ R_i x=\sum_{j\in J} R_{ij}x_j,\qquad
+ R_{ij}x_j=\frac{\epsilon_j}{h_i}x_j(\log_p q_i),\qquad
+ \epsilon_j=\begin{cases}1&j\in D,\\1/2&j\notin D.\end{cases}
+\end{equation}
+Thus $R$ has $g$ rows and $d$ scalar columns. For $i,j\in D$ use
+also $B_{ij}u_j=h_i^{-1}u_j(\log_p(\pi_i\bar\pi_i))$.
+
+\begin{lemma}\label{lem:localtypes}
+The minus space of $V$ has free coordinates $x\in\bigoplus_j E_j$.
+At split places its local characters are $(x_i,R_i x)$ and
+$(-x_i,-R_i x)$. At every nonsplit place the character is
+$(x_j,0)$. All $R_{ij}$ and all $B_{ii}-R_{ii}$ are nonzero
+linear functionals.
+\end{lemma}
+\begin{proof}
+At a nonsplit place the valuation is invariant so that a minus
+character has zero valuation coordinate. The ordinary units have
+no minus part after tensoring with $\Q$. The valuation vectors
+of the $q_i$ form a basis of the minus part of the $p$-units.
+In the relation on $q_i$ the two valuations together contribute
+$2h_i$ times the unknown valuation coefficient at $v_i$.
+A split pair contributes twice its logarithmic evaluation and a
+nonsplit place just once, giving~\eqref{eq:blocks}. The plus
+relations hold automatically by symmetry. Use~\eqref{eq:cft}.
+
+In a finite extension of $\Qp$, a nonzero argument with logarithm
+zero has a positive power equal to an integral power of $p$.
+Indeed first make the valuation integral in the normalization
+$v(p)=1$, remove that power of $p$, and raise the unit to a power
+in the domain of injectivity of the logarithm. The indicated
+identity would hold in the number field. This is impossible for
+$q_i$ by its opposite valuations, and for $\bar\pi_i$ by the
+different valuations in the pair. At a nonsplit place the
+logarithm of $q_i$ already lies in the minus space. These facts
+give both nonvanishings, the last by using $2\log_p\bar\pi_i$.
+\end{proof}
+
+\subsection{The generic defect on each support}
+
+For a nonzero minus direction let
+\[
+ I=\{j:x_j\ne0\},\quad T=I\cap D,\quad Z=\{i\in D\setminus I:R_i x=0\}.
+\]
+Set $s=|I|$, $t=|T|$, $h=s-t$, $z=|Z|$. Thus $h$ counts the
+active nonsplit places. In the following statement generic means
+on a nonempty Zariski open subset of the prescribed projective
+coordinate space. Such a set is dense and has full measure in
+local charts over $\Qp$, since a nonzero polynomial has a null
+zero set by induction and Fubini's theorem.
+
+\begin{proposition}\label{prop:generic}
+For any CM field, any prime and any prescribed nonempty support
+$I$, the generic defect in the minus space is
+\begin{equation}\label{eq:generic}
+                         \max(0,h-1).
+\end{equation}
+At every point of that support it is at least $h-z-1$. If $g=0$,
+the defect is $s-1$ at every such point. No Leopoldt condition
+is imposed.
+\end{proposition}
+\begin{proof}
+The fibre of $x$ is stable under conjugation. Write it as a direct
+sum of its minus and plus parts. A minus member is given by
+$y_j=c_j x_j$ on $I$ and zero elsewhere. The necessary and sufficient
+equations on $c$ are
+\begin{align}
+ \sum_{j\in I}(R_{ij}x_j)(c_j-c_i)&=0 &&(i\in T),\label{eq:act}\\
+ \sum_{j\in I}(R_{ij}x_j)c_j&=0 &&(i\in Z).\label{eq:off}
+\end{align}
+At a nonsplit place the unit coordinate determines the whole minus
+character. At an inactive split place outside $Z$ only the unit
+coordinate has to vanish. Thus the minus fibre has dimension at
+least $\max(1,s-t-z)$, using also the constant vector.
+
+Generically $Z$ is empty by Lemma~\ref{lem:localtypes}. The rank
+in~\eqref{eq:act} is generically $\min(t,s-1)$. To test the minor,
+choose $j_0\in I\setminus T$ if possible, otherwise any $j_0\in I$.
+Keep rows in $T\setminus\{j_0\}$ and the corresponding columns.
+Set all $x_j$ except $x_{j_0}$ to zero. The resulting matrix is
+diagonal with diagonal entries $-R_{ij_0}x_{j_0}$. They can all be
+made nonzero at once, by avoiding finitely many proper hyperplanes.
+We use the specialization only to test a polynomial. Intersecting
+its nonvanishing locus with the support conditions is legitimate
+because the ambient space is irreducible and $\Qp$ is infinite.
+
+A plus member of the fibre vanishes at each nonsplit place,
+where a plus character proportional to a minus character is zero.
+The split unit coordinates vanish outside $T$ and equal $b_i x_i$
+on $T$, the same at both places. The relations on
+$\pi_i\bar\pi_i$ for $i\in T$ then require
+\begin{equation}\label{eq:plusblock}
+  \sum_{j\in T}(B_{ij}x_j)b_j-(R_i x)b_i=0 .
+\end{equation}
+This square system has nonzero determinant generically. Use the
+same specialization. If $j_0$ is nonsplit, the matrix is the
+diagonal just obtained. Otherwise there is just one additional
+column of contributions, in column $j_0$. Expansion along row
+$j_0$ adds the factor $(B_{j_0j_0}-R_{j_0j_0})x_{j_0}$, also
+nonzero for a suitable choice. Empty determinants are one.
+When all unit coordinates vanish, the valuation relations on
+$p$-units force all other coordinates to vanish, since their
+valuation vectors span. Thus the generic plus fibre is zero.
+With $g=0$ the plus fibre is always zero and both systems on
+$c$ are empty. Apply~\eqref{eq:basic}.
+\end{proof}
+
+For example if $p$ is nonsplit at every place in $K/K^+$, then
+for $1\le r<|J|$ the locus of defect at least $r$ in the minus
+space is exactly the complement of the union of the coordinate
+spaces on $r$ blocks. In particular a lower bound on the number
+of nonzero blocks defines an open condition in this case.
+The calculation differs from the count of cyclotomically ramified
+extensions in \cite[Proposition~4 and Theorem~8]{JS}. Here the
+local unit lines can vary even at a single nonsplit place. The
+characters in \cite[\S3]{Kis} are subject to an additional action
+of an abelian Galois group over $\Q$. Formula~\eqref{eq:generic}
+allows all minus characters and gives the generic value separately
+on each support.
+
+\subsection{Prime densities and two different invariants}
+
+Let $H_p(K)$ be the number of nonsplit places of $K^+$ above $p$
+and let $a_p(K)$ be the generic defect in the full minus space.
+Write $n_p(L)$ for the number of places of $L$ over $p$. We have
+\begin{equation}\label{eq:nonsplit}
+  H_p(K)=2n_p(K^+)-n_p(K),\qquad a_p(K)=\max(0,H_p(K)-1).
+\end{equation}
+
+\begin{corollary}\label{cor:primes}
+Arithmetically equivalent CM fields have the same $a_p$ for
+\emph{every} prime. A rational isomorphism of the signed
+representations alone does not determine $a_p$. For the two
+fields $K,K'$ of Section~\ref{sec:partner}, the values differ on
+a set of primes of density $1/4$. Exactly one is positive on a
+set of density $3/16$.
+\end{corollary}
+\begin{proof}
+For the first assertion take the Galois group of a common normal
+closure. Equality of the zeta functions gives the same permutation
+characters on embeddings, by comparing the first coefficients at
+unramified primes and applying Chebotarev. The real subfields
+give the invariant parts for the central complex conjugation $c$.
+Their characters agree as well, by applying $(1+c)/2$. The
+multiplicity of the trivial representation on restriction to a
+decomposition group gives the number of primes, also at ramified
+primes. Use~\eqref{eq:nonsplit}. This explains why the distinction
+in Theorem~\ref{thm:G} requires an exceptional locus.
+
+At an unramified prime, each cycle of Frobenius on the conjugate
+pairs contributes one to $H_p$ if the product of its signs is
+negative, zero otherwise. Indeed in the first case the two
+sheets form a single cycle. Thus densities are proportions of
+elements with the indicated numbers of negative cycles.
+For $K$ the group is the full signed group over the eight
+permutations preserving the two blocks of size two. The quartic
+action is transitive and preserves those blocks by
+Section~\ref{sec:partner}. Its normal field contains two distinct
+quadratic subfields, generated by $\sqrt5$ from the block sums
+and $\sqrt{29}$ from the discriminant. The action of order four
+would have to be cyclic or the transitive Klein four. The former
+has only one quadratic subfield and the latter has square
+discriminant. This proves order eight, and the signs are independent
+by Section~\ref{sec:examples}.
+
+Order the labels by blocks and put
+\[
+ C=\diag(C_0,C_0),\qquad
+ C_0=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+If the first signed action is $A$, the second is $CAC/2$.
+The joint counts for $H_p(K),H_p(K')$, rows and columns in order
+from zero to four, are
+\begin{equation}\label{eq:jointtypes}
+ \begin{pmatrix}
+ 9&20&4&0&0\\
+ 20&28&8&0&0\\
+ 4&8&14&4&0\\
+ 0&0&4&4&0\\
+ 0&0&0&0&1
+ \end{pmatrix}.
+\end{equation}
+Here is a short way to compute the table. For a single block the
+eight signed matrices have enumerator $P(X,Y)=1+2X+2Y+2XY+X^2Y^2$
+for the numbers of negative cycles before and after conjugation
+by $C_0$. The diagonal signs give $1+2X+X^2Y^2$ and the
+off-diagonal signs give $2Y+2XY$. When the blocks are interchanged,
+follow the square on the first block. The product of the two
+signed matrices takes each value eight times. Hence the array is
+given by $P^2+8P$. Merging the first two levels on each side
+gives $32$ unequal outcomes among $128$, with $24$ differing
+in positivity.
+\end{proof}
+
+At $19$ the factor degrees for the real quartic of $K$ are
+$(1,1,2)$ and those for its octic are $(1,1,2,4)$. For $K'$
+they are $(2,2)$ and $(2,2,4)$. At $59$ the patterns are exchanged.
+One can check the entries with $\deg\gcd(f,X^{p^m}-X)$ for
+$m=1,2,4$, using the two octics and their real quartics, all with
+square-free reduction at both primes.
+
+For other fields the same argument gives the following polynomial
+whose coefficient at $Z^j$ is the density for $H_p=j$. Write $U$
+for the action on $d$ pairs. When signs are independent it is
+\begin{equation}\label{eq:negcycles}
+ \frac1{|U|}\sum_{\sigma\in U}
+       \left(\frac{1+Z}{2}\right)^{\#\text{ cycles of }\sigma}.
+\end{equation}
+Indeed disjoint cycle products are independent and uniform. For
+$U=S_d$ this is $\prod_{j=0}^{d-1}(2j+1+Z)/(2^d d!)$, by inserting
+the last letter into an existing cycle or as a new one. For
+Section~\ref{sec:higher}, $U$ is cyclic of order nine. The numerator
+over denominator $4608$ is
+$(1+Z)^9+128(1+Z)^3+1536(1+Z)$.
+
+For both fields of Theorem~\ref{thm:G}, the polynomial is
+\begin{equation}\label{eq:gtypes}
+                (9+24Z+14Z^2+Z^4)/48 .
+\end{equation}
+Indeed for each $\sigma\in S_4$ at most two signed lifts $A$
+satisfy $AS=\operatorname{sgn}(\sigma)SA$ with $S$ as
+in~\eqref{eq:skew}. The ratio of any two is a diagonal sign
+matrix commuting with $S$ and is scalar since every off-diagonal
+entry is nonzero. Both lifts occur by surjectivity and conjugation.
+The identity contributes $1+Z^4$. For transpositions, double
+transpositions, three-cycles and four-cycles, respectively, the
+contributions per permutation are $2Z,2Z^2,1+Z^2,2Z$. To check them take
+$(12),(12)(34),(123),(1234)$ with the column signs
+$(+,+,-,+),(+,-,+,-),(+,+,-,-),(+,-,-,-)$ and their negatives.
+Conjugation preserves the cycle products up to reordering.

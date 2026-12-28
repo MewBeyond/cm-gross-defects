@@ -1,0 +1,106 @@
+\section{Counting both kernels at once}\label{sec:both}
+
+The degree bounds improve when exterior equations lose some of the
+information in the exact fibre. We continue in the signed linear
+model over a field $E$ of characteristic zero. Let $R$ have entries
+algebraically independent over $F$. Write $w$ for the wedge nullity
+on the full signed space, before quotienting by the direction.
+
+\subsection{Two rectangles with a common square}
+
+For $a\ne0$, adding the paired equations as in
+Section~\ref{sec:split} gives $ay=bx$ even for a vector $(b,y)$ in
+the wedge kernel. Hence $w=1$. Now take a nonzero minus vector $x$.
+The same argument gives $b=0$. Use the index sets $I,Z$ of
+\eqref{eq:support} and write
+\[
+ A=R_{I,I}-\diag(\lambda),\qquad C=R_{I,Z},\qquad D=R_{Z,I}.
+\]
+In the wedge equations a coordinate $y_i$ outside $I$ must vanish if
+$(Rx)_i\ne0$. On $Z$ there is no condition at that place, so $y_Z$
+remains among the unknowns. On $I$ the equations are
+$Ay_I+Cy_Z=0$. In particular
+\begin{equation}\label{eq:twokernels}
+ k=\dim\ker\begin{pmatrix}A\\D\end{pmatrix},\qquad
+ w=\dim\ker\begin{pmatrix}A&C\end{pmatrix},\qquad
+ t:=w-z=\dim\ker\begin{pmatrix}A^\top\\ C^\top\end{pmatrix}.
+\end{equation}
+The last equality is rank-nullity applied twice. Thus $w\ge z$.
+Also $w\ge k$ by inclusion of the exact fibre. In particular the
+following additional term is always nonnegative,
+\[
+       Q=k(k+z)+t(w-k)=k^2+t^2-kt+z(k+t).
+\]
+
+\begin{proposition}\label{prop:both}
+The diagonal and the projective direction satisfy
+\begin{equation}\label{eq:both}
+ \begin{gathered}
+    Q\le\tau_F(\lambda)\le s,\qquad t w\le s,\\
+    \tau_F(\lambda,[x])\ge s+Q-k,\qquad
+    \tau_F([x])\ge Q-k .
+ \end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $r=s-k$ and $u=s-t$. Choose $r$ basis columns of the vertical
+matrix in~\eqref{eq:twokernels}, with indices $J$, and $u$ basis
+rows of the horizontal matrix there, with indices $H$. Retain
+the entries of
+\[
+              A_{H,J},\qquad C_{H,*},\qquad D_{*,J}.
+\]
+Also retain the $ut$ coefficients expressing the other horizontal
+rows, and the $rk$ coefficients expressing the other vertical
+columns. First recover every row of $A_{*,J}$ and $C$. This supplies
+the chosen vertical columns, so the second set of coefficients
+recovers all of $A$ and $D$. Only one copy of $A_{H,J}$ was needed.
+
+Adding the diagonal back recovers $s^2+2zs$ independent entries
+of $R$. The number of retained parameters besides the diagonal is
+\[
+              ur+z(u+r)+ut+rk=s^2+2zs-Q .
+\]
+This proves the diagonal bound. Applying Proposition~\ref{prop:cost}
+to the transposed horizontal matrix gives $t(t+z)\le s$.
+
+For the joint bound omit the $r$ coefficients of one vertical
+column outside $J$. There is such a column since $k\ge1$.
+After the row recovery and the recovery of all other columns, use
+\eqref{eq:lastcolumn} with the full-support vector $x_I$, normalized
+at any nonzero coordinate. This saves $r=s-k$ parameters, so that
+the joint degree is at least $Q+s-k$. Subtracting at most $s$ for
+the diagonal gives the last inequality.
+\end{proof}
+
+The earlier bounds~\eqref{eq:costs} are recovered by forgetting $w$.
+The improvement is strict if $w$ is larger than both $k$ and $z$.
+This can occur even for a point of defect zero, as we will see at
+the deleted points of the octic example.
+
+\subsection{An exact maximum}
+
+\begin{corollary}\label{cor:maximum}
+If $d\ge5$ then $w\le\lfloor(d-1)/2\rfloor$ on every direction.
+Equality occurs at a direction of defect zero.
+\end{corollary}
+\begin{proof}
+It suffices to treat $w\ge3$, so we are on the minus space.
+We have $s+z\le d$. For $t=0$ we have $w=z$ and
+$s\ge k(k+z)\ge1+z$, giving $2w<d$. For $t=1$ we have $w=z+1$ and
+$z\ge2$. Proposition~\ref{prop:both} gives
+\[
+         s\ge k(k+z)+w-k\ge z+w,\qquad
+         d\ge 2z+w=3w-2>2w .
+\]
+Finally if $t\ge2$ then $s\ge tw\ge2w$. This suffices if $z>0$.
+When $z=0$ use $t=w\ge3$ to obtain strict inequality as well.
+
+The signed maps separate points by their first coordinates and have
+the opposite-pair property on the minus summand. Thus equality at
+defect zero follows from Proposition~\ref{prop:gap}.
+\end{proof}
+
+For $d=4$ two-dimensional wedge kernels do occur. The examples
+below also explain why the rational behaviour can differ between
+two primes on one field.

@@ -1,0 +1,362 @@
+\section{The index and the number of free slopes}\label{sec:index}
+
+The degree in Proposition~\ref{prop:product} counts a finite fibre.
+There is a numerical invariant even when the solutions have positive
+dimension. Its parity gives an exponential obstruction to constructions
+over the matrix field.
+
+Work over $K_0=F(R)$ as in Section~\ref{sec:fields}. Fix the support
+and silent set and prescribe all but $n$ diagonal slopes in $F$,
+where $0\le n\le s$. Put $A=R_{I,I}-\diag\lambda$,
+$D=R_{Z,I}$ and $C=R_{I,Z}$. Consider two problems for the remaining
+$n$ slopes.
+\begin{enumerate}
+\item Require the vertical matrix with blocks $A,D$ to have kernel
+of dimension $k$ with $1\le k\le s$. Set $h=k$.
+\item Require in addition that the horizontal matrix with blocks
+$A,C$ have right kernel of dimension $h=t+z$.
+Here $0\le t\le s$ and $|k-t|\le z$.
+\end{enumerate}
+In either case the slopes must be finite. Define a partition with
+$h$ rows, allowing trailing zeros, by
+\[
+ \rho_i=
+ \begin{cases}
+ k+z & i\le k,\\
+ t   & k<i\le h.
+ \end{cases}
+ \qquad q=|\rho|.
+\]
+In the second problem $q=Q$, the lower bound in
+Proposition~\ref{prop:both}. The first problem gives a
+rectangle and applies to the other orientation by transposition.
+
+The \emph{index} of a variety is the greatest common divisor of the
+degrees of its closed points over the base field. A point over a finite
+extension contributes a multiple of the degree of its underlying
+closed point. Write $f^\lambda$ for the number of standard Young
+tableaux of shape $\lambda$.
+
+\begin{proposition}\label{prop:index}
+In either problem solutions exist over an algebraic closure precisely
+for $n\ge q$. In that case the variety of solutions is integral of
+dimension $n-q$ over $K_0$. The index of every nonempty Zariski open
+part defined over $K_0$ is
+\begin{equation}\label{eq:gcd}
+ \gcd\left\{f^\lambda\ \middle|\
+   \lambda_1\ge\cdots\ge\lambda_h\ge0,\quad
+   \lambda_i\ge\rho_i,\quad |\lambda|\le n\right\}.
+\end{equation}
+For $n=q$ there are exactly $f^\rho$ distinct geometric solutions.
+\end{proposition}
+
+\subsection{A bundle of incidences}
+
+Adjoining independent variables does not change an index. Extension
+of a finite point gives one divisibility. Conversely, spread a point
+of degree $d$ over the rational function field to a finite free
+family of rank $d$ over a nonempty open in affine space. This can be
+done by taking a primitive element, clearing denominators in its
+monic polynomial and the point, and shrinking the base to retain
+membership in the required open. Specializing at a rational point
+of this base gives a zero-cycle of degree $d$. The ground field
+is infinite.
+
+Replace each variable column of the vertical matrix by
+$u_i b_i-v_i a_i$, with $[u_i:v_i]\in\PP^1$ and both columns of
+length $s+z$ independently variable. Use one independent $b_i$
+for each fixed column. The horizontal matrix uses the first $s$
+rows of these columns together with $C$. All entries of $C$ are
+again independent. This gives the original model on $u_i\ne0$
+after purely transcendental extension. Indeed complete the top
+parts of the $a_i$ to a square matrix $P$ with the corresponding
+standard columns at all other indices. Multiply the first $s$
+rows by $P^{-1}$, also on $C$. Subtract combinations of those rows
+from the bottom $z$ rows to kill the bottom parts of the $a_i$.
+These changes preserve both ranks. All transformed data remain
+independent over the field of the $a_i$. Add the frozen constants
+back at the prescribed positions. Any other entries of $R$ are
+independent variables.
+
+Let $\mathcal P$ be the affine parameter space of these data.
+Write $H_i$ for the hyperplane classes on $Y=(\PP^1)^n$. On $Y$
+let $V$ have one summand $\mathcal O(-H_i)$ per free column and
+trivial summands at the other positions. Thus the top and bottom
+blocks define maps
+\[
+    L:V\oplus\mathcal O^z\longrightarrow\mathcal O^s,\qquad
+    J:V\longrightarrow\mathcal O^z
+\]
+where the last $z$ source coordinates of $L$ give the block $C$.
+For the first problem we can keep the unused variables of $C$.
+Form the tower $X$ of flags
+\[
+ 0=U_0\subset U_1\subset\cdots\subset U_h,\qquad
+ \dim U_i=i,\quad U_k\subset V,\quad U_h\subset V\oplus\mathcal O^z .
+\]
+Over this tower the incidence $\mathcal T$ in $\mathcal P\times X$
+is cut out by $L(U_h)=0$ and $J(U_k)=0$. These $sh+zk$
+equations are independent on every fibre, since the evaluation
+of each variable column at its projective coordinate is onto.
+Thus $\mathcal T$ is a vector bundle over $X$, smooth and integral,
+and proper over $\mathcal P$. Put
+\[
+  b=\binom{k}{2}+\binom{h-k}{2},\qquad e=n-q .
+\]
+Choosing $U_k$ and then $U_h/U_k$ gives
+\[
+ \dim\mathcal T-\dim\mathcal P
+ =n+k(s-k)+(h-k)(s+z-h)+b-sh-zk=e+b
+\]
+when $h=t+z$. The same formula with the term involving $h-k$
+omitted holds for $h=k$. Forgetting the intermediate flags removes
+$b$ dimensions. If $n<q$ the remaining incidence cannot dominate.
+
+The exact ranks are nonempty open conditions in this total
+incidence. One may take $\ker L=U_h$ in the second problem.
+For general flags $\dim(U_h\cap V)=\max(k,t)$, so the $z$
+bottom rows killing $U_k$ can be chosen to cut $U_h\cap V$
+down to $U_k$. For the first problem choose the combined vertical
+map with kernel $U_k$. In both cases one may take the projective
+coordinates finite and all coordinate forms nonzero on $U_k$.
+
+\subsection{Computing all possible degrees}
+
+Use Chow groups with integral coefficients. The facts needed are
+the projective bundle formula, generation by pullback for a vector
+bundle and the top Chern class of a regular section
+\cite{Ful,Stacks}. We detail the flag calculation, using the same
+projective bundle method as in \cite{DP}.
+
+Write $x_i=c_1((U_i/U_{i-1})^*)$ and put $N_i=s$ for $i\le k$,
+$N_i=s+z$ otherwise. The map choosing the $i$th line is the
+projective bundle of lines in a bundle of rank $N_i-i+1$.
+It follows that the Chow groups of $\mathcal T$ are generated by
+pullbacks of monomials
+\[
+       \prod_{a\in S}H_a\prod_{i=1}^h x_i^{d_i},\qquad d_i\ge0 .
+\]
+We need codimension $e+b$. The proper pushforward to $\mathcal P$
+of such a class is an integer times $[\mathcal P]$. By the projection
+formula the integer is the integral over $X$ after multiplication
+by the top Chern class of the equations, which is
+\[
+                \prod_{i\le k}x_i^{s+z}\prod_{i>k}x_i^s .
+\]
+Put $c_j=[T^j]\prod_a(1-H_aT)^{-1}$ for $j\ge0$, and $c_j=0$
+for $j<0$. The pushforward of $\prod x_i^{a_i}$ to $Y$ is
+\begin{equation}\label{eq:flagformula}
+                   \det(c_{a_i-N_i+j})_{1\le i,j\le h}.
+\end{equation}
+Indeed at step $i$ the power $N_i-i+l$ maps to the coefficient
+of $T^l$ in $\prod_{\nu<i}(1-x_\nu T)\sum_j c_j T^j$.
+Applying this rule from the last line to the first is equivalent to
+multiplying by $\prod_{\nu<i}(1-x_\nu/x_i)$ over all pairs and
+then replacing each $x_i^a$ by $c_{a-N_i+i}$. The product of
+differences is $\det(x_i^{j-i})$, giving~\eqref{eq:flagformula}.
+
+After multiplication by the top Chern class, set
+\[
+ d'_i=a_i-N_i=
+    \begin{cases}d_i+z&i\le k,\\ d_i-z&i>k.\end{cases}
+\]
+Equal values give zero. Sort the $d'_i$ in strictly decreasing
+order $v_1,\ldots,v_h$ and set $\lambda_i=v_i+i$. At least $k$
+values are $\ge z$, so $\lambda_i\ge k+z$ for $i\le k$.
+All are $\ge-z$, giving $\lambda_i\ge t$ on the remaining rows.
+The result is a partition containing $\rho$ and
+$|\lambda|=n-|S|$ by the codimension condition. Conversely any
+partition in~\eqref{eq:gcd} occurs by taking $d'_i=\lambda_i-i$
+in the original order and $|S|=n-|\lambda|$. All $d_i$ are then
+nonnegative.
+
+Since $c_j=(\sum_a H_a)^j/j!$, the integral up to sign is
+\begin{equation}\label{eq:tableaux}
+ |\lambda|!\det\left(\frac1{(\lambda_i-i+j)!}\right)_{1\le i,j\le h}
+                         = f^\lambda ,
+\end{equation}
+with a negative factorial in the denominator denoting a zero entry.
+For example the equality follows by taking the indicated alternant
+coefficient in the Vandermonde times $(\sum x_i)^{|\lambda|}$.
+The coefficients count paths from the strict staircase by unit
+steps incrementing one exponent. At a collision two terms with
+opposite signs cancel by interchanging the two paths up to their
+first meeting. Equivalently, multiplication by the sum increases
+one exponent in each alternant, terms with equal exponents being
+zero. This gives the corner recursion for standard tableaux.
+
+Taking $\lambda=\rho$ proves dominance, and the generic fibre
+is integral. It is smooth since the total space is regular and
+the field has characteristic zero. On the open of exact ranks
+and finite slopes, the two subspaces are determined by the slopes
+and vary regularly by minors. The remaining flags are ordinary
+flags inside these subspaces and their quotient, with rational
+choices over any field of definition. Thus the unflagged solution
+space is integral of dimension $e$. For $e=0$, $d_i=k-i$ on the
+first block and $d_i=h-i$ on the second. Their monomial integrates
+to one on the intermediate flags by the projective bundle formula.
+The degree $f^\rho$ therefore counts the geometric points of the
+unflagged problem, since a generically finite map is separable here.
+
+The index of the projective generic fibre is the gcd of all the
+pushforward degrees just computed. In fact a closed point gives
+a cycle by closure, and a cycle of the required dimension gives
+a zero-cycle on the generic fibre with that pushforward degree.
+The index is unchanged upon taking any nonempty open of a smooth
+integral projective variety. To see this for a point over a finite
+extension, work over its field and in the component through the
+point. This component meets the open by geometric smoothness and
+dominance of components under field extension. In positive dimension
+take an integral curve through the point, smooth there and meeting
+the open. In local parameters one can cut by a general line direction
+avoiding the initial form of a nonzero local equation vanishing on
+the excluded set. Normalize the projective curve. For all sufficiently
+large $l$, the linear system of $l$ times the rational point is
+base point free by Riemann--Roch. Over the infinite field a member
+can avoid the finite excluded set. Taking two consecutive degrees
+and pushing down gives the asserted divisibility. Dimension zero is
+immediate. Applying this argument before forgetting the intermediate
+flags gives~\eqref{eq:gcd} on every indicated open. This proves
+Proposition~\ref{prop:index}.
+
+\subsection{The first odd coefficient}
+
+\begin{corollary}\label{cor:odd}
+Fix $n\ge q$. In the first problem every nonempty open part admits
+a point over a finite extension of odd degree if and only if
+\begin{equation}\label{eq:oddthreshold}
+ n\ge N(k,z):=z+1+B_z(2^{k-1}-1),\qquad
+ B_z=\min\{2^a\mid a\ge0,\ 2^a\ge z+3\}.
+\end{equation}
+For the second problem with $k=t$ and $z=1$ the threshold is
+$2^{k+2}-4$.
+\end{corollary}
+
+\begin{proof}
+For the first assertion write $r=k$ and $m=r+z$.
+We give the parity argument to account for the specific power of two
+in~\eqref{eq:oddthreshold}. For background on odd tableaux see
+\cite{APS}. In characteristic two consider
+\begin{equation}\label{eq:alternant}
+ \det(x_i^{j-1})_{1\le i,j\le r}\left(\sum_i x_i\right)^u .
+\end{equation}
+By the same Schur expansion, the coefficient at an exponent vector
+with distinct entries is $f^\lambda$ modulo two, where one sorts
+the exponents in decreasing order and subtracts $(r-1,\ldots,0)$.
+The requirement $\lambda_r\ge m$ is that every exponent be at least
+$m$. Repeated exponents have zero coefficient, by the integral
+alternating identity before reduction.
+
+Expanding the power in~\eqref{eq:alternant} by its binary digits
+shows how to count the coefficient. Start with a permutation of
+$0,\ldots,r-1$. Assign each power of two in the binary expansion of
+$u$ to one coordinate, adding it to the exponent there. Call the
+resulting increments $d_i$. The assignment is determined by the
+increments since their binary supports are disjoint.
+
+Every increment must be at least $z+1$. At most one can be below
+$B_z$. Indeed the sum of two such increments would be at most
+$B_z-1$ by disjointness. But their initial exponents sum to at most
+$2r-3$, and the final two distinct exponents sum to at least
+$2m+1$. The required increase is at least $2z+4\ge B_z$.
+The $r-1$ largest increments therefore have distinct highest bits
+at least $B_z$, proving $u\ge N(r,z)$.
+
+At equality the increments must be the list
+\[
+            z+1,\quad B_z,\quad 2B_z,\quad\ldots,\quad 2^{r-2}B_z
+\]
+with only the first term for $r=1$. They have disjoint binary
+supports. Pair them in that order with the decreasing initial
+exponents. The final exponents strictly increase, starting at $m$,
+since the first gap of increments is at least two and so is every
+later gap. This particular ordered vector occurs exactly once.
+The smallest increment can give at most the first final exponent,
+so it must occur first, using the largest initial exponent. Delete
+these two entries and repeat the same argument. The coefficient
+is odd.
+
+For the second assertion put $r=h=k+1$. The partition $\rho$ is
+the $r$ by $r$ square with its bottom right box removed. Thus the
+smallest exponent must be at least $r-1$ and the next at least
+$r+1$. If two increments are below four, their sum is at most
+three. The only possibility uses initial exponents $r-2,r-1$
+and final exponents $r-1,r+1$. No third increment can be below
+four. These contributions cancel in pairs. At the two positions
+ordered by final exponent, the two possible assignments are
+\[
+   (r-2)+1,\ (r-1)+2
+   \qquad\text{and}\qquad
+   (r-1)+0,\ (r-2)+3 .
+\]
+They use exactly the same bits. Every surviving term thus has at
+least $r-1$ increments with distinct highest bits at least four.
+This gives $u\ge 4(2^{r-1}-1)$. At equality use
+$0,4,8,\ldots,2^r$ in that order with decreasing initial exponents.
+The second final exponent is $r+2$, so the cancelling case does
+not occur. Uniqueness follows from the same smallest-increment
+argument as above.
+\end{proof}
+
+For example with $k=t=2$ and $z=1$, each separate problem has odd
+degree threshold six. The joint dimension bound is eight and the
+joint odd degree threshold is twelve. At eight free positions the
+joint degree is $f^{(3,3,2)}=42$.
+
+
+\input{prime}
+
+\subsection{Consequences over three fields}
+
+For the one-sided bounds we use $r$ for the requested kernel
+dimension. In the character problem a direction over an odd degree extension
+of $F(R)$ has all its slopes in that extension. Freeze those in $F$.
+The two ranks in~\eqref{eq:twokernels} give the lower bound
+\[
+    \#\{i\in I\mid\lambda_i\notin F\}
+             \ \ge\ N\bigl(\max(k,w-z),z\bigr).
+\]
+Indeed apply the proposition to either orientation with a positive
+kernel dimension. An extension with the required rank contains a
+kernel plane over that field. If fewer than $r(r+z)$ positions are free,
+the dimension count already rules this out. For the first orientation
+alone the bound $N(k,z)$ is sharp over odd degree extensions when
+$s\ge N(k,z)$. Take the open with exact rank, all coordinate forms
+nonzero on its kernel and every required external form nonzero there.
+These are nonempty open conditions by the free incidence coordinates
+on the affine part. The horizontal rank is generically
+$\min(s,s-k+z)$ by the additional independent columns, so one can
+also require $w=\max(k,z)$. A rational vector avoiding the finitely
+many forbidden hyperplanes exists over the resulting infinite field.
+
+Over the reals a positive odd degree gives a real point for general
+real data. To see this, take an odd degree point on the exact-rank
+open over the rational function field over $\mathbb R$, and spread
+it to a finite étale family over an open in the data. Complex
+conjugation must fix a point of each real fibre there. For the
+missing diagonal we may use the full matrix as data, since the
+input diagonal is absorbed by translating the unknowns.
+The resulting open projects to an open of off-diagonal data,
+and the unused diagonal can be chosen real there. Thus the following
+are sufficient orders for generic real completion to corank at least
+$r$. We include the earlier bound of \cite[Proposition~4.1]{DK}.
+The last column uses the construction of Section~\ref{sec:rational}.
+\[
+ \begin{array}{c|r|r|r}
+ r&\text{Dressler--Krone}&N(r,0)&
+         \text{rational section}\\ \hline
+ 2&5&5&5\\
+ 3&21&13&17\\
+ 4&85&29&49\\
+ 5&341&61&129
+ \end{array}
+\]
+In particular the real bound is $2^{r+1}-3$. Even index is an
+obstruction over odd degree extensions of the function field. It
+does not imply failure of real completion.
+
+Finally, under Theorem~\ref{thm:D} the obstruction applies with
+$F=F_*$ and $R$ the arithmetic regulator. An odd degree field of
+definition need not embed in $\Qp$. Conversely a point of $\Qp$ can
+have even degree over $F_*(R)$. We give examples of the latter
+phenomenon in Section~\ref{sec:higher}.

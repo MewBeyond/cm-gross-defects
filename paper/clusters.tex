@@ -1,0 +1,344 @@
+\subsection{The entire descent difference in degree twenty-six}
+\label{sec:allperiods}
+
+For the first field of~\eqref{eq:periodfields} we can dispense
+with Log even for the classification of all failures. We give
+a counting formula after \emph{any} finite coefficient extension.
+It depends only on the residue degree and is periodic. The
+count at the base field is only a small part of the
+geometric count.
+
+\begin{proposition}\label{prop:allperiods}
+Take $q=53$, $p=2526299$ and the field of
+Proposition~\ref{prop:periodfields}. Over any finite extension
+$L$ of $\Qp$ only the second level can have
+$\mathcal C_r\ne\mathcal G_r$. Every point of difference has
+defect zero. Over $\Qp$ the difference has size $1686$.
+The counts by number of silent pairs are as follows. The
+middle columns count directions through which there pass
+finitely many but at least two geometric thin three-spaces,
+and the number of those directions with a rational witness.
+\begin{equation}\label{eq:allbase}
+\begin{array}{r|r|r|r}
+ z&\text{directions}&\text{witness exists}&\text{difference}\\\hline
+ 4 &720&353&367\\
+ 5 &1268&617&651\\
+ 6 &1716&1048&668
+\end{array}
+\end{equation}
+With $f$ the residue degree of $L$, the full count of points
+of difference is
+\begin{equation}\label{eq:countall}
+        \sum_{\substack{e\mid f\\2e\nmid f}}e\,b_e
+          +299\,\mathbf 1_{2\nmid f,\ 3\nmid f}
+          +369\,\mathbf 1_{5\nmid f}.
+\end{equation}
+Here $b_e$ counts the nonsplit quadratic tests at closed points
+of degree $e$ in the first two rows together. The finite list
+is specified below. No unramifiedness of $L$ is required.
+\end{proposition}
+
+\begin{proof}
+\secmark{Limiting the silent set.}
+The two rank hypotheses have been checked. A direction off
+the minus space has wedge nullity one. For a minus direction
+with $z$ silent pairs use~\eqref{eq:residualspace}. Ignore the
+remaining maps of rank below two. A subspace of codimension
+$t$ in $H_x$ is thin if and only if its annihilator meets each
+of the remaining row two-spaces nontrivially. With at most
+three two-spaces, existence always descends. For $t=1$ take
+the intersection, and for $t$ at least the number of two-spaces
+take one vector from each. The case $t=0$ is immediate. With
+three spaces and $t=2$ one needs a dependence among three
+nonzero representatives. Equivalently the sum map on the
+external direct sum has nonzero kernel. A relation with a
+zero component can be used by filling that slot arbitrarily
+and giving it coefficient zero. All these tests are rational
+linear algebra.
+
+These small lists cannot yield a finite multiple three-space
+fibre either. It suffices to consider $k=1$ and $e\ge4$ as
+in Proposition~\ref{prop:allmarks}. The common kernel of the
+silent pairs on $H_x$ is zero. For a two-plane in $H_x$ the
+Grassmannian has dimension $2(e-2)$ and there are at most
+three hyperplane equations. Thus every nonempty fibre has
+positive dimension. At the other extreme, six prescribed silent
+indices already force one of the marks of~\eqref{eq:periodfields},
+with no seventh index, over any coefficient extension.
+
+\smallskip
+\secmark{Rows that vanish in the horizontal system.}
+For $z=4,5$ now let $I$ denote the entire complement of $Z$,
+even if some of its coordinates vanish. Write $s=13-z$ and
+$B=R_{I,I}$, using the normalized regulator throughout.
+Write $x$ for the coordinates in $I$ and $y=Bx$. We need
+only consider $e=w-k\ge4$. If the $s$ rows of the horizontal
+system have a relation with coefficients $a_i$, put
+$l_i=x_i a_i$. Then
+\[
+              C^\top l=0,\qquad B^\top l=(a_i y_i)_i,
+\]
+so~\eqref{eq:seventy} holds. Also $l\ne0$, since at any index
+with $x_i=0$ the row is a nonzero coordinate row up to scale.
+The same argument works on the special fibre away from new
+silent pairs. Thus with four silent pairs we must have a
+solution to~\eqref{eq:seventy}, since $w\ge5$. With five
+pairs we first exclude any such solution.
+
+Here and throughout this calculation work modulo $p$ with
+bases of the two kernels $\ker D,\ker C^\top$ from row
+reduction, using the free coordinates in order. Indices in $I$
+and $Z$ are each increasing. The two bases have $s-z$ columns.
+For $z=5$, multiply the first seven equations
+of~\eqref{eq:seventy} by all six quadratic monomials in
+the first three parameters. The resulting $42$ by $30$ matrix
+of coefficients of bidegree $(3,1)$ has rank $30$ for every
+five-set. Thus no projective solution exists, even over the
+algebraic closure or on lifting. In particular $w=5$ whenever
+the silent set is exactly this five-set. With $e\ge4$ this
+forces $k=1$. We must test the rank of the five silent wedges
+in a four-space. The eight points with a new silent index
+are distinct on the special fibre and all other coordinates
+on $I$ there are nonzero. At such a point the rank and
+surjectivity checks for the blowup in the proof of
+Proposition~\ref{prop:allmarks} follow from the six-set
+calculation: the seven rows have rank seven, and each of the
+six wedge rows on the quotient is nonzero by independence.
+This gives the same bundle construction over $\Zp$.
+
+\smallskip
+\secmark{Two finite linear calculations.}
+We describe the certificate so it can be checked using only
+arithmetic in finite rings. Let $U$ be the kernel of a matrix
+of homogeneous coefficient rows, whose elements we view as
+linear functionals on the monomials. In the four-set calculation
+these are monomials of bidegree $(5,1)$. In the five-set
+calculation they are ternary monomials of degree $22$.
+Write $Y_j$ for the parameters of the first block, from index
+zero. On $U$ let $A_j$ be restriction to monomials multiplied
+by $Y_j$, starting one degree lower in that block. For a linear
+form $l_0$ let $A(l_0)$ be the corresponding combination.
+The checks are
+\[
+ \begin{array}{c|r|r|r|l|r}
+ z&\text{rows}&\text{columns}&\dim U& l_0& \rk A(l_0)\\\hline
+ 4&560&630&70&Y_0&70\\
+ 5&286&276&213&Y_0+Y_1+Y_2&213 .
+ \end{array}
+\]
+In both cases the equations
+$A_j=A(l_0)T_j$ have exact solutions with commuting $T_j$.
+For $z=4$ the rows are the first eight bilinear equations
+multiplied by all $70$ monomials of degree four in the five
+first parameters.
+
+For $z=5$ take the exterior product of the five test sections
+of $\bigwedge^2\mathcal H^\vee$. By the canonical isomorphism
+\[
+       \bigwedge^5\big(\bigwedge^2\mathcal H^\vee\big)
+          \simeq \bigwedge^2\mathcal H\otimes
+                      (\det\mathcal H^\vee)^3
+\]
+this is a bivector with a line bundle factor. Lifting and
+wedging with the marked column gives a three-vector with
+$286$ coordinates in
+\[
+                    \mathcal O(22h-3\textstyle\sum E_i).
+\]
+Indeed the determinant contributes $3(7h-\sum E_i)$ and
+the marked line contributes $h$. These coordinates are
+ternary forms of degree $22$ vanishing to order at least
+three at the eight base points. After removal of the specified
+factors they test the rank everywhere on the blowup.
+
+Here is an explicit way to calculate the forms. Put $I$ first
+and number all thirteen indices from zero in this order. Use
+$Y_0=1$, so $x_5=1$. For the horizontal matrix $M$ take
+pivot columns $0,1,2,3,4,6,7,8$, with determinant $c$.
+Take the four columns $V$ in its kernel with entry zero
+at index $5$ and identity in the last four rows. On these
+columns form the five by six matrix of silent wedges, and
+let $b$ be its vector of signed maximal minors, using increasing
+pairs. Up to one constant sign the three-vector is
+\begin{equation}\label{eq:threevec}
+                    c^3 x\wedge(\bigwedge^2 V)b ,
+\end{equation}
+extending $x$ by zeros. In fact the kernel volume from the
+eight rows of $M$ is $c$ times the volume from $[x\ V]$, up
+to that sign. This explains the cube and avoids any pointwise
+renormalization in interpolation. Use a translated triangular
+grid $(Y_1,Y_2)=(i+a,j+2a)$ with $i,j\ge0$, $i+j\le22$ and
+all pivots valid. The evaluation matrix is invertible, for
+example by ordering the successive falling factorials by total
+degree. Further evaluations check the interpolation.
+
+\smallskip
+\secmark{Separating the points.}
+An evaluation vector in $U$ cannot come from $l_0=0$, by
+injectivity of $A(l_0)$. With $l_0=1$ it is a joint eigenvector
+of the $T_j$ with eigenvalues $Y_j$. Conversely a joint
+eigenvector gives an evaluation: in a functional applied
+to $Y_j m$ replace $Y_j$ by the eigenvalue times $l_0$.
+Repeat monomial by monomial. The sum of the $T_j$ with the
+coefficients of $l_0$ is the identity. In the bidegree case
+the remaining functional on the linear monomials of the
+second block supplies its nonzero coordinates. Thus its
+evaluation annihilates all eight bilinear equations.
+
+Use the characteristic polynomial of $T_1$. In the four-set
+case it is squarefree of degree $70$. In the five-set case
+let $a_i$ be the eight values of $Y_1/l_0$ at the base points.
+All are defined and distinct. The characteristic polynomial is
+\[
+                     h_*(X)\prod_i (X-a_i)^6
+\]
+with $h_*$ separable of degree $165$ and prime to the other
+factors. The six jets at each base point, evaluation and the
+Taylor coefficients of orders one and two in two variables,
+are independent in $U$. They span the generalized eigenspace
+there, since multiplication by $Y_1-a_i l_0$ lowers the order
+on functionals. In particular no other point has this same
+eigenvalue. Nor does any point of the exceptional curve survive.
+If the cubic terms all vanished along one tangent direction,
+taking the degree-three coefficient in that direction would
+give a seventh independent functional in this generalized
+eigenspace. Independence follows already on polynomials of
+degree at most three in the chart $l_0=1$. This also verifies
+the correction for the eight base points in~\eqref{eq:onesixtyfive}.
+
+Every other eigenvalue is simple and gives precisely one
+projective solution. These points are reduced. Indeed a tangent
+vector would lift the corresponding evaluation to a simultaneous
+eigenvector over the dual numbers. For a simple eigenvalue of
+$T_1$ the eigenvalue and eigenline have no such nonconstant lift.
+Evaluation in either monomial system separates tangent vectors,
+as can be seen by taking ratios with a nonzero monomial.
+Thus for $z=4$ the eight bilinear equations have invertible
+local Jacobian. For $z=5$ we check below that the wedge rank
+is exactly four at every solution. On a chart with a unit
+four-minor, the rank condition is given by just two equations
+after elimination, so again the local Jacobian is invertible.
+
+\smallskip
+\secmark{The final quadratic tests.}
+Work in the algebra of the simple part $h_*$, using the entire
+characteristic polynomial for four indices. All coordinates
+are read there by cyclic linear algebra. For example take a
+row $u$ whose first $\deg h_*$ translates $uT_1^j$ are
+independent and $u h_*(T_1)=0$. In the five-set case first
+apply $\prod_i(T_1-a_i)^3$ to a row to kill the base jets.
+Writing $uT_j$ in the resulting basis gives $Y_j$ as a
+polynomial in $Y_1$. Every $x_i$ on $I$ is verified to be a
+unit in this algebra. The horizontal matrix has rank eight.
+For four indices we use its first eight rows and first eight
+columns for the unit minor, and for five the same pivot choice
+as in~\eqref{eq:threevec}. Set the omitted active coordinate
+to zero when lifting the remaining four variables to kernel
+columns. These give a frame modulo $x$.
+
+Let $G$ be the Gram matrix of the first four silent wedges
+on this frame, for the symmetric pairing given by exterior
+product into the chosen volume. Its determinant $\Delta_0$
+is a unit. For five indices the last wedge lies in their
+span, checked also by direct substitution. In particular the
+four-space has no common kernel vector of the remaining pairs,
+since wedges factoring through a three-space would have zero
+pairing. This checks $k=1$. The orthogonal two-space has
+determinant $-1/\Delta_0$ modulo squares, by the three hyperbolic
+pairs in the ambient six-space. Thus the two simple roots on
+the Klein quadric are rational exactly when $\Delta_0$ is a
+square. For each monic irreducible factor $g$ of $h_*$ take
+the quadratic character of
+$\operatorname{Res}(g,\Delta_0)$, the norm from that residue
+field. This gives the test over the minimal field of the point.
+
+All these reductions lift without losing or gaining solutions.
+The projective equations for four indices and the blowup for
+five are proper. Each special point has a unique lift over the ring of integers of any
+coefficient field containing the residue point on reduction by the Jacobian tests
+and Hensel's lemma, and the same applies to the two simple
+sheets. The rank conditions persist by the indicated unit
+minors. A lift over a ramified extension still reduces to a
+point over its residue field, and uniqueness gives the same
+classification. The six-set calculation of~\eqref{eq:normalcounts}
+uses five simple sheets and gives the last two terms
+of~\eqref{eq:countall}. In each quadratic test a nonsplit
+point of degree $e$ contributes its $e$ conjugates exactly
+when $e\mid f$ and $2e\nmid f$. This proves the formula.
+\end{proof}
+
+Here is the complete list of $b_e$. Each row gives eleven
+successive values starting at $e=j$. All values after
+$165$ vanish. The files \code{matrix13.py} and \code{fibres53.json}
+give the calculation and signed degrees for every silent set,
+using negative signs for nonsplit tests. The script
+\code{fibres.py} separately reconstructs all $1988$ rational
+points of the two calculations from the listed parameters,
+differentiates their rank conditions and tests the quadratic
+forms without extension field arithmetic.
+\begin{equation}\label{eq:allbe}
+\begin{array}{r|rrrrrrrrrrr}
+j& b_j& b_{j+1}&b_{j+2}&b_{j+3}&b_{j+4}&b_{j+5}
+ &b_{j+6}&b_{j+7}&b_{j+8}&b_{j+9}&b_{j+10}\\ \hline
+1&1018&518&350&246&215&142&155&132&104&108&86\\
+12&94&73&60&67&64&47&48&61&57&59&34\\
+23&37&41&45&34&19&35&38&35&27&41&32\\
+34&20&31&28&23&28&24&24&25&30&19&22\\
+45&26&25&23&25&24&18&15&21&29&16&15\\
+56&24&15&18&19&15&15&16&21&16&18&13\\
+67&23&14&12&10&14&11&13&12&10&7&5\\
+78&10&8&12&2&13&6&8&14&5&7&9\\
+89&10&7&11&8&9&9&5&4&2&6&3\\
+100&7&7&8&3&10&4&5&4&7&9&8\\
+111&4&4&4&5&7&6&7&5&7&5&5\\
+122&5&6&4&3&10&1&3&4&3&6&6\\
+133&6&4&6&6&3&4&9&6&10&3&2\\
+144&9&6&8&2&7&6&6&6&0&4&3\\
+155&8&3&3&1&2&6&6&3&2&4&4
+\end{array}
+\end{equation}
+For example $Z=\{0,1,2,3\}$ has signed degrees $1,23,-46$.
+For $Z=\{0,1,2,3,4\}$ they are $-1,-2,-14,29,119$.
+The numbers of closed points in the four-set and five-set
+calculations are $3443$ and $7349$ respectively. Of their
+sum, $5462$ give nonsplit quadratic tests.
+
+\begin{corollary}\label{cor:period1280}
+In this example all levels descend over $L$ if and only if
+$1280\mid f$. The largest possible size of the difference
+is $67497$. It is attained precisely for odd $f$ divisible
+by every odd integer through $165$. The least positive period
+of the count in $f$ is $2\operatorname{lcm}(1,2,\ldots,165)$.
+\end{corollary}
+\begin{proof}
+For each $0\le a\le7$ there is a positive $b_{2^a}$.
+Thus the quadratic part vanishes exactly for $256\mid f$,
+and then the remaining obstruction vanishes exactly for
+$5\mid f$. For the maximum, the sums of $e b_e$ at successive
+$2$-adic valuations $0$ through $7$ are
+\[
+                       67497, 32428, 17532, 8384, 4928, 2656, 1024, 384 .
+\]
+Only one of these groups can contribute at a time. For
+odd $f$ omission of $3$ or $5$ loses at least $3b_3$ or
+$5b_5$ respectively, more than the gain from the last two
+terms of~\eqref{eq:countall}. All odd indices through $165$
+have positive coefficients. This gives the extremal assertion.
+
+Each indicator in~\eqref{eq:countall} is periodic with period
+dividing $2\operatorname{lcm}(1,\ldots,165)$. Conversely, let
+$t$ be any positive period. Compare the values at $1280$ and
+$1280+t$. The vanishing criterion forces $1280\mid t$. Now take
+an odd $f$ divisible by all odd integers through $165$, for instance
+their lcm. Both $f$ and $f+t$ attain the maximum. Thus every
+odd integer through $165$ also divides $t$. Together with
+$256\mid t$ this proves minimality.
+
+An independent check uses the expansion of the count in the
+indicators $\mathbf 1_{j\mid f}$ with coefficients $c_j$. For
+each index $j$ maximal for divisibility among those with nonzero
+coefficient, the Fourier coefficient at $1/j$ on the cyclic group
+of the displayed period is $c_j/j\ne0$. Every period is thus
+divisible by $j$. Here $c_{256}=-128 b_{128}$, and $c_j=j b_j$
+at each maximal odd prime power through $165$.
+\end{proof}

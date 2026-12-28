@@ -1,0 +1,521 @@
+\section{Ordinary class groups in abelian layers}\label{sec:three}
+
+We turn from the coinvariants of $C'(E)$ to the full primary group
+$C(E)$, with the primes above $p$ retained. Throughout this section
+$K=K_1$ or $K_2$ and $p=101$. We first compute a canonical quotient
+of $C(E)$ for every abelian layer containing the cyclotomic layer
+of the same exponent. In Theorem~\ref{thm:J} we detect when the
+quotient already gives the whole group of minimum order. The
+calculation uses the lower central series over the \emph{ground}
+field. For background on nilpotent factors in class field theory
+and the related filtration by powers of the augmentation ideal
+on the ideal class group, see Furuta \cite{Fur}.
+
+\subsection{Ramification and abelianization}
+
+Let $G$ be the maximal pro-$p$ Galois group over $K$ unramified
+away from $p$. Its abelianization $\mathcal A$ is free over $\Zp$
+of rank five by Section~\ref{sec:finite}. Thus $G$ is free pro-$p$
+of rank five by the criterion for $p$-rationality
+\cite[p.~1]{LQ}. This use of freeness is important for the lower
+bounds below. Again use coordinates dual to~\eqref{eq:intsign}.
+Write
+\[
+ \mathcal A=\Zp e_+\oplus L,\quad L=\Zp^4,\qquad
+ u_{i,\pm}=(1,\pm e_i),\quad v_{i,\pm}=(0,\pm M_{i,*}).
+\]
+Complex conjugation acts by $+1,-1$ on the two summands.
+The first projection cuts out the cyclotomic tower, since the
+cyclotomic character on principal units is the same at all places
+and its pro-$p$ part is surjective. Local reciprocity gives
+generators $\sigma_{i,\pm},\varphi_{i,\pm}$ of each decomposition
+subgroup in $G$, mapping to $u_{i,\pm},v_{i,\pm}$, respectively,
+with the first in inertia. In detail, take a lift in local inertia
+of the normalized principal unit and a lift of the uniformizer in
+the local maximal pro-$p$ group. They generate by the Frattini
+criterion since they generate its abelianization. In every abelian
+image the first generates inertia. Choose conjugate places and
+conjugate lifts for the two signs, using an involution lifting
+complex conjugation to the algebraic closure.
+
+For any finite abelian $p$-extension $E/K$ unramified away from $p$,
+let $P$ be the Galois group over $K$ of the Hilbert $p$-class
+field of $E$. It is a finite $p$-group and a quotient of $G$.
+The kernel over $E$ is $C(E)$. Inertia in $P$ maps injectively
+to the abelian group $\Gamma=\Gal(E/K)$. Hence every local
+commutator vanishes in $P$, being both in inertia and trivial in
+$\Gamma$. If $s_v$ is the exponent in the inertia order $p^{s_v}$
+of $\Gamma$ at $v$, then
+\begin{equation}\label{eq:genus}
+              P^{\rm ab}=\mathcal A/\sum_{v\mid p}\Zp\, p^{s_v}u_v .
+\end{equation}
+Indeed these relations hold in $P$. The displayed group is finite
+since the $u_v$ generate $\mathcal A$, and its field is unramified
+over $E$ since the inertia orders already agree. This proves the
+reverse inclusion of relations.
+
+Assume for now that $\Gamma$ has exponent $p^r$, $r\ge1$, and
+$E$ contains the cyclotomic layer of degree $p^r$. All $s_v=r$.
+Thus $P^{\rm ab}=\mathcal A_r=D_r e_+\oplus L_r$ where
+$L_r=L/p^rL$ and $D_r=\Z/p^r\Z$. Put $H=\ker(\mathcal A_r\to\Gamma)$.
+The cyclotomic condition says exactly that $H\subset L_r$.
+All submodules of $L_r$ occur, once each.
+
+\subsection{The first three weights}
+
+Use exterior products and tensor products over $D_r$. Define
+\begin{equation}\label{eq:weight2}
+ W=\bigwedge\nolimits^2\mathcal A_r/
+       \langle u_v\wedge v_v:v\mid p\rangle,\qquad
+ U=W/\langle h\wedge h':h,h'\in H\rangle .
+\end{equation}
+We denote the two local generators by $u_v,v_v$ when using a
+place as index. The alternating map to $U$ is written $\mu$.
+The differences of the two local wedges at each pair kill
+$e_+\wedge L_r$ since $2M$ is invertible. The four remaining
+relations have a unit minor as in~\eqref{eq:pf}. Thus $W=D_r^2$,
+with coordinates on a wedge given by evaluation of $A,D$.
+Define
+\begin{align}
+ T={}&(\mathcal A_r/H)\otimes U\ \big/
+ \langle x\otimes\mu(y,z)+y\otimes\mu(z,x)+z\otimes\mu(x,y)
+                : x,y,z\in\mathcal A_r\rangle .\label{eq:weight3}
+\end{align}
+Write $\nu(x,b)$ for the image of $x\otimes b$ in $T$. In
+particular $\nu(e_+,b)=0$ by taking $x=e_+$ in the relations.
+For a group $P$ let $\gamma_1P=P$ and
+$\gamma_{i+1}P=[P,\gamma_iP]$, with closure in the profinite case.
+Use the commutator $[a,b]=aba^{-1}b^{-1}$.
+
+\begin{proposition}\label{prop:class3}
+In this setting the natural commutator maps give
+\[
+       \gamma_2P/\gamma_3P\simeq U,\qquad
+       \gamma_3P/\gamma_4P\simeq T.
+\]
+As abelian groups
+\begin{equation}\label{eq:class3}
+       C(E)/\gamma_4P\simeq H\oplus U\oplus T .
+\end{equation}
+If $T=0$, then $\gamma_3P=1$ and \eqref{eq:class3} gives $C(E)$.
+Moreover
+\[
+             C(E)_\Gamma\simeq H\oplus\mathfrak K(E/K).
+\]
+\end{proposition}
+
+\begin{proof}
+The commutator modulo $\gamma_3P$ is an alternating function
+of two elements of $\mathcal A_r$. It vanishes on the local
+wedges and on $H\times H$, since lifts of $H$ are in the
+abelian kernel $C(E)$. This gives a surjection from $U$.
+Commuting once more, the first argument factors through
+$\mathcal A_r/H$ since $C(E)$ centralizes $P'$. The Hall--Witt
+identity modulo $\gamma_4P$ gives the three-term relation in
+\eqref{eq:weight3}. Thus $T$ also surjects onto the indicated
+factor. These arguments are integral. The corresponding
+commutator pairings are biadditive on the graded pieces and
+are killed by $p^r$ on account of the first piece.
+
+We realize both bounds at once. On $\mathcal A_r\oplus U\oplus T$
+use the alternating bracket
+\[
+   [(x,b,t),(y,d,s)]=(0,\mu(x,y),\tau(x,y)+\nu(x,d)-\nu(y,b)),
+\]
+where $\tau$ is an alternating map to $T$ to be chosen. Jacobi
+holds by construction. Use the multiplication
+\begin{equation}\label{eq:bch}
+  a*b=a+b+\tfrac12[a,b]+\tfrac1{12}[a-b,[a,b]] .
+\end{equation}
+The denominators are units. To see associativity directly, the
+difference $(a*b)*c-a*(b*c)$ is zero in the first two components.
+In the last it is $-1/6$ times the cyclic sum of $[a,[b,c]]$,
+which vanishes. Inversion is negation and powers are scalar
+multiples, so the exponent is $p^r$. Two elements commute exactly
+when their bracket vanishes. A group commutator has middle
+component $\mu(x,y)$ and a further commutator has last component
+$\nu(z,\mu(x,y))$ for first argument over $z$. These components
+generate $U$ and $T$, respectively. In particular the derived
+group is $U\oplus T$ and the third term is $T$. The fourth is
+trivial.
+
+Modulo $T$ the group law is independent of $\tau$ and admits
+the involution induced by complex conjugation on $\mathcal A_r$
+and the identity on $U$. Freeness lifts the map $G\to\mathcal A_r$
+to this class-two group. It can be made equivariant. Indeed
+conjugating the lift in source and target gives a second lift
+with the same first component. The difference in the middle
+components is an additive homomorphism to the central $U$.
+Averaging the two middle components therefore gives an equivariant
+lift. In particular at the two places of each pair the middle
+components of $\sigma$ agree, say $b_i$, and those of $\varphi$
+agree, say $d_i$.
+
+Now take $\tau|_{L_r\times L_r}=0$ and prescribe
+\[
+          \tau(e_+,M_{i,*})=
+               \nu(M_{i,*},b_i)-\nu(e_i,d_i).
+\]
+This is possible since the rows of $M$ form a basis of $L_r$.
+The correction cancels the error in the last component of the bracket
+at the positive sign. All terms change sign together at the
+other place since $\nu(e_+,d_i)=0$. Lift the chosen homomorphism
+to~\eqref{eq:bch}, again by freeness. Its first two components
+are unchanged, so all eight local pairs now commute independently
+of their last components. The map is onto, since it is onto the
+abelianization of a finite $p$-group. The local images are abelian,
+with inertia of order at most $p^r$ by the exponent, hence exactly
+$p^r$ by projection to $\Gamma$. The extension over $E$ is
+unramified. The preimage of $H$ has additive law since all bracket
+terms there vanish. Thus the extension over $E$ is abelian as
+well, and the map factors through $P/\gamma_4P$.
+
+The two upper bounds are consequently equalities and this model
+is the entire quotient $P/\gamma_4P$, proving~\eqref{eq:class3}.
+If $T=0$, nilpotence of $P$ gives the assertion about $C(E)$.
+For coinvariants, divide out $[P,C(E)]$, which contains $\gamma_3P$.
+In the model this leaves $H$ and $W/\langle h\wedge x:h\in H,
+x\in\mathcal A_r\rangle$. The latter group is the obstruction
+in~\eqref{eq:tate}, by duality.
+\end{proof}
+
+\subsection{Two projections compute the quotient}
+
+Extend scalars if necessary to the quotient modulo $p^r$ of the
+unramified quadratic integer ring. For $K_1$ this splits the two
+roots of~\eqref{eq:pf}, which are simple and conjugate. For
+$K_2$ use $D_r$ itself. Write $D'$ for the coefficient ring in the next
+calculation and leave base change implicit. Let $z_1,z_2$ be the
+lifted roots. The maps
+\[
+  \pi_i=P_{z_i}^{\top}\colon L_r\longrightarrow V_i=(D')^2
+\]
+identify $L_r$ with $V_1\oplus V_2$. Indeed the determinant of
+the difference of the lower two-row blocks in~\eqref{eq:bases}
+is a unit, being up to sign $(z_1-z_2)^2$ times the leading
+coefficient of~\eqref{eq:pf}. In the coordinates of $W$ given by
+$A+z_1D,A+z_2D$,
+the two alternating maps are the areas on the two summands.
+
+\begin{lemma}\label{lem:third}
+For \emph{every} $H\subset L_r$ there is an isomorphism
+\[
+                     T\simeq V_1/\pi_1H\oplus V_2/\pi_2H
+\]
+over the indicated coefficient ring. For $K_1$ the elementary
+divisors on the right, counted together, give those over $D_r$.
+\end{lemma}
+\begin{proof}
+Before dividing by $H$ or its wedges, the three-term relations
+in $\mathcal A_r\otimes W$ kill $e_+\otimes W$ and kill each
+$V_i$ tensored with the area generator of the other summand.
+These relations exhaust the image since each $V_i$ has rank two.
+This leaves $V_1\oplus V_2$, and $H\otimes W$ maps to
+$\pi_1 H\oplus\pi_2 H$. The remaining relations are redundant.
+For $a,b\in\pi_iH$, one has
+$\det(a,b)V_i\subset\pi_iH$ by the adjugate identity. This takes
+care of all tensors with the image of $\bigwedge^2 H$. Finally
+scalar extension preserves each elementary divisor $p^j$ with
+its multiplicity, and the two lists in the first case are
+conjugate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:J}]
+The quotients isomorphic to $D_r^3$ correspond to the rank two
+direct summands $H$ of $L_r$. Indeed the quotient is free and
+the cyclotomic factor splits off. For $i=1,2$ write
+$0\le a_i\le b_i\le r$ for the two Smith exponents of
+$\pi_i|_H$, using $r$ for a zero entry. Put
+\[
+               m=\min(r,a_1+b_1,a_2+b_2).
+\]
+The image of $\bigwedge^2 H$ in $W$ is generated by the pair of
+determinants. Thus $U$ is $D_r\oplus C_m$, using $C_j=\Z/p^j\Z$
+as in Section~\ref{sec:norms}. By Proposition~\ref{prop:class3}
+and Lemma~\ref{lem:third},
+\begin{equation}\label{eq:list}
+ C(E)/\gamma_4P\simeq D_r^3\oplus C_m\oplus
+                 \bigoplus_{i=1}^2(C_{a_i}\oplus C_{b_i}).
+\end{equation}
+Call $H$ good if both projections are invertible modulo $p$.
+Precisely in this case the extra factors vanish. Then $T=0$ and
+the entire class group has the stated form. Otherwise its
+$p$-rank is at least four. In the good case the action is still
+nontrivial. The surviving alternating form is nonsingular on
+$L_r$, and conjugating an element over $h\in H$ by a lift of
+$x$ adds $\mu(x,h)$ in the last cyclic summand.
+
+To count, first work over $\Fp$. For $K_2$ the good planes are
+graphs of isomorphisms between two planes. Their number is
+$|\mathrm{GL}_2(\Fp)|=p(p-1)(p^2-1)$. For $K_1$, projection
+to the first summand identifies the original four-dimensional
+$\Fp$-space with $\mathbb F_{p^2}^2$ over $\Fp$, since the
+second component is the conjugate of the first. An ordered basis
+of a good plane maps to an ordered basis over $\mathbb F_{p^2}$
+and conversely. The count is
+$|\mathrm{GL}_2(\mathbb F_{p^2})|/|\mathrm{GL}_2(\Fp)|
+=p(p+1)(p^2+1)$. Each plane lifts in $p^{4(r-1)}$ ways by
+writing it as a graph relative to any fixed lift and complement.
+\end{proof}
+
+There is a test over $D_r$ without scalar extension. Evaluate
+$A,D$ of~\eqref{eq:pf} on a basis wedge of $H$ and call the values
+$a,b$. Goodness is equivalent to
+\begin{equation}\label{eq:pf-good}
+                   \operatorname{Pf}(-bA+aD)\in D_r^\times .
+\end{equation}
+Over the splitting ring this Pfaffian is a unit times
+$(a+z_1 b)(a+z_2 b)$, which proves the test. A basis change
+multiplies it by the square of the determinant. Over $K_1$ this
+is just the nonvanishing of $(a,b)$ modulo $p$.
+
+At level one the counts, classified by the $\Fp$-dimension of
+the quotient~\eqref{eq:list}, are
+\begin{equation}\label{eq:ranks3}
+ \begin{array}{c|rrrr|r}
+       &3&4&5&6&\text{total}\\ \hline
+ K_1&105101004&0&0&10202&105111206\\
+ K_2&103020000&2080800&2&10404&105111206
+ \end{array}
+\end{equation}
+The two planes in the column headed $5$ are exactly the cases
+in this family with nontrivial Hasse norm obstruction. More
+generally over $K_2$ the two depths in~\eqref{eq:knots} for these
+layers are $a_1,a_2$. These measure the entries, while $m$
+depends on the determinants.
+
+\subsection{An integral proof of the minimum test}
+
+We give a second proof of the test for equality, staying in the
+original four coordinates throughout. This is useful for matching
+the calculation with the formal proof. In this subsection set
+$R_0=D_r$ and write $H=R_0 x+R_0 y$ for a free plane. A free
+plane is automatically a direct summand. For example, an
+injection of $R_0^2$ into $R_0^4$ must be injective modulo $p$,
+as one sees by multiplying a possible dependence by $p^{r-1}$.
+Write $\omega(u,v)=(A(u,v),D(u,v))$ and
+$w=\omega(x,y)=(a,b)$. Then
+\[
+  U=R_0^2/R_0 w,\qquad
+  T=(L_r\oplus L_r)/\mathcal R .
+\]
+Identify $u\otimes(c,d)$ with $(cu,du)$. The relations
+$\mathcal R$ are generated by
+\[
+ H\otimes R_0^2,\qquad L_r\otimes w,\qquad
+ u\otimes\omega(v,t)-v\otimes\omega(u,t)+t\otimes\omega(u,v)
+\]
+for $u,v,t\in L_r$. These presentations follow directly from
+\eqref{eq:weight2}--\eqref{eq:weight3}, since the plus generator
+dies in the third weight.
+
+There exists a primitive row killing $w$ since either $a$ divides
+$b$ or $b$ divides $a$. If both vanish use either coordinate.
+Thus $|U|\ge|R_0|$, with equality precisely for primitive $w$.
+In the equality case the row $(-b,a)$ identifies $U$ with $R_0$.
+Indeed if $ca+db=1$, then any $(\alpha,\beta)$ killed by the
+row equals $(c\alpha+d\beta)w$.
+
+Suppose first that~\eqref{eq:pf-good} holds. It implies $w$
+primitive. Every $R_0$-valued functional on $T$ therefore evaluates
+$u\otimes(c,d)$ as $\lambda(u)(-bc+ad)$ for a linear functional
+$\lambda$ on $L_r$. With $\Omega=-bA+aD$, the last relations say
+$\lambda\wedge\Omega=0$. The map
+$\lambda\mapsto\lambda\wedge\Omega$ has determinant up to sign
+$\operatorname{Pf}(\Omega)^2$ in the four basis coordinates,
+by expansion. Hence $\lambda=0$. Characters with values in
+$R_0$ separate points of a finite $R_0$-module by the elementary
+divisor theorem. This proves $T=0$.
+
+If the test fails for $K_1$, the anisotropic binary Pfaffian
+modulo $p$ forces $w$ nonprimitive, so $|U|>|R_0|$. For $K_2$,
+one of the two rank-two forms $\Omega=A+zD$ with
+$z=66,71$ modulo $p$ has $\Omega(x,y)=0$ modulo $p$.
+On the plane quotient by its radical the image of $H$ has
+dimension at most one. Choose a nonzero linear functional on
+this quotient killing the image, and pull it back to $\lambda$.
+Now $\lambda\wedge\Omega=0$ because both come from dimension
+two. The rule
+\[
+                    u\otimes(c,d)\longmapsto\lambda(u)(c+zd)
+                          \quad\text{modulo }p
+\]
+kills every displayed relation and is nonzero. Thus $|T|>1$.
+This proves that the quotient in~\eqref{eq:class3} has order
+at least $p^{3r}$ and equality exactly under~\eqref{eq:pf-good}.
+
+For clarity, the passage to the full group uses only a short
+condition on the quotient map $q:C(E)\to H\oplus U\oplus T$.
+The inverse image $C_3$ of the last summand is $\gamma_3P$.
+The kernel of $q$ is generated by all displacements $gc-c$
+on $C_3$ for the conjugation action of $P$, since this kernel
+is $\gamma_4P$. If $T=0$, the coinvariants of $C_3$ vanish,
+hence $C_3=0$. Indeed a nonzero finite abelian $p$-group acted
+on by a finite $p$-group has nonzero coinvariants. One proof
+is by induction on its order. The fixed subgroup is nonzero
+by orbit counting, and the quotient by that subgroup inherits
+vanishing coinvariants. The induction would make the whole
+action trivial, forcing the group to vanish. This shows that in
+the equality case $q$ is an isomorphism. The comparison condition
+just used does not presume a minimum order or its attainment.
+
+\subsection{The distribution of the extra factors}
+
+Here are counts for every possible list in~\eqref{eq:list}.
+Remove $D_r^3$, omit trivial factors and sort the remaining
+exponents. The empty list was counted in Theorem~\ref{thm:J}.
+Set
+\[
+       q_s(j)=
+       \begin{cases}
+        (p-1)p^{s-j-1},&0\le j<s,\\
+        1,&j=s .
+       \end{cases}
+\]
+This counts elements of valuation $j$ in $D_s$, with zero given
+valuation $s$.
+
+For $K_1$ the only nonempty lists are $(j,j,j)$ for
+$1\le j\le r$. Their multiplicities are $F_j-F_{j+1}$, where
+\[
+ F_j=(p^2+1)p^{4(r-1)-2(j-1)}\quad(1\le j\le r),
+ \qquad F_{r+1}=0.
+\]
+Indeed a bad residual plane has image of rank one on both sides,
+since the two projections are conjugate and jointly injective.
+There are $p^2+1$ such planes, the lines over $\mathbb F_{p^2}$.
+Choose coordinates over the unramified quadratic ring lifting
+the line to the first axis and use conjugate coordinates in the
+other summand. A lifted plane is a graph from the two first
+axes to the two second axes, reducing to zero. Conjugation swaps
+the axes in each of these pairs. Thus the two diagonal entries
+are conjugate, and so are the two off-diagonal entries. Every
+such graph descends, since invariant vectors in its domain have
+coordinates $(v,\bar v)$ and span after scalar extension. One
+off-diagonal entry gives the determinant of the first projection
+up to sign. Requiring divisibility by $p^j$ cuts the count by
+$p^{2(j-1)}$, proving the formula.
+
+For $K_2$ first suppose exactly one projection is invertible.
+The other projection is an arbitrary noninvertible matrix in
+the resulting graph. For exponents $0\le a\le b\le r$, $b>0$,
+the extra factors have exponents $a,b$ and the count is
+$2N_r(a,b)$, where
+\[
+ N_r(a,b)=
+ \begin{cases}
+  1,&a=b=r,\\
+  p(p-1)(p^2-1)p^{4(r-a-1)},&a=b<r,\\
+  (p-1)(p+1)^2p^{3(r-a-1)}q_{r-a}(b-a),&a<b.
+ \end{cases}
+\]
+To see this, divide out $p^a$ when $a<r$. One obtains an
+invertible matrix or a matrix with rank one reduction. There
+are $(p-1)(p+1)^2$ rank one matrices over $\Fp$. For each, lift
+a unit pivot and the two entries in its row and column freely.
+The remaining entry is determined by its Schur complement,
+of valuation $b-a$.
+
+If neither projection is invertible, their reductions must be of
+rank one. The residual plane is the product of two lines, giving
+$(p+1)^2$ choices. As in the preceding graph calculation, the
+off-diagonal entries now vary independently. For each ordered
+pair $1\le i,j\le r$ of their valuations, the extra exponents
+are $i,j,\min(i,j)$ and the count is
+\[
+             (p+1)^2p^{2(r-1)}q_r(i)q_r(j).
+\]
+These cases prove~\eqref{eq:ranks3} and exhaust
+$(p^2+1)(p^2+p+1)p^{4(r-1)}$ planes at every level.
+
+\subsection{The ordinary group in cyclic extensions}
+
+One can also recover the full \emph{ordinary} group in
+Theorem~\ref{thm:H} over $K_1$ and in most of the cyclic layers
+over $K_2$. Keep the notation $P$ of~\eqref{eq:genus}, and now
+take an arbitrary surjection $\xi\colon\mathcal A_r\to D_r$
+defining $E$. Put
+\[
+ N=\sum_{v\mid p}D_r p^{s_v}u_v,\qquad
+ p^{s_v}=\operatorname{ord}(\xi(u_v)),\qquad H_0=\ker\xi .
+\]
+Here $\operatorname{ord}$ denotes the additive order. Over $K_1$
+put $l=0$. Over $K_2$ take $l$ to be the largest $j$ between
+$1$ and $\min_v s_v$ for which $\xi\bmod p^j$ belongs to one
+of the two planes spanned by the columns of~\eqref{eq:bases},
+with zero cyclotomic coordinate. If none, take $l=0$.
+
+\begin{proposition}\label{prop:cyclic_full}
+The first commutator quotient $P'/\gamma_3P$ is cyclic of order
+$p^l$, and
+\[
+          C(E)/\gamma_3P\simeq (H_0/N)\oplus C_l .
+\]
+The action of $\Gal(E/K)$ on $C(E)$ is trivial exactly when $l=0$.
+Then $C(E)=H_0/N$. In particular, over $K_1$ every totally ramified
+cyclic layer at all eight places has $C(E)\simeq D_r^4$.
+\end{proposition}
+\begin{proof}
+As before, $P'/\gamma_3P$ is a quotient of $W$, now with the
+images of $H_0\wedge H_0$ and $N\wedge\mathcal A_r$ killed.
+A character of order $p^j$ of the latter quotient corresponds to
+a primitive member of the pencil over $D_j$. Vanishing on the
+hyperplane $H_0$ in both arguments means the form is
+$\xi\wedge\eta$ modulo $p^j$ for some $\eta$. This follows by
+extending $\xi$ to a basis. Reduction of $H_0$ is the full
+kernel at level $j$ by the splitting of $\xi$.
+
+Such a member has Pfaffian zero on the minus summand. The
+leading coefficient in~\eqref{eq:pf} is a unit, so the first
+pencil coefficient must be a unit. There are no solutions for
+$K_1$. For $K_2$ Hensel uniqueness gives a unit times one of the
+two area forms. In coordinates adapted to that form the equality
+$\xi\wedge\eta$ forces $\xi$ to lie on the corresponding plane.
+Indeed the first two columns in the two-row matrix of the forms
+are invertible and the cross minors are zero. Conversely a
+primitive vector on the plane can be completed there. The choice
+of plane is unique already over $\Fp$. Finally the image of each
+$u_v$ on each plane is primitive by the rows of~\eqref{eq:bases}.
+Thus killing $N\wedge\mathcal A_r$ is exactly $j\le\min_v s_v$.
+This gives a cyclic bound of order $p^l$, since all the forms
+arise by scaling the same area form.
+
+For $l>0$ put the class-two law on
+$(\mathcal A_r/N)\oplus C_l$ using half the indicated alternating
+form. Freeness again gives a surjection from $G$. The local
+generators commute, and each inertia generator has order at most
+$p^{s_v}$ since $l\le s_v$. This suffices to obtain an unramified
+extension of $E$ with additive kernel $(H_0/N)\oplus C_l$.
+The bound is attained. For $l=0$ nilpotence gives $P'=1$.
+Finally $P$ is generated by $C(E)$ and one element over a
+generator of the cyclic quotient, so $P'=[P,C(E)]$.
+\end{proof}
+
+For $K_2$ and $1\le j\le r$ put $d_0=r-j$. The number of
+extensions with $l\ge j$ is
+\begin{equation}\label{eq:cycord}
+ 2p^{j-1+4d_0}
+ \left(p-3+4\left(1-2p^{-d_0}
+       +p^{-d_0-\max(0,d_0+1-j)}\right)\right).
+\end{equation}
+Indeed on each plane the $p-3$ residual directions with all
+coordinates nonzero have $p^{j-1}$ lifts on the plane followed
+by $p^{4d_0}$ unrestricted lifts. For each of the other four
+directions a single pair of inertia values $a\pm x_i$ requires
+a test modulo $p^{d_0+1}$. Normalize one of the two graph
+coordinates to one. The cyclotomic coordinate $a$ is uniform in
+$p^jD_r$ and $x_i$ independently uniform in $pD_r$. For the latter
+assertion the corresponding row has unit coefficient at the
+variable coordinate since it is primitive and vanishes at the
+residual point. Either forbidden equality has probability
+$p^{-d_0}$. Both hold just when $x_i$ and $a$ vanish modulo
+$p^{d_0+1}$. This proves~\eqref{eq:cycord}, including the count
+$196p^{r-1}$ when $j=r$.
+
+For any fixed $\Zp$-extension over $K_2$ the ordinary class
+groups have trivial action at \emph{all} levels precisely if its
+residual direction avoids both planes or some inertia value
+vanishes identically. This follows by applying the test with
+$j=1$ at every level. In the latter case inertia can vanish at
+one sign alone. In particular, the action test is distinct from
+the localization test for the split group in Theorem~\ref{thm:H}.

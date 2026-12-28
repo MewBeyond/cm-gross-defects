@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.olean.*
+*.aux
+*.out
+*.xdv
+*.synctex.gz
+*.ttf
+paper/main.log
+lean/lake-manifest.json

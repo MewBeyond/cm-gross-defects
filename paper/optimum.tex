@@ -1,0 +1,298 @@
+\subsection{Maximizing the order, including the bounded part}\label{sec:optimum}
+
+The slope in~\eqref{eq:ordergrowth} does not see the bounded
+elementary divisors. We give an optimization formula that does.
+Even when $\Delta=0$, it can happen that no layer giving
+the largest group lies in a $\Zp$-extension.
+
+Put $l=\Delta+1$ and
+\[
+          M(r)=\max_{[E:K]=p^r\ {\rm cyclic}}\log_p|B(E)| .
+\]
+Consider the continuous quotients $R$ of $\mathcal A$ of
+$\Zp$-rank $l$ in which every decomposition image $U_v$ for
+$v\in S^*$ is procyclic. Allow torsion in $R$. Put
+$T=R_{\rm tors}$, $\Lambda=R/T$ and use a bar for projection
+to $\Lambda$. Take any primitive $\xi:\Lambda\to\Zp$ nonzero
+on all the infinite images. Such a choice exists by avoiding
+finitely many hyperplanes. As for the intercepts above put
+\begin{equation}\label{eq:ordercharge}
+ \begin{aligned}
+    P&=\sum_{|U_v|=\infty}p^{-e_v}\bar U_v,\qquad
+            \xi(\bar U_v)=p^{e_v}\Zp,\\
+    b(R,\xi)&=\log_p|T|+\ord_p\det_\Lambda P .
+ \end{aligned}
+\end{equation}
+The determinant is that of a basis of $P$ written in a basis
+of $\Lambda$, so the second term can be negative. For a
+character $\eta:T\to\Qp/\Zp$ put
+\[
+              J_\eta=\sum_{|U_v|<\infty}(U_v\cap\ker\eta).
+\]
+The sum only uses subgroups of $T$.
+
+\begin{proposition}\label{prop:optimum}
+For all sufficiently large $r$,
+\begin{equation}\label{eq:interval}
+ \max_{R,\xi,\eta}\bigl(b(R,\xi)-\log_p|J_\eta|\bigr)
+     \ \le\ M(r)-r\Delta\ \le\ \max_{R,\xi} b(R,\xi).
+\end{equation}
+Both extrema are finite and attained. In particular, if at
+most $p+l$ places in $S^*$ have nontrivial image in $\mathcal A$,
+the upper bound is exact for all sufficiently large $r$. It
+suffices that for one maximizing pair there be a character of
+$T$ injective on every finite $U_v$.
+\end{proposition}
+
+\begin{proof}
+The quotient $\mathcal A/N_\infty$ for a tower of defect
+$\Delta$ qualifies, since each local image embeds in $\Zp$.
+All torsion orders $|T|$ are bounded. Otherwise, since the
+number of generators is bounded, we could pass to quotients
+$D_m^{l+1}$ with cyclic local images for arbitrarily large $m$,
+contrary to Proposition~\ref{prop:growthlevels} and its proof.
+Also $p^C\Lambda\subset P$, so $\ord_p\det_\Lambda P\le Cl$.
+Thus the nonempty sets of integer scores have maxima.
+
+Split $R=\Lambda\oplus T$. At large $r$ take the character
+to $D_r$ given on $\Lambda$ by reduction of $\xi$, and on $T$
+by $\eta$ viewed in $p^{-r}\Z/\Z\simeq D_r$.
+For each infinite $U_v$ its generator has value of depth $e_v$
+once $r$ exceeds $e_v$ plus the exponent index of $T$. Its
+local kernel is $p^{r-e_v}U_v$, with zero torsion coordinate.
+The finite images contribute exactly $J_\eta$. Hence dividing
+$R$ by the sum of the local kernels gives
+\[
+             (\Lambda/p^rP)\oplus (T/J_\eta).
+\]
+The kernel of its character to $D_r$ is a quotient of $B(E)$
+by the presentation in Proposition~\ref{prop:comparelevels}.
+Taking orders gives the lower bound for this triple. It is
+enough to keep one maximizing triple.
+
+For the other direction use the full quotient $W=\mathcal A/N$
+in that presentation for a maximizing layer, so $|W|=p^{r+M(r)}$.
+Every $W$ has exponent dividing $p^{r+C}$ and the images of
+the $\mathcal D_v$ in $W$ inject into $D_r$. Its $(l+1)$st
+exponent index is bounded, again because $\mathcal L_{l+1}(m)$
+fails for large $m$. Since $r+M(r)=lr+O(1)$ and the number of
+generators is bounded, each of the first $l$ exponent indices
+is $r+O(1)$.
+
+If the upper bound fails infinitely often, pass to a subsequence
+of failures. Choose decompositions
+\[
+           W=\bigoplus_{i=1}^l D_{r+t_i}\oplus T
+\]
+with $t_i$ and the finite group $T$ fixed. On generators of
+$\mathcal A$ pass to a limit of these quotient maps by successive
+reductions modulo each fixed power of $p$. The limit is a
+surjection onto $R=\Zp^l\oplus T$. Indeed the relations hold in
+every reduction, and surjectivity holds already modulo $p$.
+Every local image is procyclic by the same reduction test.
+The characters to $D_r$ also limit to a primitive $\xi$ on
+$\Lambda=\Zp^l$, by taking limits on the coordinate generators.
+Their values on $T$ tend to zero modulo each fixed power of $p$.
+
+For an infinite $U_v$ choose an element of $\mathcal D_v$ mapping
+to a generator. Some coordinate of the limit in $\Lambda$ is
+nonzero, of valuation $d$ say, in position $i$. Its image in
+$W$ therefore has order at least $p^{r+t_i-d}$ for all large
+indices. Since the character is injective on this local image,
+its value has bounded depth. Consequently $\xi$ is nonzero on
+$\bar U_v$, and that depth eventually equals $e_v$.
+The element in $W$ is then killed by $p^{r-e_v}$. In every
+coordinate $j$ its limiting entry thus has valuation at least
+$e_v+t_j$. We conclude
+\[
+                 P\subseteq\bigoplus_j p^{t_j}\Zp,\qquad
+                 \ord_p\det_\Lambda P\ge \sum_j t_j .
+\]
+This contradicts the strict failure of the upper bound since
+$M(r)-r\Delta=\log_p|T|+\sum_j t_j$ on the subsequence.
+
+Finally at least $l$ infinite images are needed to span the
+rational quotient. For at most $p$ nontrivial finite images,
+choose $\eta$ nonzero on each of their subgroups of order $p$
+as in Lemma~\ref{lem:detected}. This gives $J_\eta=0$.
+\end{proof}
+
+The visibility condition on $T$ matters for abstract modules.
+Take $\mathcal A=\Zp^l\oplus D_1^2$, with the $l$ individual
+coordinate axes and all $p+1$ lines in $D_1^2$ as local subgroups.
+The upper score is two, attained by $\mathcal A$ itself with
+unit coefficients. For $r\ge2$ a surjection kills at least one
+of the finite lines, so the best correction is at most one.
+Unit coefficients and a nonzero finite character attain one.
+This is a module example, with no claim of realization by
+decomposition groups.
+
+\subsection{A finite test and a gap at the real places}\label{sec:orderreal}
+
+Suppose that \emph{each} $\mathcal D_v$ at a finite place
+$v\mid p$ has finite index in $\mathcal A$. Then $\Delta=0$,
+since each local restriction map there is injective.
+This hypothesis holds in particular for any totally real
+field satisfying Leopoldt at $p$. The rank is then one and
+the cyclotomic character is nonzero at every place above $p$.
+Let $T_0$ be the torsion of $\mathcal A$ and choose $c,\tau$ with
+\[
+     c\ge1,\qquad p^c\mathcal A\subseteq\mathcal D_v
+      \quad(v\mid p),\qquad p^\tau T_0=0.
+\]
+For this subsection reduce modulo $p^c\mathcal A$ using a bar.
+For a surjection $u: \overline{\mathcal A}\to D_c$ killing
+$\bar T_0$ set
+\[
+     B^+(u)=\ker u\ \bigg/\sum_{v\mid p}(\bar{\mathcal D}_v\cap\ker u).
+\]
+At a real place $w$ let $s_w$ generate $\mathcal D_w$,
+taking zero if trivial. Here and below a sum over real places
+only affects the result at two.
+
+\begin{proposition}\label{prop:ordersign}
+Let $r\ge c+\tau$. For a primitive $\chi:\mathcal A\to D_r$
+take $u=\chi\bmod p^c$. Write $\theta$ for the restriction of
+$\chi$ to $T_0$, viewed in $\Qp/\Zp$. Then for the corresponding
+layer
+\begin{equation}\label{eq:ordersign}
+ B(E)\simeq B^+(u)\ \bigg/
+    \left\langle\bar s_w:\ w\text{ real},\ \theta(s_w)=0\right\rangle.
+\end{equation}
+All pairs $u,\theta$ as above occur with equal frequency among
+primitive characters. Hence the proportions of fields giving
+each group are constant for $r\ge c+\tau$.
+The largest order is $\max_u|B^+(u)|$.
+Among layers of $\Zp$-extensions use the same formula with
+$\theta=0$.
+\end{proposition}
+\begin{proof}
+The reduction kills $T_0$ by the bound on $r$. Put $J=\ker\chi$.
+Its reduction is $\ker u$, and the reduction of $J\cap\mathcal D_v$
+is $\ker u\cap\bar{\mathcal D}_v$ at each finite $v\mid p$.
+Indeed lift in the indicated group and correct the value by
+an element of $p^c\mathcal A$, using surjectivity of $\chi$.
+The kernel of reduction on $J$ is already contained in all these
+intersections. At each real place the kernel is either zero or
+generated by $s_w$. Now use $J/N$ as before.
+
+Choose a splitting off of the torsion. Each $u$ has the same
+number of lifts on the free summand and $\theta$ can be specified
+independently. Each field is counted by the same number of
+characters. At two, the quadratic character of $K(\sqrt{-1})/K$
+is available in $\mathcal A$ and is nonzero on every real
+inertia group. Its restriction gives the claimed maximum.
+For odd $p$ take zero. A character to $\Zp$ kills all torsion,
+and conversely every primitive character killing it lifts.
+\end{proof}
+
+For one dyadic place $v$ the difference between the two maxima
+of logarithmic orders is particularly simple. Put
+$Q=\mathcal A/\mathcal D_v$. The group $B^+(u)$ embeds in $Q$
+with image the kernel of the induced map to
+$D_c/u(\bar{\mathcal D}_v)$. Thus the subgroup generated by
+the real inertia images has order independent of $u$. It is the
+kernel of the map from the narrow to the ordinary $2$-primary
+class group modulo $v$, by reciprocity. In particular
+\begin{equation}\label{eq:signature}
+  M(r)-\max_{E\ {\rm in\ a\ tower}}\log_2 |B(E)|
+  = r_1(K)-\dim_{\mathbb F_2}
+           \operatorname{sgn}\bigl(\OO_K[1/2]^\times\bigr)
+          \qquad(r\ge c+\tau).
+\end{equation}
+Here the maximum on the left uses degree $2^r$. For the equality
+on the right, all sign patterns occur on elements of $K^\times$
+by weak approximation, and two such patterns give the same
+narrow principal class modulo $v$ exactly when they differ by
+the signature of a unit outside $v$. Compare the role of signs
+in narrow logarithmic classes in \cite{JPPS}.
+
+Take any positive square-free $d\equiv7\bmod 8$ and
+$K=\Q(\sqrt d)$. There is a single dyadic place with completion
+$\Q_2(\sqrt{-1})$, since $-d$ is a square in $\Q_2$.
+The character of $K(\sqrt{-1})/K$ kills $\mathcal D_v$ and
+is nonzero at both real places. Their images in $Q$ therefore
+span dimension at least one, and at most one by the unit $-1$.
+The gap in~\eqref{eq:signature} is exactly one. Each field has
+only its cyclotomic tower, by the abelian case of Leopoldt.
+
+For $d=7$ the largest order is two and the tower gives order one
+at \emph{every} level $r\ge1$. In fact the ordinary class
+number is one. The Minkowski bound $\sqrt{28}/2$ leaves only
+the dyadic prime to check and $3+\sqrt7$ has norm two.
+Thus $Q$ has order two, generated by the common image of real
+inertia. For any $\chi$ the quotient of $J$ by
+$J\cap\mathcal D_v$ embeds in $Q$. The tower kills the real
+inertia, which therefore exhausts that quotient. To attain two,
+add to the cyclotomic character modulo $2^r$ the quadratic
+character above with values in $2^{r-1}D_r$. The cyclotomic
+character is onto on $\mathcal D_v$, since the real inertia
+images and $\mathcal D_v$ generate $\mathcal A$. The twist
+leaves this unchanged and is nonzero at both real places, so
+$J$ maps onto $Q$ with no further relations there.
+
+\subsection{Periodicity and counting without a bound on the places}
+
+For fixed $K,p$ there is a general restriction on the possible
+variations in~\eqref{eq:interval}. Use $n$ generators of
+$\mathcal A$ and put
+\[
+       \mathbf a(E)=(a_1(B(E)),\ldots,a_n(B(E))).
+\]
+A Presburger condition on integers uses addition, order,
+congruences to constant moduli, Boolean operations and integer
+quantifiers. The coefficients in linear expressions are integers.
+
+\begin{proposition}\label{prop:pres}
+The set of $(r,\mathbf a(E))$ for the cyclic layers above is
+Presburger definable. In particular $M(r)-r\Delta$ is eventually
+periodic. For any Presburger condition on $(r,\mathbf a(E))$,
+let $N_r$ count the fields meeting it. Then
+$\sum_{r\ge1}N_r X^r$ is rational over $\Q$, with denominator
+a product of factors $1-p^iX^j$, $i\in\Z$, $j\ge1$.
+This includes the layers attaining $M(r)$.
+\end{proposition}
+\begin{proof}
+Fix a surjection $L=\Zp^n\to\mathcal A$ and generators for
+its kernel $H$ and for the inverse images $L_v$ of the local
+groups in $S^*$. These are fixed integral parameters. For an
+integral row $z$ and nonzero $b\in\Zp$ of valuation $r>0$
+take
+\[
+        J_z=\{x\in L:zx\in b\Zp\},\qquad
+        N_z=\sum_{v\in S^*}(J_z\cap L_v).
+\]
+Require $z$ primitive and $H\subset J_z$. Then $H\subset N_z$
+and $J_z/N_z$ is the group under consideration. All the submodules
+here are definable with the displayed parameters in the valued
+field, using existential quantifiers for coefficients of linear
+combinations. The two lattices $J_z,N_z$ have full rank by
+finiteness of the quotient and openness of $J_z$.
+
+By Smith form the exponents are exactly the ordered valuations
+of nonzero $b_i\in\Zp$ for which an integral matrix $Y$ of
+nonzero determinant satisfies
+\[
+              J_z=YL,\qquad N_z=Y\diag(b_i)L .
+\]
+These equalities are first-order conditions by quantifying over
+vectors. The valuation image in the $b,b_i$ coordinates is
+Presburger by \cite[Theorem 6]{Cl}. The graph of the maximum of
+the sum for each $r$ follows by quantification. Its difference
+from $r\Delta$ is bounded, so eventual periodicity follows from
+the one-variable description of Presburger sets as finite
+unions of intervals with congruence conditions.
+
+For the count fix $r$ as value-group parameter, quantifying over
+$b$ of that valuation. Use as domain the primitive rows realizing
+the condition and identify two precisely when their $J_z$ agree.
+The equivalence classes are the fields, finitely many for each
+$r$. This gives a definable family in the language of the
+appendix of \cite{HMR}, which allows the integral constants.
+One may add a disjoint singleton for every $r\ge0$ and take only
+this singleton at $r=0$ to avoid empty domains. Apply
+\cite[Theorem A.2]{HMR} and subtract $1/(1-X)$.
+\end{proof}
+
+No uniformity in $p$ is asserted. The local subgroups used as
+parameters can depend on the full arithmetic of the field.

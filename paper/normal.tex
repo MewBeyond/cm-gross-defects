@@ -1,0 +1,248 @@
+\subsection{Arithmetic sharpness with independent sign changes}
+\label{sec:normal}
+
+The perturbations in Proposition~\ref{prop:descmin} do not by
+themselves give number fields in the independent-entry setting.
+We give actual fields in both minimal sizes. In the larger field
+the boundary is already nonempty over the original coefficient field
+$\Qp$.
+
+\begin{proposition}\label{prop:periodfields}
+There are CM fields with independent sign changes and completely
+split primes as follows. In each row the directions counted have
+seven nonzero minus coordinates and six silent pairs.
+\begin{equation}\label{eq:periodfields}
+\begin{array}{c|r|r|r|r|r}
+ [K: \Q]&p&\text{directions}&\text{in }\mathcal C_2&
+       \text{outside }\mathcal C_2&\text{rational flags}\\\hline
+ 26&2526299&1716&1048&668&1661\\
+ 28&1282033&24024&15226&8798&24185
+\end{array}
+\end{equation}
+These are all the directions of that pattern. They have defect
+zero and wedge nullity six. There are five geometric thin
+three-spaces through each and no thin four-space. A flag counts
+one direction together with one such three-space over $\Qp$.
+
+In the second field there is also a projective line of minus
+directions of defect zero and wedge nullity six. The intersection
+with $\mathcal C_2$ has precisely one relative boundary point.
+It contains $811615$ entire residue discs and a proper infinite
+subset of one more, and misses the others. In particular it is
+not Zariski constructible.
+\end{proposition}
+
+All these assertions are unconditional. Under Log,
+Theorem~\ref{thm:D} and Proposition~\ref{prop:descmin} now give
+exact least CM degrees \emph{within the independent sign change
+class} at completely split primes. The least degree for any
+failure of descent is $26$. For infinitely many failures, or for
+nonconstructibility, it is $28$. In both cases it suffices to
+test the second level. Here and in the line calculation the same
+results hold for limits of exact defect two since even the
+geometric third level is absent at the marks.
+
+\begin{proof}
+\secmark{The CM fields.}
+Use the following parameters in the order of the two rows.
+\[
+\begin{array}{r|r|r|r|r}
+ q&d&n&p&w_0\\\hline
+ 53&13&940327 &2526299&215742\\
+ 29&14&5935837&1282033&343281
+\end{array}
+\]
+Each of $q,n,p$ is prime, $2$ generates $(\Z/q)^\times$,
+and $w_0$ has order $q$ modulo $p$. Take the subgroup $H_0$
+of order $(q-1)/d$ and put
+\[
+ F_0=\Q(\zeta_q)^{H_0},\qquad
+ \eta_i=\sum_{j\in 2^i H_0}\zeta_q^j \quad(0\le i<d).
+\]
+The field is totally real. The periods form a rational basis by
+independence of the $q-1$ nonconstant powers. Their sum is $-1$.
+For $a,b$ as below let $\alpha=\sum_i a_i\eta_i$,
+$\beta=\sum_i b_i\eta_i$, and put
+\[
+ K=F_0(\sqrt{-\alpha}),\qquad
+       \theta=(\beta+\sqrt{-\alpha})/2 .
+\]
+\[
+\begin{array}{r|l}
+ q& a,\ b\ \text{in successive rows}\\ \hline
+ 53&(-8,-9,-8,-7,-7,-8,-9,-9,-5,-6,-9,-7,-8)\\
+ &(1,0,1,1,0,1,1,1,0,1,1,0,0)\\
+ 29&(-4,-7,-6,-8,-9,-6,-9,-8,-8,-9,-9,-7,-8,-8)\\
+ &(1,0,0,1,0,1,0,0,1,1,1,0,0,0)
+\end{array}
+\]
+
+All number field checks can be done with small multiplication
+tables. To multiply $\eta_i\eta_j$ count ordered sums modulo $q$
+from the two cosets. For each output coset take the count at a
+representative minus the count at zero. The determinant of
+multiplication by $\alpha$ is $n$, and the leading principal
+minors of $(\operatorname{Tr}_{F_0/\Q}(\alpha\eta_i\eta_j))_{ij}$
+are positive. Use $\operatorname{Tr}(\eta_i)=-1$. Thus $\alpha$
+is totally positive by diagonalizing over the real embeddings.
+The coordinates of $(\beta^2+\alpha)/4$ are integral, so
+$\theta$ is integral. The ideal of $\alpha$ has prime norm $n$
+and trivial decomposition group since $n\ne q$ and the residue
+degree is one. Its $d$ distinct conjugates show, by valuations,
+that the $d$ conjugates of $-\alpha$ are independent modulo
+squares. Adjoining their square roots gives every independent
+sign change over $F_0$.
+
+\smallskip
+\secmark{The arithmetic certificate.}
+Lift $w_0$ to a $q$th root of unity and use the embeddings of
+$F_0$ indexed by its successive $2^i$th powers. For
+$\sqrt{-\alpha}$ use first the following roots modulo $p$,
+in order, and then their negatives.
+\begin{align*}
+  q=53\quad &(618005,916631,722215,750130,547531,912606,1239734,\\
+             &\qquad 51130,1159119,1102303,273910,202015,6334),\\
+  q=29\quad &(595802,385038,152805,40795,590008,414941,595159,\\
+             &\qquad 547493,332102,79812,462888,122288,463717,363390).
+\end{align*}
+The roots are simple, giving complete splitting.
+
+The short files \code{periods53.json} and \code{periods29.json}
+give the $d$ integers $z_i$ used for each field by rows of
+$2d$ coordinates in the basis $(\eta_j,\theta\eta_j)$,
+listing the two blocks in that order. Only the displayed data
+and these rows are needed. Compute the norm of $z=u+\theta v$
+as the determinant of multiplication over $\Q$ on $F_0$ by
+\[
+                     u^2+\beta u v+(\beta^2+\alpha)v^2/4.
+\]
+The certificates in \code{normal.py} also use the determinant
+of multiplication by $z$ in degree $2d$. Each absolute norm is
+a power of $p$, as checked against the sum of the local valuations.
+Thus the rows give $p$-units without a class group computation.
+
+Use $z_i/\bar z_i$ in place of the Jacobi sum ratios in the
+definition of $V,B$. Work modulo $p^4$ using $w_0^{p^3}$
+and two Newton iterations on the listed square roots. At
+each place the valuation is at most two for each $z_i$, leaving
+two digits to compute the logarithm of its unit part as before.
+Ratios of conjugates of $N_{\Q(\zeta_q)/F_0}(1-\zeta_q)$
+supply normalized unit logs of rank $d-1$ modulo $p$.
+With $\widehat R=V^{-1}B$, the pairs
+$(\det V,\det\widehat R\bmod p)$ are
+\[
+                      (7942144,2495784),\qquad (106496,857725).
+\]
+For comparison, the first rows of $\widehat R\bmod p$ are
+\begin{align*}
+ q=53\quad &(2119983,2230758,1218469,887448,386658,1971695,1930668,\\
+             &\qquad 859140,1214169,535902,783383,495689,1166214),\\
+ q=29\quad &(373537,477802,924812,853251,688180,1128923,335590,\\
+             &\qquad 822912,53123,285403,350078,407120,79887,677211).
+\end{align*}
+This verifies the two ranks of Theorem~\ref{thm:C}.
+
+\smallskip
+\secmark{All thirteen-element sets.}
+For each $W$ of size $13$ and each six-set $Z\subset W$,
+take $I=W\setminus Z$. Modulo $p$ the equations
+$\widehat R_{Z,I}x_I=0$ have a one-dimensional kernel of full
+support, and the row outside $W$ when present is nonzero on it.
+Thus each direction lifts uniquely with these constraints, and
+every vector in the wedge kernel is supported on $W$. Use the
+principal block on $W$ and the calculation of~\eqref{eq:descentcounts}.
+In just one case, $q=29$ with index $8$ omitted and
+$Z=\{4,7,9,10,11,12\}$, change the two linear forms defining the
+affine coordinate from $t_0,t_1$ to
+$t_0+t_2+t_3,t_1+t_3$ in the four free coordinates. The two
+quotient dimensions are five, the degree-five algebra separable
+and the point Jacobians of full local rank in all cases. For
+example, for $q=53$ and $Z=\{0,1,2,3,4,12\}$ the monic
+polynomial is irreducible with coefficients below the leading
+term $(1635790,367001,1287249,141430,1477965)$, constant first.
+Here are the counts, including a third column of counts for the
+line below, excluding its two rational branch parameters.
+\begin{equation}\label{eq:normalcounts}
+\begin{array}{c|r|r|r}
+    \text{degrees}&d=13&d=14&\text{line}\\ \hline
+  1,1,1,1,1&16&212&10866\\
+  1,1,1,2&152&2104&106700\\
+  1,1,3&245&3903&213201\\
+  1,2,2&217&3016&160280\\
+  1,4&418&5991&320567\\
+  2,3&299&3943&213571\\
+  5&369&4855&256847
+\end{array}
+\end{equation}
+For the two columns of isolated marks we check Frobenius fixed
+dimensions on each algebra as well. As for~\eqref{eq:descentcounts},
+the rank, lifting and closure arguments give the first part of
+the proposition.
+
+\smallskip
+\secmark{The line.}
+For $q=29$ use $Z=\{0,1,2,3,4,5\}$ and the parametrization
+of~\eqref{eq:descentline}. Its two basis columns on the remaining
+indices reduce to
+\begin{align*}
+ &(285067,528153,306626,194955,309624,864759,1,0),\\
+ &(942122,107216,1018009,1108454,897395,440200,0,1).
+\end{align*}
+Each of the eight local pairs has full rank on these columns.
+Apply the calculations of Section~\ref{sec:curve} with this new
+matrix. The splittings, ranks, choices of rows and degrees of
+the two determinants are unchanged. The monic gcd $\Delta$ has
+degree $168$, is squarefree and passes the same coprimality tests.
+The first and last five coefficients in ascending order are
+\[
+ (426946,817462,1020893,1013664,353264),\qquad
+ (119651,156683,136166,1060130,1).
+\]
+The two linear roots are $168688,1193223$ in the order below.
+The two projections give identical data
+\begin{equation}\label{eq:newbranches}
+\begin{array}{c|cccccc}
+ \text{degree of branch point}&1&1&17&28&54&67\\\hline
+ \text{degrees of simple sheets}&3&1,2&1,2&1,2&1,2&3 .
+\end{array}
+\end{equation}
+The ordinary types at $T=0,1,4$ are $(1,4)$, $(5)$, $(1,1,1,2)$.
+In particular the five-cycle and transposition checks hold. The
+proof of Proposition~\ref{prop:curve} gives again a smooth
+geometrically connected curve of genus $80$ on both fibres and
+geometric group $S_5$.
+
+The last column of~\eqref{eq:normalcounts} uses every ordinary
+parameter, including infinity. The calculation in \code{quintics.py}
+uses the first projection except at $276720,852412,1157820$ where
+the second is used. Take the degree of the gcd with $X^p-X$ and
+the quadratic character of the discriminant. These determine
+the type by the table, since Frobenius acts on a Vandermonde
+square root by the sign of its permutation. An independent check
+in \code{frobenius.py} uses the other projection first. It computes
+the first two traces of the Frobenius operator on the quintic
+algebra, and verifies the corresponding power giving the identity.
+Indeed over the algebraic closure of the residue field the two
+traces count fixed points of a permutation and its square,
+distinguishing all seven types. An invertible power excludes
+nilpotents. This switches charts at $218143,420980,556898,944094$
+among ordinary parameters. The two assignments agree pointwise.
+The special curve has $1281682$ rational points, counting also
+one double point as a single point at each rational branch
+and the one rational simple point at the second branch.
+
+With the notation of Corollary~\ref{cor:branchmeasure}, now
+using $p=1282033$, the same proof gives, over every finite
+extension of residue degree $f$ and residue size $Q=p^f$,
+\begin{align}
+ b_f=\#\partial S_L
+   &=\mathbf 1_{3\nmid f}\big(1+67\mathbf 1_{67\mid f}\big),\notag\\
+ \Pr(S_L)&=\frac{N_f}{Q+1}+\frac{b_f}{2(Q+1)^2}
+                 =\frac{19}{30}+O(Q^{-1/2}).\label{eq:boundarytwo}
+\end{align}
+Indeed only the first and last columns of~\eqref{eq:newbranches}
+can fail to have a simple rational sheet when the branch itself
+is rational. For $f=1$ we have $N_1=811615$. The sole boundary
+point is the characteristic-zero branch lifting $168688$.
+This proves the last assertions.
+\end{proof}

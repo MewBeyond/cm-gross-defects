@@ -1,0 +1,116 @@
+\section{Four complementary pairs}\label{sec:four}
+
+The first possible positive defect for an independent square matrix
+is at $d=4$. At that dimension the field of definition matters. We
+give an exact test for arbitrary complementary pairs, with no
+independence requirement.
+
+\subsection{A normal form}
+
+Let $E$ be a field of characteristic zero, $P=E^2$ and $\dim V=4$.
+Suppose that for four maps $L_i\colon V\to P$, every stacked pair
+$(L_i,L_j)$ with $i\ne j$ is an isomorphism onto $P\oplus P$.
+Write $a=L_1x,\ b=L_2x$ and use these as coordinates. In those coordinates
+\[
+                 L_3x=Ca+Db,\qquad L_4x=Ga+Hb .
+\]
+Each of the four blocks is invertible, by pairing the corresponding
+map with $L_1$ or $L_2$. Set
+\begin{equation}\label{eq:T}
+       u=Ca,\qquad v=Db,\qquad J=CG^{-1},\qquad T=JHD^{-1}.
+\end{equation}
+Independent changes of target coordinates preserve membership in
+a span, including the zero span. Apply $C,D,1,J$ to the targets in
+order. The four restrictions become
+\begin{equation}\label{eq:four}
+                   u,\qquad v,\qquad u+v,\qquad u+Tv .
+\end{equation}
+The map $T$ is invertible. Also $T-1$ is invertible, since a fixed
+vector $w$ would give $(-w,w)$ in the common kernel of the last two
+maps. We use \eqref{eq:four} for the four minus restrictions in
+Proposition~\ref{prop:signed}.
+
+\begin{proposition}[The four-map test]\label{prop:four}
+For a nonzero $(u,v)$ in~\eqref{eq:four} the fibre has dimension
+two exactly when
+\begin{equation}\label{eq:eigen}
+ u\ne0,\qquad Tu=\lambda u,\qquad v=t u,\qquad
+                 t(1+t)(1+t\lambda)\ne0
+\end{equation}
+for some $\lambda,t\in E$. Otherwise its dimension is one.
+\end{proposition}
+\begin{proof}
+By the first two conditions a member of the fibre has the form
+$(a'u,b'v)$. If $u=0$ or $v=0$, it is a scalar multiple of $(u,v)$.
+Assume both are nonzero and that there is a member independent of
+$(u,v)$, so $a'\ne b'$.
+
+At the third map there is $c'$ with
+$a'u+b'v=c'(u+v)$. Hence
+\[
+                 (b'-c')v=(c'-a')u .
+\]
+The left coefficient cannot be zero, since then $c'=a'$ as well.
+It follows that $v=t u$ for $t\ne0$. Cancellation $u+v=0$ would
+require $(a'-b')u=0$ in the fibre and is excluded. Replacing $v$ by
+$Tv$ at the fourth map gives $Tv\in Eu$ and $u+Tv\ne0$ in the same
+way. This proves~\eqref{eq:eigen}.
+
+Conversely under~\eqref{eq:eigen} all four images are nonzero and
+span $Eu$. Every $(a'u,b'v)$ lies in the fibre, which therefore
+has dimension two. If~\eqref{eq:eigen} fails, the original vector
+still spans a line in its fibre, and the necessity argument excludes
+any larger dimension.
+\end{proof}
+
+\subsection{The four missing points}
+
+An eigenline $\ell=Ew$ gives the projective line
+$\PP(\ell\oplus\ell)$, with points $[w:tw]$ and $[0:w]$. In order,
+the four maps vanish at the following parameters.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|cccc}
+local vector & $u$ & $v$ & $u+v$ & $u+Tv$ \\ \hline
+parameter & $\infty$ & $0$ & $-1$ & $-\lambda^{-1}$
+\end{tabular}
+\end{center}
+The points are distinct since $\lambda\ne0,1$. Their defect is zero.
+Each belongs to the closure of the positive locus by
+Proposition~\ref{prop:closure}. Distinct eigenlines give disjoint
+projective lines since a vector in both underlying planes has each
+coordinate in their zero intersection. This computation also
+describes the degeneration to a repeated eigenvalue. A non-scalar
+matrix with a repeated eigenvalue has one eigenline, and a scalar
+matrix has every line as an eigenline.
+
+Write the matrix of $T$ as
+\[
+          T=\begin{pmatrix}A&B\\ C'&D'\end{pmatrix},\qquad
+          \Delta=(A-D')^2+4BC'=(\operatorname{tr}T)^2-4\det T .
+\]
+For $B\ne0$ every eigenline has a representative $(1,z)$. The slope
+and eigenvalue satisfy
+\begin{equation}\label{eq:sqrt}
+ Bz^2+(A-D')z-C'=0,\qquad
+ (2Bz+A-D')^2=\Delta,\qquad \lambda=A+Bz.
+\end{equation}
+The middle equation is equivalent to the first. More precisely the
+roots $w$ of $w^2=\Delta$ correspond bijectively to the slopes
+$z=(w-A+D')/(2B)$. A nonscalar endomorphism always admits a basis
+with $B\ne0$, by taking as second vector one that does not span an
+invariant line. Thus when $\Delta\ne0$ there are two punctured lines
+if $\Delta$ is a square and none otherwise. This distinction is over
+$E$ itself.
+
+\begin{corollary}\label{cor:octic}
+For a split octic CM field with plus rank three, invertible $R$, and
+all six stacks of two minus maps invertible, the preceding test
+describes the full exceptional locus. Every positive defect is one.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:C} excludes all nonzero cyclotomic components. Its
+proof identifies the full fibre over a minus direction with the
+minus fibre. Apply the invertible changes~\eqref{eq:T} and
+Proposition~\ref{prop:four}.
+\end{proof}

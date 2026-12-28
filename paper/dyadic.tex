@@ -1,0 +1,725 @@
+\subsection{Unbounded gaps in real abelian fields}\label{sec:realgaps}
+
+The gap in~\eqref{eq:signature} can grow linearly in the
+degree, even for fields with odd ordinary class number and
+one dyadic place. We determine it on a whole cyclotomic tower.
+In what follows let $q,\ell$ be rational primes and put
+\begin{equation}\label{eq:realbase}
+ \begin{gathered}
+ q\equiv3\bmod8,\qquad \ell\equiv7\bmod8,\qquad
+ n=2^j,\quad j\ge0,\qquad m=2^{\ord_2(\ell+1)-2},\\
+ F_n=\Q(\zeta_{4n})^+,\qquad L_n=F_n(\sqrt{q\ell}),\qquad
+ h=\min(n,m),\qquad b=2n/h .
+ \end{gathered}
+\end{equation}
+Thus $n$ varies through powers of two and now the subscript on
+a field denotes the degree over the bottom of the corresponding
+tower. In this subsection and the next two, $p=2$.
+Write $D$ for the dyadic decomposition subgroup of
+$\mathcal A$ for $L_n$.
+
+\begin{proposition}\label{prop:realgaps}
+Each $L_n$ has degree $2n$, a unique dyadic place and odd class
+number. Both the ordinary units and the units outside two have
+signature rank $2n-h$. The signatures are exactly the patterns
+of even parity above each real embedding of $F_h$.
+For every $r\ge1$ and cyclic layer $E/L_n$ of degree $2^r$
+unramified away from two and infinity,
+\[
+            B(E)\simeq D_1^a,\qquad 0\le a\le h .
+\]
+The maximum $h$ occurs. The unique $\Z_2$-extension always gives
+zero. In particular for $\ell\equiv-1\bmod 4n$, $n\ge2$,
+the largest order is $2^n$. There are infinitely many choices
+for each such $n$.
+\end{proposition}
+\begin{proof}
+The group of $F_n/\Q$ is cyclic of order $n$, and two is
+totally ramified. The field $\Q(\sqrt{q\ell})$ has odd
+discriminant $q\ell\equiv5\bmod8$, so two is inert in it.
+Thus the two fields are disjoint even at two. In $F_n$ the
+prime $q$ is inert and $\ell$ has $h$ places above it. Indeed
+modulo sign use $-q$ and $-\ell$ in $1+4\Z_2$. For $u$ in
+this group other than one the valuation of $u^{2^i}-1$ is
+$\ord_2(u-1)+i$ by repeated squaring. This gives the asserted
+orders modulo $4n$.
+
+First $L_1$ has odd class number. If it had an everywhere
+unramified quadratic extension, one could choose such an
+extension Galois over $\Q$, since the involution fixes a nonzero
+element of any nonzero binary vector space on which it acts.
+Its group of order four would be abelian. It could ramify only
+at $q,\ell$, with inertia of order two. A cyclic group of order
+four is impossible since the inertia maps onto the order two
+quotient. A biquadratic group would give three real quadratic
+fields unramified away from $q,\ell$. Only one is possible, as
+the discriminants for $\sqrt q$ and $\sqrt\ell$ are even.
+Here and throughout this argument everywhere unramified includes
+the real places.
+
+At each successive step the quadratic extension ramifies just
+at the unique dyadic place. Odd class number persists. Otherwise
+the same invariant-character argument gives an abelian group
+of order four over the preceding field, with just one inertia
+group of order two. Killing it contradicts odd class number
+below. This proves the class number assertion, including at all
+higher cyclotomic layers.
+
+We give the sign argument in detail. Weber's theorem, recalled
+in \cite[Proposition 2]{DDK}, gives all signs on the units of
+$F_n$. For $n>1$ the unit
+\[
+                u=1+\zeta_{4n}+\zeta_{4n}^{-1}
+\]
+illustrates both sign tests we need. It is a unit since
+$(1-\zeta_{4n}^3)/(1-\zeta_{4n})=\zeta_{4n}u$. The negative
+conjugates correspond to odd integers $a$ with $4n/3<a<2n$,
+so there are $(n-(-1)^j)/3$, an odd number. Hence the norm
+is $-1$. For $n=1$ use $u=-1$. At the $h$ places over $\ell$
+take the bits for nonsquare reduction. They too have odd sum,
+since their signs multiply to the quadratic symbol of $-1$
+modulo $\ell$, by the finite field norm formula.
+
+In a binary permutation module on a cyclic orbit of length $s$
+a power of two, any vector of odd weight generates the module.
+Indeed in
+$\mathbb F_2[X]/((X+1)^s)$ it is a unit. The conjugates of $u$
+therefore give all signatures as well as all reduction patterns.
+The signature map on ordinary units of $F_n$ modulo squares
+is an isomorphism by the unit theorem. Via this isomorphism the
+reduction test at $\ell$ is an equivariant surjection from the
+binary regular module of length $n$ to that of length $h$.
+Its kernel is the set of vectors summing to zero above each
+embedding of $F_h$. Indeed the map factors through these sums
+by equivariance, and the resulting surjection is an isomorphism.
+
+The norms of ordinary units of $L_n$ are exactly the units of
+$F_n$ passing the reduction test, meaning that every reduction
+is a square. Necessity uses tame ramification at all places
+over $\ell$. For sufficiency the local norm condition holds
+there by lifting a square root. It also holds everywhere except
+possibly at the one place over $q$, by unramifiedness at the
+remaining finite places and splitting at infinity. Reciprocity
+gives it at the last place as well. By the cyclic norm theorem,
+also a consequence of~\eqref{eq:tate}, the unit is $N(x)$ for
+some $x\in L_n^\times$. If $\sigma$ is the relative involution,
+the ideal of $x$ is $\mathfrak a/\sigma\mathfrak a$, by
+factoring into primes. Raising to the odd class number makes
+$\mathfrak a$ principal, so the corresponding odd power of
+the unit is the norm of a unit by adjusting $x$ by a quotient
+of conjugates. Its square is also a norm of a unit. This proves
+the assertion.
+
+Norm takes the sum of the two signature bits over each
+embedding of $F_n$. The kernel of this operation is attained
+by units from $F_n$ itself. We have proved the signature
+description. It remains the same on inverting two, since
+$2-\zeta_{4n}-\zeta_{4n}^{-1}$ is totally positive and
+generates the dyadic prime even upstairs. It has absolute
+norm two in $F_n$ and the prime stays inert in $L_n/F_n$.
+
+By odd class number and the sign description,
+\begin{equation}\label{eq:signq}
+                    Q=\mathcal A/D\simeq\mathbb F_2^h .
+\end{equation}
+The $b$ real inertia generators in each block over $F_h$ map
+to the same basis vector of $Q$. For any $\chi$ with kernel $J$,
+the image of $J$ in $Q$ is $J/(J\cap D)$. We have to divide
+this image by the images of the real inertia groups killed
+by $\chi$. This proves the bound. The only tower is cyclotomic
+by the abelian case of Leopoldt, and it gives zero by odd
+class number throughout the tower.
+
+The character $\rho$ sending every basis vector of $Q$ to the
+nonzero element of order two in $D_r$ flips every real sign.
+Adding it to the tower character at level $r$ leaves the
+restriction to $D$ surjective, and kills no real inertia.
+This attains $h$. The assertion on primes is Dirichlet's theorem.
+\end{proof}
+
+\subsection{The exact distribution at every dyadic level}\label{sec:binary}
+
+Use $L_n$ of~\eqref{eq:realbase} as the ground field.
+We specify the finite input to the calculation. Kill the real
+inertia in $\mathcal A$ and call the resulting quotient
+$\mathcal A_n^+$. This group parametrizes totally real
+extensions. By Leopoldt it has rank one. Denote its torsion by
+$T_n$. We will show that
+\begin{equation}\label{eq:realtor}
+                    T_n\simeq\bigoplus_{i=1}^{h} D_{\beta_i},
+                    \qquad \beta_i\ge1 .
+\end{equation}
+In particular this list can be computed from local units
+modulo global units, as detailed below. The order of the list
+does not matter.
+
+For $s\ge1$ define the integers and polynomials
+\begin{align}
+ k_s&=\#\{i: \beta_i<s\},\qquad
+ H_s=2^{s+2n+\sum_{i=1}^h\min(s-1,\beta_i)},\label{eq:binaryH}\\
+ C(k)&=(X+1)^{h-k}\mathbb F_2[X]/(X^h-1),\qquad 0\le k\le h,\nonumber\\
+ P_s(Y)&=2^{-k_s}\sum_{x\in C(k_s)}
+       \bigl(1+2^{1-b}(Y-1)\bigr)^{h-\operatorname{wt}(x)} .
+       \label{eq:binaryP}
+\end{align}
+Here $C(k)$ denotes the ideal in the binary cyclic ring and
+$\operatorname{wt}$ counts nonzero coefficients in degrees
+less than $h$. In the next proposition the coefficient of $Y^a$
+in $Z_r$ counts the fields with $B(E)\simeq D_1^a$.
+
+\begin{proposition}\label{prop:binary}
+In the setting of Proposition~\ref{prop:realgaps},
+\begin{align}
+ Z_1(Y)&=H_1P_1(Y)-(1+Y)^h+\frac{(1+Y)^h-1}{Y},\label{eq:binaryone}\\
+ Z_r(Y)&=\frac{H_rP_r(Y)-H_{r-1}P_{r-1}(Y)}{2^{r-1}}\qquad(r\ge2).
+       \label{eq:binaryall}
+\end{align}
+For all $r\ge1$ the number attaining $a=h$ is
+\begin{equation}\label{eq:binarytop}
+       2^{\sum_i\min(r-1,\beta_i)}\bigl(2^{1+h-k_r}-1\bigr).
+\end{equation}
+These fields correspond bijectively to the totally real cyclic
+extensions at the same level by twisting. Under uniform choice
+among all the fields the rank $a$ has distribution
+$\operatorname{Binomial}(h,2^{-b})$ for
+$r\ge2+\max_i\beta_i$.
+\end{proposition}
+
+\begin{proof}
+We need the real inertia in $\mathcal A$ before taking
+\eqref{eq:signq}. Let $T$ be the torsion of $\mathcal A$.
+The $2n$ real generators are independent. In fact odd class
+number gives $\mathcal A$ by taking the product of the
+pro-$2$ local unit group at two and the $2n$ sign groups, modulo
+the closed image of the ordinary units. Projection of the
+completed ordinary units to the dyadic factor is injective.
+On the free part use Leopoldt, and the only possible torsion
+element $-1$ of order two is detected locally.
+
+Kummer theory identifies quadratic characters unramified away
+from two and infinity with the square classes of units outside
+two. Indeed any defining element must have even valuation at
+every odd place. Halving the ideal there gives a principal
+ideal outside two by odd class number, and the converse holds
+by the local quadratic test. This character space has dimension
+$2n+1$ by the unit theorem. Hence $T[2]$ has dimension $2n$ and
+is exactly the real inertia span. We have $T_n=T/T[2]$.
+
+Record the restriction of characters to $T[2]$ by bits on
+the real places. At level one the image $S_1$ is precisely
+the subspace of even parity on each block, by the signature
+calculation. Consequently $\mathcal A_n^+$ has binary character
+dimension $(2n+1)-(2n-h)=1+h$. This proves~\eqref{eq:realtor}.
+The group $T$ thus has $2n-h$ factors of order two and $h$
+factors of orders $2^{1+\beta_i}$. In particular $H_s$ counts
+\emph{all} homomorphisms from $\mathcal A$ to $D_s$.
+
+Let $S_s$ be the image on sign bits of these homomorphisms.
+We have $S_1\subset S_s$ by inclusion of the targets, and
+$\dim S_s=2n-h+k_s$, since a cyclic factor of order $2^a$
+allows a nonzero value on its involution precisely when $a\le s$.
+Taking the $h$ block parities therefore gives a space of dimension
+$k_s$. It is invariant by the cyclic permutation of the embeddings
+of $F_h$, by Galois equivariance. Number the blocks along this
+cycle. The only invariant subspace of dimension $k_s$ is $C(k_s)$,
+since the ideals are given by the powers of $X+1$.
+
+For a uniform homomorphism the block parities are thus uniform
+on $C(k_s)$. Given the parities, the bit patterns in different
+blocks are independent and uniform subject to these parities.
+Since $b$ is even, the probability that a block consists entirely
+of ones is zero for odd parity and $2^{1-b}$ for even parity.
+Thus $P_s$ is the generating polynomial for the number of
+all-one blocks.
+
+If $\chi(D)=D_r$ then $J$ maps onto $Q$ and $a$ is just that
+number of blocks. This applies to every surjection for $r\ge2$,
+since $Q$ has exponent two and is generated by the images of
+real involutions. Remove the nonprimitive characters by inclusion
+from $D_{r-1}$, which preserves their bits. Divide by
+$|D_r^\times|$ to get~\eqref{eq:binaryall}. At level one remove
+all the characters through $Q$, contributing $(1+Y)^h$ before
+removal. A nonzero one of weight $w$ on $Q$ gives instead
+$a=w-1$, since $J$ maps to its kernel in $Q$ and one divides
+out the $h-w$ unused basis vectors. This gives~\eqref{eq:binaryone}.
+
+To attain $h$ one needs $\chi(D)=D_r$ and all bits equal to one.
+Adding $\rho$ as in the preceding proof is an involution on
+characters, compatible with unit scaling since every unit is odd.
+It interchanges the maximizers with all primitive totally real
+characters, each of which is onto on $D$. Counting surjections
+from $\mathcal A_n^+$ and dividing by $2^{r-1}$ gives
+\eqref{eq:binarytop}. Finally, when $k_{r-1}=h$, both terms
+in~\eqref{eq:binaryall} use the same distribution. All sign
+bits are independent and uniform, giving the binomial law.
+\end{proof}
+
+\subsection{One torsion module suffices for all the base fields}\label{sec:realcontrol}
+
+The input in~\eqref{eq:realtor} does not require a separate
+unit computation at every $n$. Fix $q,\ell$, so that
+$m=2^{\ord_2(\ell+1)-2}$ is fixed.
+
+\begin{proposition}\label{prop:realcontrol}
+The single finite group $T_{2m}$ with its action by
+$\Gal(L_{2m}/L_1)$ determines all the distributions above.
+For $n\mid 2m$ take coinvariants by $\Gal(L_{2m}/L_n)$.
+For $n\ge2m$ the multiset for $T_{2n}$ is obtained from
+that for $T_n$ by adding one to each of the $m$ exponents
+$\beta_i$.
+\end{proposition}
+\begin{proof}
+Let $d$ be a power of two divisible by $n$. Norm gives an
+isomorphism from the coinvariants of $\mathcal A_d^+$ by
+$G=\Gal(L_d/L_n)$ to the kernel of $\mathcal A_n^+\to G$.
+Indeed the maximal totally real abelian pro-$2$ extension of
+$L_d$ unramified outside two is Galois over $L_n$. As in
+Lemma~\ref{lem:finite}, passing to coinvariants makes it
+abelian over $L_n$, since $G$ is cyclic. Its largest abelian
+subextension over $L_n$ is exactly the extension defining
+$\mathcal A_n^+$. Restriction corresponds to norm. The free
+quotient of $\mathcal A_d^+$ is cyclotomic, so $G$ acts
+trivially on it. Thus all action differences lie in $T_d$,
+and the torsion of the coinvariants is precisely $(T_d)_G$.
+The map to $G$ on the lower side kills $T_n$. We conclude
+\begin{equation}\label{eq:realnorm}
+                          (T_d)_G\simeq T_n .
+\end{equation}
+
+In the other direction extension on local units induces an
+injection $\mathcal A_n^+\to\mathcal A_d^+$. In fact the groups
+are the pro-$2$ local units modulo the completed ordinary units,
+by odd class number. Local units inject since only odd torsion
+is discarded. By Leopoldt the upper completed ordinary units
+embed in the upper local units. Their invariants are exactly
+the lower completed ordinary units, by flatness of $\Z_2$ over
+$\Z$ applied to the simultaneous kernels of the action
+differences. These facts prove injectivity. Norm followed by
+extension is the sum of the actions of $G$, since there is one
+dyadic place.
+
+Let $n\ge2m$ and take a generator $\gamma$ over $L_1$ at
+level $2n$. By~\eqref{eq:realnorm} the map from $T_{2n}$ to
+$T_m$ is onto, and both groups have binary rank $m$. It is
+an isomorphism modulo two, so $\gamma^m-1$ carries $T_{2n}$
+into $2T_{2n}$. Squaring the action gives $\gamma^{2m}=1$
+modulo $4T_{2n}$. The same holds for $\gamma^n$. Hence
+\[
+                 (1+\gamma^n)T_{2n}=2T_{2n}.
+\]
+Indeed the image is contained in the right side and is onto
+modulo $4T_{2n}$, which suffices for a finite $2$-group.
+By surjectivity of norm and injectivity of extension this image
+is isomorphic to $T_n$. Since both groups in the step have the
+same binary rank, no factor disappears on doubling. This proves
+the recurrence.
+\end{proof}
+
+To obtain a finite presentation of the input, one may work
+in a single local ring at two. Reduce the local units modulo
+$2^a$ for $a\ge2$, divide by the images of the global units and
+take the $2$-part. These groups with action recover $T_{2m}$
+by taking successively larger $a$. More precisely, for a test
+exponent $s$ use $a=s+2$. The kernel on local units is then
+contained in the $2^s$th powers by the convergent logarithm
+and exponential on $1+4\OO_v$. Thus quotienting by the $2^s$th
+powers gives exactly $\mathcal A_{2m}^+/2^s$. Stop as soon as
+there is just one cyclic factor of order $2^s$. The other
+factors give the torsion exponents. To retain the action use
+the image of the $2^{s-1}$-torsion of
+$\mathcal A_{2m}^+/2^{2s}$ in $\mathcal A_{2m}^+/2^s$.
+It is the required $T_{2m}$, since the free coordinate in that
+torsion subgroup reduces to zero.
+
+\subsection{The full ordinary group and its Hilbert class field}\label{sec:realfull}
+
+There is an extra consequence for the family~\eqref{eq:realbase}.
+A bounded amount of cyclotomic containment makes the preceding
+counts a distribution of \emph{full} class groups with their
+actions. Recall that $C(E)$ denotes the $2$-primary part of the
+ordinary class group here. Write $H_2(E)$ for its Hilbert
+class field, the maximal everywhere unramified abelian
+$2$-extension of $E$.
+
+\begin{proposition}\label{prop:realfull}
+Put $N=\max(n,m)$ and $t=N/n=m/h$. Suppose $E/L_n$ is cyclic
+as above and contains $L_{2N}$. If $|B(E)|=2^a$, then
+\begin{equation}\label{eq:regularsign}
+        C(E)\ \xrightarrow{\ \sim\ }\ C'(E),\qquad
+        C(E)\simeq\mathbb F_2[\Gal(L_N/L_n)]^a
+\end{equation}
+as modules for $\Gal(E/L_n)$, acting by restriction on the
+right. The containment holds for \emph{all} the fields counted
+by $Z_r$ once
+\begin{equation}\label{eq:realthreshold}
+                   r\ge \log_2 t+2+\max_i\beta_i .
+\end{equation}
+In particular the full class rank is then $t$ times a binomial
+variable with parameters $h,2^{-b}$.
+
+One can choose elements $a_j\in F_m^\times$ once for all $n,r$,
+one for each real embedding $j$ of $F_m$, so that
+\begin{equation}\label{eq:dyhilbert}
+   H_2(E)=E\bigl(\sqrt{a_j}:\ %
+       \text{no real place of }E\text{ extends }j\bigr).
+\end{equation}
+For $\ell=7$ a choice is $5+4\sqrt2$, $5-4\sqrt2$, each
+assigned to the embedding where it is negative.
+\end{proposition}
+
+\begin{proof}
+Write $\Gamma=\Gal(E/L_n)$ with generator $g$. If $E=L_{2N}$,
+odd class number gives the group assertion directly. Otherwise
+$r\ge2$. At every ground field $L_d$ here its dyadic inertia
+image in the maximal abelian pro-$2$ group equals the dyadic
+decomposition image. In fact the dyadic prime has a totally
+positive generator, so its local uniformizer contributes only
+inertia by global reciprocity. Moreover the dyadic image in
+$\Gamma$ is surjective by~\eqref{eq:signq} and generation
+modulo inertia by real involutions. Thus $E/L_n$ is totally
+ramified there.
+
+Over each of $L_n,L_N,L_{2N}$ the coinvariants of $C(E)$ map
+isomorphically onto the coinvariants of $C'(E)$. Indeed in the
+presentation as $J$ modulo the local intersections with $J$,
+the ordinary group
+just replaces the finite decomposition subgroup by inertia.
+The two agree. The formula for the ordinary group follows from
+the same central extension argument by imposing unramifiedness
+in place of complete splitting.
+
+As we pass up the real subfields the bits at the real places
+pull back by restriction of embeddings. Each block at $L_N$ or
+$L_{2N}$ is labeled by a real embedding of $F_m$. For $n\ge m$
+it maps onto the block with the same label at $L_n$. For $n<m$
+it maps onto the pair over the restricted embedding of $F_n$,
+since the two choices on $\sqrt{q\ell}$ are independent of
+the cyclotomic embedding. Thus each all-one block below gives
+$t$ such blocks at each of the upper fields and there are no
+others. The degree of $E$ over an upper field can be just two,
+but the dyadic image is still onto. The all-one block formula
+therefore applies, also in this case.
+
+Put $A=C(E)$. We have shown that $A/(g^t-1)A$ and
+$A/(g^{2t}-1)A$ are elementary of the same rank $ta$. Hence
+\[
+                   Y=(g^t-1)A=(1+g^t)Y .
+\]
+Modulo two the operator $1+g^t$ is nilpotent because $g$ has
+order a power of two. Thus $Y/2Y=0$, whence $Y=0$.
+This proves that $A$ itself is elementary of rank $ta$.
+The same holds for $C'(E)$, proving the first isomorphism.
+Since $A/(g-1)A$ has dimension $a$, lifts of a basis generate
+$A$ over the indicated group ring, again by nilpotence.
+Equality of dimensions proves~\eqref{eq:regularsign}.
+Finally $T$ in the preceding count has exponent
+$2^{1+\max_i\beta_i}$. Reducing the character modulo $2^{r-1-\max_i\beta_i}$ kills $T$ and gives a cyclotomic layer. This
+proves the containment under~\eqref{eq:realthreshold}.
+
+It remains to construct the radicals. In $F_m$ the prime $\ell$
+splits completely. For each prime above it choose a generator
+of an odd power of its ideal, possible by odd class number.
+For $F_m$ itself oddness follows by the same one-prime induction
+from $\Q$ as in Proposition~\ref{prop:realgaps}. Multiply each
+generator by an ordinary unit to make its dyadic square class
+trivial or unramified. To see that this is possible, the local
+unit square classes have dimension $m+1$ by the local unit
+theorem. Divide out the line giving the unramified quadratic
+extension. The $m$-dimensional space of ordinary units modulo
+squares maps injectively to the resulting space. In fact a
+nontrivial element of the kernel would give a quadratic extension
+unramified at all finite places, impossible since $F_m$ has
+odd class number and all signatures. Thus the map is onto.
+
+These adjusted elements become squares at the dyadic place
+of $L_m$, since the relative quadratic field there is unramified.
+Their valuations in $L_m$ are even everywhere. They remain
+independent modulo squares in $L_m$, since their valuations
+modulo two in $F_m$ separate them, and no product can have
+the square class of $q\ell$ by the valuation at $q$.
+The resulting $m$ independent characters thus factor through
+the group $Q$ of~\eqref{eq:signq} at $L_m$. The sign matrix is
+invertible since the real images generate $Q$. Taking products
+makes the sign matrix the identity and gives the promised $a_j$.
+
+The extensions so constructed over $L_m$ split at the dyadic
+place, so their compositum is disjoint from the totally ramified
+extension $L_N/L_m$ there. After base change to $L_N$ they
+remain split there and independent. They also remain independent
+over $E$ by the same argument over $L_N$ when $E\ne L_{2N}$.
+Exactly $ta$ of their individual sign blocks have no real
+extension to $E$. The corresponding radicals give an everywhere
+unramified extension of degree $2^{ta}$, so~\eqref{eq:regularsign}
+proves~\eqref{eq:dyhilbert}. For $E=L_{2N}$ the list is empty.
+
+When $\ell=7$ we have $m=2$. The displayed two elements of
+$\Q(\sqrt2)$ have product $-7$, give opposite sign patterns
+and are one modulo four. Their quadratic extensions are
+unramified or trivial at two by the separable residue equation
+$X^2+X=(a_j-1)/4$. This verifies the explicit choice.
+\end{proof}
+
+\subsection{A numerical instance with no torsion input left open}\label{sec:realseven}
+
+Take $(q,\ell)=(3,7)$, so $m=2$. The list~\eqref{eq:realtor} is
+\begin{equation}\label{eq:sevenbeta}
+ \begin{array}{c|ccc}
+   n & 1&2&2^j\ (j\ge2)\\ \hline
+   (\beta_i) &(1)&(1,1)&(j,j+1)
+ \end{array}
+\end{equation}
+In particular over $\Q(\sqrt{21})$ at each level $r\ge4$ there
+are exactly eight extensions. Six have odd class number. In
+the other two the full ordinary primary group is $D_1^2$, the
+action interchanges two basis elements, and the two radicals of
+Proposition~\ref{prop:realfull} generate the Hilbert $2$-class
+field. Over $L_2$ at $r\ge3$ there are $36,24,4$ extensions of
+ordinary class ranks $0,1,2$ respectively, all with elementary
+primary groups. For $n=4$ the first five coefficient lists
+of $Z_r$, starting at rank zero, are
+\begin{equation}\label{eq:binaryexamples}
+ \begin{array}{c|rrr}
+  r&0&1&2\\ \hline
+  1&393&111&7\\
+  2&1372&392&28\\
+  3&6448&672&48\\
+  4&10784&1472&32\\
+  5&7200&960&32
+ \end{array}
+\end{equation}
+These concern coinvariants. From $r=5$ on the last line applies
+also to the full ordinary group.
+
+Here are certificates for~\eqref{eq:sevenbeta}. By
+Proposition~\ref{prop:realcontrol} we only need $n=1,2,4$.
+Use $t=\zeta_{4n}+\zeta_{4n}^{-1}$ and
+$z=(1+\sqrt{21})/2$. The relations are $z^2=z+5$ and
+$t=0$, $t^2=2$ or $t^4-4t^2+2=0$ respectively.
+These powers of $t$ in degrees below $n$, then the same times
+$z$, give an integral basis by the cyclotomic integral basis
+and disjoint discriminants. Equivalently for the dyadic
+calculation alone, use Eisenstein at two for $t$ when $n>1$
+and the unramified polynomial for $z$.
+
+With $-1$, take the following ordinary units in this order of
+coefficients:
+\begin{equation}\label{eq:binaryunits}
+\begin{array}{c|l}
+ n&\text{units other than }-1\\ \hline
+ 1&(2,1)\\
+ 2&(1,-1,0,0),\quad(0,2,-1,0),\quad(0,2,1,0)\\
+ 4&(1,-1,0,0,0,0,0,0),\quad (1,0,-1,0,0,0,0,0),\\
+  &(1,-1,-1,0,0,0,0,0),\quad (1,0,1,0,-1,0,1,0),\\
+  &(2,0,0,0,1,0,0,0),\quad (1,-2,-1,0,0,0,-1,0),\\
+  &(1,-2,0,0,2,0,-1,0)
+\end{array}
+\end{equation}
+All have norm one by determinants of multiplication.
+At every odd prime through $5,17,47$, respectively, use every
+pair of roots of the two relations in the prime field and take
+the bits of nonsquare evaluation. The resulting binary matrices
+on the indicated lists including $-1$ have ranks $2,4,8$.
+Thus each list generates the completed ordinary units, by the
+unit theorem and reduction modulo squares.
+
+Let $U$ be the pro-$2$ local units and $V$ the completed
+ordinary units. Then $\mathcal A_n^+=U/V$ and $U[2^\infty]$
+consists just of the two signs. Indeed the dyadic completion
+is the compositum of the real cyclotomic completion and the
+unramified quadratic field, so it does not contain $\sqrt{-1}$.
+For $s\ge1$ put
+\[
+             K_s=\ker(V/V^{2^s}\to U/U^{2^s}) .
+\]
+Taking powers gives $K_s\simeq T_n[2^s]$, since the local
+torsion is in $V$. In successive columns $s=1,2,\ldots$ the
+values of $\log_2|K_s|$ are
+\begin{equation}\label{eq:binarypower}
+ \begin{array}{c|rrrr}
+   n&1&2&3&4\\ \hline
+   1&1&1&&\\
+   2&2&2&&\\
+   4&2&4&5&5
+ \end{array}
+\end{equation}
+The first repeated value proves termination and the successive
+differences count the factors of exponent index at least $s$.
+
+For reproducibility, the following finite operations suffice.
+List every local unit modulo four by the two constant coefficients
+not both even. Square these representatives $s$ times modulo
+$2^{s+2}$. The result is exactly the set of $2^s$th powers at
+that precision, since the starting precision increases by one
+on each squaring. A positive test lifts because $1+2^{s+2}\OO_v$
+consists of $2^s$th powers. The odd-order residue roots make no
+difference. Test both signs and the exponents of the other units
+modulo $2^s$ against this set. After the first column one need
+only test lifts of the preceding successes. This gives the table.
+
+An independent check in \code{dyadic.py} uses
+$3\cdot2^{j+1}\log_2$ on the local multiplicative group, with
+the logarithm here denoting the dyadic logarithm. It generates
+the image lattice using $2^{j+3}\OO_v$ and the values at
+$1+c\pi^i$ for $c=1,z$, $1\le i<2n$, with $\pi=t$ for $n>1$
+and $\pi=2$ otherwise. These suffice by the successive unit
+quotients. Cubing and then squaring $j+1$ times puts any unit
+in $1+4\OO_v$. To evaluate the scaled logarithms modulo $2^D$,
+raise the result to $2^D$, subtract one and divide by $2^D$,
+as in~\eqref{eq:orderlimit}. Modulo the global image and
+$2^s$ times the local lattice, the logarithmic order of the
+quotient is $s+\log_2|K_s|$. The term $s$ is the free factor.
+The script uses $D=18,23$, both larger than $s+j+3$.
+
+\subsection{A uniform boundedness criterion for all cyclic extensions}
+\label{sec:realsign}
+
+The passage to ordinary groups above applies much more
+generally. Let $F$ be any totally real field with one dyadic
+place and odd ordinary class number. Write $F(j)$ for the layer
+of degree $2^j$ in its cyclotomic $\Z_2$-extension and $\Sigma$
+for the real places of $F$. Define $P_j$ to be the $2$-primary
+part of the narrow class group of $F(j)$, and $P_j(U)$ its
+quotient by the real inertia images outside $U\subseteq\Sigma$,
+using the places over the indicated subset. Thus $P_j(\Sigma)=P_j$.
+All the real layers have one dyadic place and odd class number
+by the one-prime argument of Proposition~\ref{prop:realgaps}.
+In particular $P_j$ is the binary space of sign patterns modulo
+the ordinary unit signatures. Set $d_j=\dim_{\mathbb F_2} P_j$.
+Let $\mu$ be the classical Iwasawa invariant for the ordinary
+$2$-class groups in the cyclotomic tower of $F(\sqrt{-1})$.
+
+\begin{proposition}\label{prop:realsign}
+The following three conditions are equivalent:
+\begin{enumerate}
+\item $\mu=0$.
+\item The signature deficiencies $d_j$ are bounded.
+\item $d_s=d_{s+1}$ for some $s\ge0$.
+\end{enumerate}
+Assume Leopoldt for $F$ at two. The conditions are then also
+equivalent to boundedness of the orders of the ordinary
+$2$-class groups of \emph{all} cyclic extensions of $F$ of
+$2$-power degree unramified outside two and infinity.
+This boundedness holds unconditionally if $F/\Q$ is abelian.
+
+More precisely put $2^\tau$ equal to the exponent of
+the torsion of $\mathcal A$ for $F$, with $\tau=0$ allowed.
+Under Leopoldt and (3), for every $r\ge s+1+\tau$ and every
+such $E/F$ of degree $2^r$, write $U$ for the set of real
+places becoming complex. Then
+\begin{equation}\label{eq:realquot}
+      C(E)\simeq P_s(U)
+\end{equation}
+with action through $\Gal(F(s)/F)$. Its Hilbert $2$-class
+field is the compositum of $E$ with the class field of $P_s(U)$.
+Every subset $U$ occurs equally often at each such level.
+\end{proposition}
+
+\begin{proof}
+First take $i\le j$. The natural map by norm identifies
+\begin{equation}\label{eq:narrowcontrol}
+        (P_j(U))_{\Gal(F(j)/F(i))}\simeq P_i(U).
+\end{equation}
+Indeed the class field upstairs is defined by unramifiedness
+at finite places and splitting at the real places not allowed
+to become complex. The cyclic central extension argument again
+makes its coinvariant extension abelian over $F(i)$. It is
+ramified at most at the one dyadic place and the allowed real
+places. Its dyadic inertia maps isomorphically onto
+$\Gal(F(j)/F(i))$ by total ramification in the tower and
+unramifiedness above. Killing inertia gives an extension inside
+the indicated class field below, and base change of that field
+gives the reverse inclusion, with trivial intersection over
+$F(i)$ by total ramification. This proves~\eqref{eq:narrowcontrol}.
+
+The ranks are nondecreasing. If two successive ranks agree,
+apply~\eqref{eq:narrowcontrol} in $P_j$ at any higher level.
+With $g$ a generator over $F$, the images of $g^{2^s}-1$
+and $g^{2^{s+1}}-1$ coincide. The same nilpotence argument as
+for~\eqref{eq:regularsign} gives $P_j\simeq P_s$ by norm,
+and likewise for all $U$. This proves (2) equivalent to (3).
+
+For the link with $\mu$ let $B=F(j)(\sqrt{-1})$ and use
+$C(B)$ for the ordinary primary group. The relative involution
+acts by inversion on it by odd class number below, so the
+coinvariant dimension is its $2$-rank. If $B/F(j)$ is ramified
+at the dyadic place, the preceding inertia argument gives
+$P_j$ as the coinvariants, since all real places are allowed
+to become complex. Otherwise $B$ is already inside the class
+field for $P_j$ and the coinvariants are the kernel of the
+corresponding quotient of order two. Indeed the largest
+subextension of the Hilbert $2$-class field of $B$ abelian
+over $F(j)$ is now unramified at all finite places, and contains
+the class field for $P_j$. Thus in all cases
+\[
+           d_j-1\ \le\ \dim_{\mathbb F_2}C(B)/2C(B)\ \le\ d_j .
+\]
+These are exactly the cyclotomic layers over $F(\sqrt{-1})$.
+Boundedness of these $2$-ranks is equivalent to $\mu=0$ by
+Iwasawa theory. Indeed after a finite level the dyadic places
+are totally ramified in the tower, so norm on the class groups
+is surjective by class field theory. Modulo two their inverse
+limit has finite dimension exactly when the ranks are bounded,
+using compactness to commute reduction with the limit.
+For the finitely generated torsion Iwasawa module the structure
+theorem gives precisely the criterion $\mu=0$, since a factor
+killed by a power of two of the form
+$\Z_2[[X]]/(2^c)$ with $c>0$ has infinite binary rank, while
+a distinguished factor is finite free over $\Z_2$. See
+\cite[\S\S2.4, 3.4]{Sha} for this theory. This proves (1)
+equivalent to (2). For abelian $F$ we have Leopoldt and can
+apply Ferrero--Washington to $F(\sqrt{-1})$
+\cite[Theorem 6.2.1]{Sha}.
+
+Now assume Leopoldt and (3). The bound on $r$ ensures
+$F(s+1)\subseteq E$ by the torsion exponent and rank one.
+The real sign images are independent in $\mathcal A$
+by the same argument as for~\eqref{eq:binaryH}, so for the
+totally real $F$ we actually have $\tau\ge1$. Every such
+$E$ is totally ramified at the dyadic prime. Indeed odd class
+number implies that the dyadic inertia together with the real
+images generate, and an involution cannot generate modulo two
+in a cyclic group of order at least four.
+
+For $i=s,s+1$ apply the central extension and inertia argument
+to $E/F(i)$ with its Hilbert $2$-class field. The ordinary
+coinvariants are exactly $P_i(U)$, since the real places over
+$U$ have become complex and all others must remain real.
+These two groups have the same order. As before, nilpotence
+gives~\eqref{eq:realquot} and shows that the Hilbert field is
+already obtained by the indicated base change. The real
+involutions lie in the torsion of $\mathcal A$, where any
+assignment of bits extends to a character into $D_r$ by finite
+abelian duality and $r>\tau$. Primitivity now tests only the
+free coordinate. All bit patterns are therefore equally frequent,
+also after division by unit scalars.
+
+Finally if (2) fails, add to the cyclotomic character modulo
+$2^{j+1}$, for $j\ge1$, the quadratic character of
+$F(\sqrt{-1})$ with values in $D_{j+1}$. This gives a cyclic extension containing
+$F(j)$, complex at all real places and totally ramified at two.
+Its ordinary class group surjects onto $P_j$ by the preceding
+argument. This rules out boundedness even without Leopoldt.
+\end{proof}
+
+There is also a dichotomy for each prescribed set $U$, even
+without assuming $\mu=0$. Let $g$ generate the cyclotomic group
+and use $X=g-1$ on $P_j(U)$. There are fixed lengths
+$d_i(U)\in\{1,2,\ldots\}\cup\{\infty\}$, one per basis element
+of $P_0(U)$, such that
+\[
+       P_j(U)\simeq
+       \bigoplus_i\mathbb F_2[X]/(X^{\min(2^j,d_i(U))}).
+\]
+Indeed the nilpotent Jordan blocks at level $k$ truncate at
+length $2^j$ on taking coinvariants down to $j\le k$, by
+\eqref{eq:narrowcontrol}. Sort lengths in decreasing order and
+take their limits. If they are all finite,~\eqref{eq:realquot}
+holds on this subset under Leopoldt for all large $r$, using
+any $s$ with $2^s$ at least every length. If a length is
+infinite, every sufficiently deep layer with these real
+places has ordinary $2$-rank at least $2^{r-\tau}$ under
+Leopoldt, by taking coinvariants down to the contained
+$F(r-\tau)$. The rank is at most $2^r\dim P_0(U)$ since lifts
+of generators of the coinvariants generate under the cyclic
+action. Thus the two cases distinguish bounded order from rank
+growing at least proportionally to degree.

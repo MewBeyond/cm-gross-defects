@@ -1,0 +1,197 @@
+\section{Local lines and specialization}\label{sec:lines}
+
+In this section the ground field $E$ is infinite, $V$ has finite
+dimension over $E$, and $L_i\colon V\to W_i$ is a finite family of
+linear maps. Assume $\bigcap_i\ker L_i=0$. Use
+\eqref{eq:fiber}--\eqref{eq:wedge} over $E$ and put
+$\delta(x)=\dim\Fibre(x)-1$ for $x\ne0$. The hypotheses hold for
+Section~\ref{sec:problem} with $E=\Qp$.
+
+\subsection{Subspaces with one-dimensional local images}
+
+Call $U\subset V$ \emph{thin} if $\dim L_i U\le1$ for every $i$.
+In particular $\Fibre(x)$ is thin. Within a thin subspace the only
+way to lose a local line is to enter its kernel.
+
+\begin{lemma}[Realizing a subspace]\label{lem:realize}
+If $U\ne0$ is thin, some nonzero $x\in U$ satisfies $U\subset\Fibre(x)$.
+In fact all $x\ne0$ in $U$ outside the proper subspaces
+$U\cap\ker L_i$ for $L_i U\ne0$ have this property.
+\end{lemma}
+\begin{proof}
+Such an $x$ exists because a finite union of proper subspaces cannot
+cover a vector space over an infinite field. For instance, enclose
+each subspace in a hyperplane and use the nonzero product of the defining
+linear forms. At each place with $L_i U\ne0$, its image is then spanned
+by $L_i x$. At every other place the assertion holds by vanishing.
+\end{proof}
+
+It follows that the largest possible $1+\delta$ is exactly the largest
+dimension of a thin subspace, when $V\ne0$. More precisely,
+\begin{equation}\label{eq:nested}
+ y\in\Fibre(x)\quad\Longrightarrow\quad
+ \Fibre(y)\subset\Fibre(x),\qquad \Weak(x)\subset\Weak(y).
+\end{equation}
+The first inclusion follows by composing local proportionalities. The
+second follows by multiplying each exterior equation for $x$ by the
+local scalar relating $y$ to $x$. If $L_i x=0$, both equations vanish.
+Inside $\Fibre(x)$ we consequently have the exact description
+\begin{equation}\label{eq:incidence}
+ \Fibre(y)=\Fibre(x)\cap\bigcap_{L_i y=0}\ker L_i
+ \qquad(y\in\Fibre(x)).
+\end{equation}
+Indeed, whenever $L_i y\ne0$ it spans $L_i\Fibre(x)$. Thus one fibre
+has a finite arrangement of hyperplanes controlling every further drop
+in dimension. An arbitrary thin subspace would give only a lower bound
+in~\eqref{eq:incidence}.
+
+\begin{lemma}[One exact drop]\label{lem:drop}
+If $\dim\Fibre(x)=e\ge2$, then for every $i$ with $L_i x\ne0$ there
+exists a nonzero $y\in\Fibre(x)$ such that
+\[
+    \Fibre(y)=\Fibre(x)\cap\ker L_i,\qquad \dim\Fibre(y)=e-1 .
+\]
+\end{lemma}
+\begin{proof}
+The restriction of $L_i$ to $\Fibre(x)$ has rank one, so the indicated
+intersection $T$ has dimension $e-1$. It is thin. Apply
+Lemma~\ref{lem:realize} to get $0\ne y\in T$ with $T\subset\Fibre(y)$.
+Since $y\in\Fibre(x)$ and $L_i y=0$, the reverse inclusion follows
+from~\eqref{eq:incidence}.
+\end{proof}
+
+\subsection{Limits from an exact level}
+
+Fix $[x]\in\Exc_r$. For any $0\le m<r$ iterate Lemma~\ref{lem:drop}
+$r-m$ times. There is always an available $i$ by joint injectivity.
+We obtain $y\in\Fibre(x)$ with $\delta(y)=m$ and $y\ne0$.
+The vectors $x,y$ are independent, since nonzero scalar multiples have
+the same fibre.
+
+For each $i$ with $L_i x\ne0$, at most one value of $t\in E$ makes
+$L_i(x+ty)=0$. Away from these finitely many parameters,
+\[
+                    \Fibre(x+ty)=\Fibre(x).
+\]
+In particular over $\Qp$, the points $[y+p^n x]$ have defect $r$ for all
+sufficiently large $n$ and converge to $[y]$. More generally the same
+argument works over a nontrivially valued field by choosing a sequence
+of nonzero scalars tending to zero. The finite exceptional parameters
+and the point at infinity are genuine projective points of this line.
+This also proves the assertion about the lower levels in
+Theorem~\ref{thm:A}.
+
+\subsection{A closed test for the closure}
+
+Choose bases. Let $H(x)$ be the matrix of the linear map sending $y$
+to $(L_i x\wedge L_i y)_i$. Its entries are linear in $x$. For a target of
+dimension $e_i$ one can use all pairs of coordinates. This gives the
+same wedge kernel. It also gives the same exact fibre if one uses the
+local span condition on the pairs, including repeated coordinates.
+Indeed, when $L_i x\ne0$, choose any nonzero coordinate as a pivot.
+Each pair containing it fixes the same proportionality scalar. At zero
+the pairs force every coordinate to vanish. This explains why local
+maps with two coordinates suffice for the formal closure argument.
+
+\begin{proposition}\label{prop:closure}
+For $x\ne0$ the following are equivalent over $\Qp$.
+\begin{enumerate}
+ \item $[x]$ lies in the $p$-adic closure of $\Exc_{\ge1}$.
+ \item $\dim\ker H(x)\ge2$.
+ \item A two-dimensional thin subspace contains $x$.
+\end{enumerate}
+If these hold there is a projective line through $[x]$ all but
+finitely many of whose points have positive defect.
+\end{proposition}
+\begin{proof}
+The second condition is closed by minors and contains $\Exc_{\ge1}$
+by~\eqref{eq:basic}. For $\dim V=1$ it is empty. Alternatively the
+complement is open because the images of a fixed list of vectors remain
+linearly independent under small perturbations if they are independent
+at the starting point.
+
+If the second condition holds, choose $y\in\ker H(x)$ outside $Ex$.
+The local images of $x$ and $y$ span at most a line even if one of
+them is zero. Thus $U=Ex+Ey$ is thin. Conversely every thin subspace
+through $x$ lies in $\ker H(x)$. Finally Lemma~\ref{lem:realize} applied
+to $U$ shows that off finitely many points $[v]\in\PP(U)$ one has
+$\dim\Fibre(v)\ge2$. Such points accumulate at $[x]$.
+\end{proof}
+
+For the first level the conclusion about the Zariski
+closure uses only the fact that a polynomial zero set is $p$-adically
+closed and the minors give such a zero set. No density assertion about
+rational points of a general determinantal variety is needed. In
+particular
+\[
+  \Exc_{\ge1}\ \text{is closed}\quad\Longleftrightarrow\quad
+  \Exc_{\ge1}=\varnothing .
+\]
+The drop in Lemma~\ref{lem:drop} provides the missing point whenever
+the left side would otherwise hold for a nonempty set.
+
+\subsection{All positive levels}
+
+For $k\ge1$, write $\mathcal T_k$ for the set of directions contained
+in a thin subspace of dimension at least $k$. One can equivalently
+require dimension $k$ by extending the given vector to a basis inside
+that subspace and taking the first $k$ members. We claim that
+\begin{equation}\label{eq:levels}
+             \overline{\Exc_{\ge r}}=\mathcal T_{r+1}
+                 \qquad(r\ge0)
+\end{equation}
+in the $p$-adic topology.
+
+Indeed, $\Exc_{\ge r}\subset\mathcal T_{r+1}$ by taking $\Fibre(x)$.
+If $x$ belongs to a thin $U$ of dimension $r+1$, choose $y\in U$ as
+in Lemma~\ref{lem:realize}. For all but finitely many $t$ the vector
+$x+ty$ is nonzero and spans each nonzero local image of $U$ after
+restriction. Its fibre therefore contains $U$. Taking $t\to0$
+gives the inclusion of $\mathcal T_{r+1}$ in the closure.
+
+It remains to prove closedness of $\mathcal T_k$. Replace each map
+by all its pairs of coordinates as above. This preserves thinness
+because a matrix has rank at most one exactly when all two-row minors
+of order two vanish. Index the resulting maps by $i$. For each $i$
+choose $w_i\in\Qp^2$ with maximum coordinate norm one. These choices
+range over a compact space $C$, a finite product of closed subsets of
+$\Zp^2$. Put
+\[
+         M(w)y=(\det(w_i,L_i y))_i .
+\]
+The inverse image of $\mathcal T_k$ in $V\setminus\{0\}$ is exactly
+the projection from $(V\setminus\{0\})\times C$ of the locus
+\[
+                    M(w)x=0,\qquad \dim\ker M(w)\ge k .
+\]
+For a thin subspace, normalize a generator of each nonzero local
+line by dividing by a largest coordinate. At a zero image choose
+any unit vector. The resulting kernel contains the subspace.
+Conversely the kernel itself is thin. The incidence locus is
+closed by the equations and the rank condition, and projection
+along a compact factor is closed. The quotient topology gives
+the claim. This completes the proof of Theorem~\ref{thm:A}.
+The compactness argument uses rational lines throughout. It
+makes no assertion about descending a subspace from an algebraic
+closure.
+
+\begin{example}[Why the first rank test stops at one]\label{ex:second}
+Take the two coordinate projections $E^2\oplus E^2\to E^2$ and
+$x=((1,0),0)$. Here $\Fibre(x)=Ex$, while $\Weak(x)$ consists of
+$((a,0),v)$ with $v$ arbitrary. It has dimension three. Every thin
+space has dimension at most two by summing the dimensions of its two
+images, and dimension two is attained through $x$. Thus for $E=\Qp$
+the point belongs to $\overline{\Exc_{\ge1}}$ but
+$\Exc_{\ge2}=\varnothing$. More generally, inside $\Weak(x)$
+only the places with $L_i x=0$ remain to be tested for thinness.
+They can still have rank two on this kernel.
+\end{example}
+
+\begin{remark}[Why infinitude matters]
+Over $\mathbb F_2$, take $V=\mathbb F_2^2$ and the three nonzero linear
+forms, each paired with a zero second coordinate. The entire space is
+thin, but every projective point is killed by one of the forms. Its
+exact fibre has dimension one. This example is about the coefficient
+field. The coefficient field $\Q_2$ of a $2$-adic tower is infinite
+and has characteristic zero.
+\end{remark}

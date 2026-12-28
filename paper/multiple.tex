@@ -1,0 +1,214 @@
+\subsection{All finite multiple fibres at the first threshold}
+\label{sec:finitefibres}
+
+There is a further distinction between the three rows of the
+dimension count in Section~\ref{sec:descmin}. One gives the
+quintics above. The other two lead to quadratic tests, but
+the fields over which one has to perform those tests can already
+be large.
+
+\begin{proposition}\label{prop:allmarks}
+Use the independent-entry model over $K_0=F(R)$ with $d=13$.
+Over an algebraic closure, the directions through which there
+pass finitely many but at least two thin three-spaces are exactly
+as follows. Entries in the third column count directions for
+\emph{one fixed} silent set. The support is its complement.
+\begin{equation}\label{eq:allmarks}
+\begin{array}{c|r|r|c|r|r}
+ z &s& \text{directions}& w &\text{planes per direction}
+       &\text{flags per set}\\\hline
+ 4&9&70&5&2&140\\
+ 5&8&165&5&2&330\\
+ 6&7&1&6&5&5
+\end{array}
+\end{equation}
+All these directions have defect zero. Each entry in the third
+or last column is the degree of a single Galois orbit over $K_0$
+for that set. There are $264121$ directions and $533390$ flags
+in total.
+\end{proposition}
+
+In particular over a local coefficient field containing $K_0$
+every failure of descent in size $13$ occurs at level two in
+this table. In the first two rows retain just the rational
+directions and test whether a binary quadratic form splits.
+In the last row test whether a degree-five algebra has a
+rational point. The number $264121$ bounds the size of the
+difference of the closures, without claiming that the bound
+is attained over a local field.
+
+\begin{proof}
+The fibre of a direction of exact nullity $k$ can be added to
+any thin space through it. If the sum has dimension above
+three, there are infinitely many geometric three-spaces through
+the direction. For $k\ge2$ this observation and~\eqref{eq:residualspace}
+leave no finite multiple case. For example at $k=2$ every
+line in the quotient works, and two such lines imply infinitely
+many. Thus $k=1$. For $e\le3$ the test for a two-plane either
+asks for the full space or is linear in a hyperplane, so again no
+finite multiple case occurs. This leaves exactly the rows of
+Section~\ref{sec:descmin}, now with $s=8$ in the five-set case
+as justified below. For $e=4$ we use the Klein quadric
+$\operatorname{Gr}(2,4)\subset\PP^5$. A four-dimensional span
+of the test forms cuts out a projective line before imposing
+the quadric. Smaller rank cannot give finitely many but at
+least two points. Larger rank gives at most one. The six-set
+case follows from Proposition~\ref{prop:markedproduct}.
+
+\smallskip
+\secmark{Four silent indices.}
+With the notation of~\eqref{eq:twokernels} write $B=R_{I,I}$.
+A nonzero left kernel of the horizontal matrix supplies $l$
+with $C^\top l=0$. On
+$\PP(\ker D)\times\PP(\ker C^\top)=\PP^4\times\PP^4$ solve
+\begin{equation}\label{eq:seventy}
+         l_i (B x)_i-x_i (B^\top l)_i=0 \qquad(i\in I).
+\end{equation}
+Here $x$ denotes $x_I$. The sum of the equations is zero.
+If $x,l$ have $a,b$ zero positions, with $c$ zeros in common,
+the dimension of the parameter stratum for general $C,D$ is
+at most $8-a-b$. The rank in $B$ is $8-c$. In fact entry
+$B_{ij}$ contributes $l_i x_j(e_i-e_j)$, and the edges between
+the two supports connect their union. Thus every stratum with
+a zero is missed for general $B$.
+
+On full supports the incidence is a vector bundle of codimension
+eight in the matrix variables. In particular the general fibre
+is finite and reduced, using generic smoothness in characteristic
+zero. Its length is the coefficient of $u^4v^4$ in $(u+v)^8$,
+namely $70$, by the intersection product on the two projective
+spaces. This nonzero product also excludes an empty general
+fibre. The incidence is irreducible: we may start with general
+$x,l$, then choose $D,C^\top$ killing them and the constrained
+$B$. The shifted matrix $A$ is arbitrary killing $x$ on the
+right and $l$ on the left, with the nine slopes free. Thus at
+all general solutions $\rk A=8$ and $l$ is unique up to scalar.
+Projection onto $Z$ identifies the quotient~\eqref{eq:residualspace}
+with the full four-space. Its second forms are arbitrary by
+variation of $R_{Z,Z}$. Proposition~\ref{prop:product} with four
+free diagonal entries gives two distinct planes forming a single
+orbit over the marked field. This proves the first row including
+the assertion on flags.
+
+\smallskip
+\secmark{Five tests on a four-space.}
+For a fixed support $6\le s\le8$, fix first a projective $x$
+with this support. Imposing $D x_I=0$ costs five parameters.
+After removing $x$ the horizontal matrix is arbitrary of size
+$s$ by $s+4$. In the case of interest it has full row rank.
+Choose a frame for its kernel, which has dimension four.
+The five pairs of rows on this frame are freely variable.
+Indeed the frame is a general injection into
+$\mathbb C^{I\cup Z}/\langle x\rangle$ and the first forms
+are its five coordinate rows at $Z$. For the second forms use
+the five arbitrary rows of $R_{Z,I\cup Z}$ killing $x$.
+More precisely, after prescribing the first rows, complete
+the frame to full rank using the remaining $s-1$ rows, then
+choose the horizontal map by an isomorphism on the quotient.
+The second rows lift by free linear parameters. These operations
+use only open sets and affine bundles on pivot charts. They
+preserve parameter losses and geometric irreducibility. Adjoining
+the frame costs the same $16$ basis parameters throughout.
+
+Here are the losses in the space of five pairs. A zero wedge
+costs three. Otherwise the projective wedges vary independently
+on the smooth four-dimensional quadric of decomposable forms
+in the dual $\PP^5$, with smooth irreducible frame fibres.
+If the span has vector dimension at most three, take a maximal
+independent sublist. Each other point lies at most in a
+projective plane, so the total loss is at least four. For rank
+four take four independent points first. Their projective
+three-space is never contained in the quadric. Thus choosing
+the fifth in that space costs two. Generically the section
+is a smooth quadric surface. For example the coordinate
+wedges with indices $12,34,13,24$ span a nondegenerate
+four-space for the exterior pairing. A singular section
+therefore costs at least one extra parameter. The same holds
+if one of the five coefficients of the unique relation
+vanishes, since a smooth quadric surface spans its three-space.
+
+The unique component of loss two is irreducible, generically
+smooth and cut out there by the maximal minors with multiplicity
+one. Indeed on the independent four the minors impose two
+linear equations on the last projective wedge, cutting its
+quadric transversely in a geometrically integral surface.
+The orthogonal projective line in the primal space meets
+the Klein quadric in two distinct points by nondegeneracy.
+They form one orbit over the incidence function field.
+Before the fifth choice we can normalize the four first forms
+to coordinates. The two solutions are then conjugate by the
+same four-slot calculation as before. The fifth choice, its
+frame and the remaining free data have geometrically integral
+generic fibre, so do not split the quadratic extension.
+
+Allowing $x$ to vary returns $s-1$ parameters against the five
+equations and the loss of two. It follows that $s=8$ is
+necessary, and that for the general matrix all such points
+are isolated and reduced, by generic smoothness. For a fixed
+five-set the incidence and its two-sheeted flag incidence each
+have just one component that can dominate the space of matrices.
+It remains to compute the length and in particular establish
+dominance.
+
+\smallskip
+\secmark{Eight base points.}
+Start on $\PP(\ker D)=\PP^2$ for $|I|=8$. For each $i\in I$
+the two forms $x_i,(Rx)_i$ vanish simultaneously at one point
+$p_i$. These eight points are distinct, and all the other
+active coordinates there are nonzero, by generality of the
+rows of $R$. Blow them up. Denote the resulting surface by
+$X$, the pullback of a line by $h$ and the exceptional curves
+by $E_i$. The eight rows
+\[
+                        x_i R_{i,*}-(Rx)_i e_i^\top
+\]
+now give a surjection
+$\mathcal O^{13}\longrightarrow\bigoplus_i\mathcal O(h-E_i)$
+after dividing out the exceptional factors. Away from $p_i$,
+including at nonsilent zero coordinates, the rank follows from
+\eqref{eq:both}: $k\ge2$ or $w\ge6$ would be impossible for
+five silent indices and $s\le8$. Over $p_i$ the other seven
+rows give the six-dimensional kernel of the six-set problem,
+and the eighth row imposes one member of the pencil at the
+additional silent index. That pair has full rank on the
+kernel by the free matrix description of~\eqref{eq:markmatrix}
+(or by generality of its row modulo the coordinate form).
+So the rank holds everywhere.
+
+Quotient the kernel bundle by the marked line $\mathcal O(-h)$,
+obtaining a rank-four bundle $\mathcal H$. The five silent
+wedges give five sections of $\bigwedge^2\mathcal H^\vee$.
+There is no rank drop of their list on any $E_i$. In fact a
+rank drop would give at least a projective line before imposing
+the Klein quadric. Its intersection with the quadric has
+length at least two or is positive-dimensional. Yet this
+intersection is a closed subscheme of the six-set plane scheme
+at $p_i$, obtained by requiring the plane in the five-space
+to lie in the prescribed hyperplane of the pencil. The
+sixth wedge then vanishes identically. The six-set scheme
+is reduced of length five and distinct points have distinct
+slopes at this sixth index, by the single prescription proof.
+Thus the intersection has length at most one. This also
+explains why working on the plane without attending to the
+eight base points would change the answer.
+
+The degeneracy locus is now finite. By the two bundle
+sequences, with Chern classes of degree two evaluated on $X$,
+\[
+ c(\mathcal H)=(1-h)^{-1}\prod_i(1+h-E_i)^{-1},\qquad
+ c_1(\mathcal H)=-7h+\sum_i E_i,\quad c_2(\mathcal H)=21.
+\]
+Here $h^2=1$, $h E_i=0$, $E_iE_j=-\delta_{ij}$.
+In detail, the degree-two term in the product over $i$ is
+$\sum_i(h-E_i)^2+\sum_{i<j}(h-E_i)(h-E_j)=0+28$.
+Multiplication by $(1-h)^{-1}$ gives $28-8+1=21$.
+The rank-drop formula \cite[Theorem 14.4]{Ful} gives length
+\begin{equation}\label{eq:onesixtyfive}
+        c_2\big(\bigwedge^2\mathcal H^\vee\big)
+           =3c_1(\mathcal H)^2+2c_2(\mathcal H)
+           =3(49-8)+2\cdot21=165.
+\end{equation}
+The identity follows by using the six negative pair sums
+of four Chern roots. This proves the middle row. Multiplying
+the rows by $\binom{13}z$ proves the totals.
+\end{proof}

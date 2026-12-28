@@ -1,0 +1,394 @@
+\section{Exact laws at the seven primes}\label{sec:deep}
+
+The two-factor part of the distribution in degree eighteen
+admits an exact formula without logarithmic independence. For
+example at $479599$ the number of cyclic extensions of degree
+$p^r$, unramified away from $p$, with $B(E)\simeq D_r^2$ is
+\[
+                        690034092111\,p^{2(r-1)} .
+\]
+At $260983$ all the coinvariants in question are cyclic, for
+every $r$. We determine the joint distribution when both
+factors are present. We first give a criterion in arbitrary
+square dimension that makes such calculations possible.
+
+\subsection{A residue criterion}
+
+Let $p$ be odd, $k\ge2$, $d=k^2$, $h=k-1$, $c=kh$.
+Suppose the integral character lattice has coordinates
+$\xi=(a,x)\in\Zp\oplus\Zp^d$ and the restrictions are
+\begin{equation}\label{eq:largemap}
+               (a\pm x_i,\ \pm(Mx)_i),\qquad 1\le i\le d ,
+\end{equation}
+with $M\in\mathrm{GL}_d(\Zp)$. Assume $\mathcal A$ is the
+dual free lattice and these restrictions use bases over $\Zp$
+of the local characters. Thus the finite dual calculation of
+Lemma~\ref{lem:finite} applies. In fact the first coordinates
+already generate $\mathcal A$ on the dual side. Everything
+below also applies to this abstract module model.
+
+Use bars for reduction modulo $p$. Make the following assumptions,
+entirely over $\Fp$.
+\begin{enumerate}
+\item The thin $k$-spaces for the $d$ pairs $(x_i,(\bar M x)_i)$
+are a finite list $U_1,\ldots,U_l$, possibly empty. Each is a
+kernel of $\bar M-\diag(\lambda^0)$ for a tuple
+$\lambda^0\in(\Fp^\times)^d$. The matrix has rank $d-k$.
+\item For every such matrix, take frames $X,Y$ of the right
+and left kernels. All their maximal minors are nonzero, and
+the map
+\[
+                v\longmapsto Y^\top\diag(v)X
+\]
+is an isomorphism from $\Fp^d$ to the space of $k$ by $k$
+matrices.
+\end{enumerate}
+Here a frame has $k$ columns. In particular the tuple of slopes
+is unique on each $U_i$. The spaces intersect only at zero.
+Indeed for a nonzero vector in a listed space, at most $h$ of
+its coordinates vanish. The wedge equations for this vector
+delete just the corresponding rows of $\bar M-\diag(\lambda^0)$.
+The remaining rows still have rank $d-k$ by the minors of $Y$,
+as in the proof of Proposition~\ref{prop:seven}. The resulting
+kernel recovers the space. There can be no larger thin space:
+it would contain distinct $k$-spaces meeting in more than zero.
+
+Count primitive vectors modulo $p^r$ up to unit scaling. Use
+$\eta=0$ to require $a=0$, and $\eta=1$ to allow all $a$.
+For a subset of $b$ specified zero coordinates on a listed
+space the remaining conditions exclude the other coordinate
+hyperplanes. By inclusion-exclusion the number of projective
+residue points with exactly $b$ zeros, allowing all choices
+of those zeros, is
+\begin{equation}\label{eq:nb}
+  n_b=\binom{d}{b}\sum_{j=0}^{h-b}(-1)^j
+        \binom{d-b}{j}\frac{p^{k-b-j}-1}{p-1}
+               \qquad(0\le b\le h).
+\end{equation}
+This uses independence of every set of at most $k$ rows of $X$.
+
+\begin{proposition}\label{prop:deep}
+Each $B(E)$ has at most $h$ nontrivial cyclic factors.
+For $1\le m\le r$ the number of classes with $a_h(B(E))\ge m$
+is
+\begin{equation}\label{eq:deep}
+ l\,p^{h(r-1)+(c+\eta)(r-m)}
+  \sum_{b=0}^{h} n_b(p-1)^b
+   \sum_{e\in\{1,\ldots,r-m\}^b}
+                  p^{-2\sum_i e_i-\eta\max_i e_i}.
+\end{equation}
+For the empty list use sum and maximum zero, with one such list
+even at $m=r$. In particular the count for $B(E)\simeq D_r^h$
+is $l n_0 p^{h(r-1)}$ for both experiments.
+\end{proposition}
+
+\subsection{The two local signs and the exact group}
+
+We prove the proposition by giving the whole group on the
+event $a_h\ge1$. Take lifts of the characters to $\Zp$, using
+$a=0$ in the minus experiment. Suppose first that $B(E)$ has
+at least $h$ nontrivial factors. Work with~\eqref{eq:fingenus}
+in the present dimension. The ambient quotient by $\xi$ is
+free over $D_r$ by primitivity. The elements killed by $p$
+in the subgroup $B(E)^\vee$ therefore supply $h$ vectors
+$p^{r-1}y_j$ where the $y_j$ together with $\xi$ are independent
+modulo $p$. Indeed the ambient $p$-torsion consists of multiples
+of $p^{r-1}$, and any representatives can be used after adding
+a multiple of $\xi$.
+
+At each place, if both coordinates of the local restriction
+of $\xi$ vanish modulo $p^r$, all $y_j$ vanish locally modulo
+$p$. Otherwise divide the restriction by its common power of
+$p$ to obtain a primitive pair. The reductions of the $y_j$
+and $\xi$ have local images in the span of this pair. To see
+this, take a basis starting with the divided pair and test
+the other coordinate of $p^{r-1}y_j$. Thus the reductions
+span a thin $k$-space. By invertibility of $\bar M$ and of
+two, the mixed wedge calculation of Lemma~\ref{lem:partial}
+excludes a nonzero first component. The space is one of the
+$U_i$. Since all of its local restrictions have rank one,
+no local pair of $\xi$ is zero modulo $p^r$ and the divided
+pairs have the specified slopes $\lambda_i^0$ modulo $p$.
+The same argument excludes more than $h$ factors.
+
+The second coordinates of the two pairs at $i$ agree up to
+sign. As both slopes are nonzero, the common depth of each
+pair is $e_i=\ord_p((Mx)_i)<r$. The first coordinates, after
+reversing one sign, are $x_i+a,x_i-a$. After division by
+$p^{e_i}$ they agree modulo $p$, since the two slopes agree.
+Consequently
+\begin{equation}\label{eq:depthevent}
+ \ord_p x_i=e_i,\qquad \lambda_i=(Mx)_i/x_i\equiv\lambda_i^0
+       \pmod p,\qquad A=\min(r,\ord_p a)>E=\max_i e_i ,
+\end{equation}
+using $\ord_p0=\infty$. Conversely these conditions give the
+required $h$ vectors by lifting a complement of $\bar x$ in
+the listed space and multiplying by $p^{r-1}$. Thus
+\eqref{eq:depthevent} is equivalent to the event.
+
+Choose at each projective residue point one unit coordinate
+$i_0$ and normalize $x_{i_0}=1$. A representative $(b',y)$
+in the dual problem belongs to the local spans exactly when
+\begin{equation}\label{eq:deepdual}
+    (M-\diag\lambda)y=0,\qquad
+    y_i\in p^{e_i}D_r,\qquad b'=(a/x_i)y_i\quad\text{for all }i.
+\end{equation}
+Indeed the second coordinate requires $(My)_i\in p^{e_i}D_r$
+and determines the scalar for each sign modulo $p^{r-e_i}$.
+It is the same scalar for both. Adding and subtracting the
+first-coordinate equations gives~\eqref{eq:deepdual}, since
+$x_i/p^{e_i}$ and $\lambda_i$ are units. These operations are
+reversible. Modulo $\xi$ require $y_{i_0}=0$, which forces
+$b'=0$. The last two conditions now reduce to
+$y_i\in p^{r-A+e_i}D_r$.
+
+Choose $k$ free coordinates of the kernel problem, beginning
+with $i_0$ and including every index with $e_i>0$. Order the
+remaining $h$ of these $k$ coordinates so the positive depths
+come first. From now on write $e$ for their list of depths,
+or for its positive part when accompanied by $b$ as in
+\eqref{eq:deep}. Any $d-k$ rows can serve as pivot rows on
+the complementary columns. Indeed the $Y$ minors give their
+independence and the $X$ minors give the coordinate isomorphism
+on the kernel modulo $p$. With
+$N(\lambda)=M-\diag\lambda$ eliminate that block and write
+$S(\lambda)$ for the remaining $k$ by $k$ Schur complement.
+If $z=(1,z_1,\ldots,z_h)$ are the free coordinates of $x$,
+then $S(\lambda)z=0$. Write $T$ for its last $h$ columns.
+They are in $p\Zp^k$. Eliminating the same rows in the dual
+problem gives the isomorphism
+\begin{equation}\label{eq:deepmatrix}
+ B(E)^\vee\simeq
+ \ker\left(T\colon\bigoplus_{i=1}^h p^{e_i}D_A\longrightarrow D_A^k\right).
+\end{equation}
+Indeed every remaining coordinate of $y$ is determined integrally
+and needs only the common divisibility by $p^{r-A}$. Removing
+this factor gives exactly~\eqref{eq:deepmatrix}. In particular
+$a_h\ge m$ is equivalent to
+\begin{equation}\label{eq:deepminimum}
+                   A\ge m+E,\qquad T\equiv0\pmod{p^m}.
+\end{equation}
+The only subgroup of $D_A^h$ isomorphic to $D_m^h$ for $m\le A$
+is its full $p^m$-torsion.
+
+\subsection{Change of variables with the local depths}
+
+\begin{proof}[Proof of Proposition~\ref{prop:deep}]
+In the entire residue box around $\lambda^0$ the map
+$\lambda\mapsto S(\lambda)$ is a measure-preserving bijection
+onto $p\operatorname{Mat}_{k\times k}(\Zp)$. Its Jacobian
+modulo $p$ is the displayed isomorphism in the assumptions, up
+to sign and basis changes. The inverse is obtained digit by
+digit, each step using that same invertible derivative.
+The first column of $S$ is determined by $T,z$ as
+$-T(z_1,\ldots,z_h)^\top$. Thus $T$ and the last $h$ entries
+of $z$ vary freely in their residue boxes and determine $x$
+by the pivot equations.
+
+Off the vanishing coordinates of $x$ the map from these parameters
+to the normalized $x$ is one-to-one and has absolute Jacobian
+\[
+                       \prod_i |x_i|_p .
+\]
+For detail set $w=N(\lambda)x$ and initially allow $w$ to vary.
+The map $(\lambda,x)\mapsto(w,x)$ in the normalized chart has
+this absolute determinant, by differentiation with respect to
+$\lambda$. The map $(\lambda,x)\mapsto(w,T,z_1,\ldots,z_h)$
+has unit determinant in absolute value. First replace the
+dependent coordinates of $x$ by the pivot entries of $w$.
+Then use $S$ in place of $\lambda$. Finally the last entries
+of $w$ are $S z$ plus a linear combination of the pivot entries
+of $w$ with coefficients depending on $\lambda$. At $w=0$
+the derivative of this combination contributes only in the
+pivot directions. The coefficient of the first column of $S$
+in $S z$ is one. Restricting the comparison to the fibre $w=0$
+proves the formula.
+
+Give each free integral coordinate measure one on $\Zp$.
+For fixed projective residue point with $b$ zeros and positive
+depths $e_1,\ldots,e_b$, the volume for the $z$ coordinates,
+including the Jacobian, is
+\begin{equation}\label{eq:deepweight}
+                   p^{-h}(p-1)^b p^{-2\sum e_i}.
+\end{equation}
+Indeed $h-b$ coordinates are prescribed units modulo $p$, and
+each prescribed positive valuation $e_i$ gives volume
+$(1-p^{-1})p^{-e_i}$ and another $p^{-e_i}$ from the Jacobian.
+There is no dependence on $T$. The first test in
+\eqref{eq:deepminimum} has volume $p^{-\eta(m+E)}$ when
+$m+E\le r$. The second has volume $p^{-cm}$. Multiply by
+$p^{(d-1+\eta)r}$ to count residue classes at level $r$,
+since the normalization at $i_0$ represents each orbit once
+in its residue chart. Summation gives~\eqref{eq:deep}, using
+$d-1=h+c$. This argument counts full inverse images of sets
+of finite classes, so it remains valid when a slope cannot
+be read to precision $r$ from the finite vector itself.
+\end{proof}
+
+\begin{corollary}\label{cor:deepgap}
+At infinite level suppose the event $a_h\ge1$ has positive
+probability. Conditional on it, $a_h$ is independent of the
+local depths and of the list of gaps $a_i-a_h$ for $1\le i<h$,
+jointly. In fact
+\[
+            \Pr(a_h\ge m\mid a_h\ge1)=p^{-(c+\eta)(m-1)}
+            \qquad(m\ge1).
+\]
+\end{corollary}
+\begin{proof}
+Use the identification of the infinite group with the inverse
+limit of the finite groups as in~\eqref{eq:project}. The same
+compactness proof works here because the local groups generate
+$\mathcal A$. More explicitly, at finite level the dual embeds
+in $(\Qp/\Zp)^h$ by taking the free coordinates of $y$ divided
+by $p^r$, modulo $\Zp$. These embeddings agree under inflation.
+For fixed depths and fixed $a$ the bounds on the orders of
+the coordinates are $p^{A-e_i}$, and $T$ must kill the vector.
+In the union replace $A$ by $\ord_p a$, allowing infinity.
+For almost every sampled point no $x_i$ vanishes and $T$ has
+full column rank on the event, so the group is finite there.
+
+In this description $a_h\ge m$ asks for $T$ divisible by $p^m$
+and $\ord_p a\ge m+E$. The ratio of volumes is as asserted
+by~\eqref{eq:deepweight}. Conditional on these tests, multiply
+the dual group by $p^{m-1}$. The resulting group is given
+by the same description with $T$ and $a$ divided by $p^{m-1}$.
+Indeed every element satisfying the new bounds has a lift under
+this multiplication satisfying the old bounds, and the two
+matrix equations agree under multiplication. The new parameters
+and the depths have exactly their conditional distribution for
+$m=1$. Hence the joint law of the depths and all $a_i-(m-1)$
+given $a_h\ge m$ is independent of $m$. Restrict to the case
+where the smallest shifted index is one. This proves independence
+from the gaps and depths jointly.
+\end{proof}
+
+\subsection{Both indices in degree eighteen}
+
+Here $k=3$, $h=2$, $c=6$ and
+\[
+         n_0=p^2-8p+28,\qquad n_1=9(p-7),\qquad n_2=36.
+\]
+In~\eqref{eq:deep} we can impose $a_1\ge n$ as well as
+$a_2\ge m$ for $r\ge n\ge m\ge1$. The following finite rule
+gives every joint count on $a_2\ge1$ by differences.
+
+For each depth list, pad by zeros to length two and call its
+larger and smaller entries $E,F$ respectively. In the corresponding
+summand take a random variable $A$ supported on
+$m+E,\ldots,r$. For $\eta=0$ set $A=r$. For $\eta=1$ prescribe
+\[
+       \Pr(A\ge j)=p^{-(j-m-E)}\qquad (m+E\le j\le r).
+\]
+Multiply that summand by
+\begin{equation}\label{eq:deepextra}
+ \mathbb E_A\!\left[\mathbf1_{A\ge n+F}
+    P_{n-m,\max(0,n-A+E)}\right].
+\end{equation}
+Set $P_{0,0}=1$ and, for $q\ge1$, use
+\begin{align}
+ P_{q,0}
+    &=p^{-6}P_{q-1,0}
+       +\frac{(p^3-1)(p^2-1)}{p^6(p-1)}p^{-2(q-1)},
+                      \label{eq:deeprec}\\
+ P_{q,d'}
+    &=p^{-2q-d'}\left((1-p^{-3})
+        \sum_{i=0}^{q-d'-1}p^{-4i}+p^{-4(q-d')}\right)
+                    \qquad(1\le d'\le q). \label{eq:deepcol}
+\end{align}
+To check this, condition on~\eqref{eq:deepminimum}. The matrix
+$T/p^m$ is Haar of size three by two. An element of order $p^n$
+in~\eqref{eq:deepmatrix} requires $A\ge n+F$. Divide its entries
+by $p^{A-n}$. We now want a primitive vector modulo $p^n$
+annihilated by this Haar matrix modulo $p^q$, $q=n-m$, with
+its first coordinate divisible by $p^{d'}$ for
+$d'=\max(0,n-A+E)$, ordering the larger depth first.
+Here $d'\le q$. For $q\ge1$ the test can be made modulo $p^q$.
+If $d'=0$ the matrix must have rank zero or one modulo $p$.
+Rank zero gives the first term of~\eqref{eq:deeprec}. Rank one
+is counted by a pair of nonzero vectors modulo inverse scalings.
+The remaining two by one Haar column after elimination and
+division by $p$ must vanish modulo $p^{q-1}$.
+If $d'>0$ the second coordinate is a unit. Conditional on the
+first column of the matrix, the second must lie in its span
+with coefficient divisible by $p^{d'}$. The resulting set
+has size $p^{q-d'-i}$, where $i$ is the minimum valuation in the
+first column truncated at $q-d'$. The probability of $i\ge j$
+is $p^{-3j}$ through this cutoff. Dividing the expected size by
+$p^{3q}$ gives~\eqref{eq:deepcol}.
+
+\subsection{Verification of the arithmetic hypotheses}
+
+We now justify these formulae for all the primes of
+Proposition~\ref{prop:seven}. First $K^+$ has class number one.
+The Minkowski bound $9!\,19^4/9^9$ lies between $122$ and $123$.
+The only prime ideals of norm at most $122$ lie over $19,37,113$.
+Indeed at every unramified rational prime the degree is its order
+modulo $19$ up to sign. Every indicated ideal is principal,
+by conjugating the elements
+\[
+              2-\theta,\qquad A(\theta),\qquad
+              \theta^2-\theta-3
+\]
+of norms $19,37,113$, respectively. There is no nonreal root
+of unity in $K$, since then $K$ would be a compositum of the
+Galois field $K^+$ and a cyclotomic field and hence Galois.
+The nine independent square classes in Section~\ref{sec:higher}
+exclude this. As in Lemma~\ref{lem:divclass}, odd valuation at
+the prime of norm $37$ implies that every unit is real.
+
+Put $D_*=|d_K|/d_{K^+}\le 19^8 4^9\cdot37$ by the relative order
+generated by $\omega$, and let $L=\zeta_K/\zeta_{K^+}$. The
+class number formula and the completed function estimate used in
+Proposition~\ref{prop:class} now read
+\[
+  h(K)=\frac{2\sqrt{D_*}}{(2\pi)^9}L(1),\qquad
+  L(1)\le \left(\frac{\sqrt{D_*}}{\pi^{9/2}}\right)^{1/6} L(7/6).
+\]
+The two prefactors are less than $54$ and $12$, respectively.
+At $s=7/6$ bound $L(s)$ by $\zeta_{K^+}(s)$. Use the actual
+local degrees $f_q=9,9,9,3,3,9$ at $q=2,3,5,7,11,13$,
+respectively, and bound the other factors by those of $\zeta(s)^9$.
+With $x_q=q^{-7/6}$ we obtain
+\[
+  L(7/6)\le (33/5)^9\prod_{q\le13,\ q\ {\rm prime}}
+        (1-x_q)^9 (1-x_q^{f_q})^{-9/f_q}<191 .
+\]
+The endpoint calculation of Section~\ref{sec:class} gives an
+upper enclosure between $190.846$ and $190.847$. Thus
+$h(K)<123768<237689$. The class group has trivial primary part
+at all seven primes.
+
+Consequently the unit minor, the prime generators and the minus
+determinant of Section~\ref{sec:higher} give~\eqref{eq:largemap}
+integrally with $M=\widetilde R$, by the proof
+of~\eqref{eq:intsign} in dimension nine. For completeness, the
+$42$ simple solutions there exhaust the projective problem
+already in characteristic $p$. Otherwise take an extra point
+over a finite residue extension. Lift it together with the system
+of covectors, allowing the covectors to vary with fixed reduction,
+by the vector bundle chart in Lemma~\ref{lem:exhaust}. The data
+can thus be taken integral over the corresponding unramified
+local field, enlarging the residue field to contain all $42$
+solutions. Each simple point lifts for these very same covectors
+by its invertible Jacobian. This would give at least $43$ distinct
+points in characteristic zero, contradicting Lemma~\ref{lem:exhaust}.
+All $42$ have nonzero slopes in every coordinate, by inverting
+each $g_i$ in the finite algebra of Section~\ref{sec:higher}.
+Thus the rational list has the stated length $l$ from the table
+and satisfies both residue conditions.
+
+For $r=1$ the counts of extensions with two nontrivial factors,
+in order of increasing prime, are therefore
+\[
+ \begin{gathered}
+ 112988318474,\quad 0,\quad 102103894381,\quad 125346445861,\\
+ 196553015661,\quad 219453834693,\quad 690034092111.
+ \end{gathered}
+\]
+For any $r$, multiply this list termwise by $p^{2(r-1)}$
+for the counts with both factors of order $p^r$.
+The general count~\eqref{eq:deep} at $k=2$, with $n_0=p-3$
+and $n_1=4$, also recovers~\eqref{eq:law} under the residue
+conditions. The proof there did not require this higher-dimensional
+calculation.

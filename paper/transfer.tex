@@ -1,0 +1,190 @@
+\subsection{Extension of ideals for arbitrary nested layers}\label{sec:anytransfer}
+
+In Proposition~\ref{prop:transfer}, the first layer in which
+all classes disappear depends only on the two levels.
+Here is an extension to every pair of finite layers of the same
+tower. Neither layer needs to contain a cyclotomic layer.
+The ramification indices at the $2d$ primes over $p$ can be
+different. The exponent of the image still has a formula using
+only the abelian lattice and the inertia vectors.
+
+Keep the assumptions of Proposition~\ref{prop:transfer}. Let
+$K\subseteq E\subseteq E'\subset F$ with $E'$ finite and
+$[E':E]=p^m$. In $\mathcal A$ put
+\[
+ B_E=\Gal(\widetilde K/E),\qquad
+ N'=\sum_{v\mid p}\Zp\,p^{s_v}u_v,\qquad
+ p^{s_v}=\operatorname{ord}_{\mathcal A/B_{E'}}(u_v).
+\]
+In this subsection $P$ is the group over $K$ of the Hilbert
+$p$-class field of $E'$, and $D'=P'$ is its derived group.
+It is a quotient of $D$ in the proof of
+Proposition~\ref{prop:transfer}, since $P$ is a quotient of
+$\Theta$. In particular $J^{b-1}D'=0$ for $b=d-2<p$.
+We use exponent one for the zero group.
+
+\begin{proposition}\label{prop:anytransfer}
+For the extension of ideals $\iota\colon C(E)\to C(E')$ put
+$Z=(p^m B_E+N')/N'$. Then
+\begin{equation}\label{eq:transferimage}
+       \im\iota\simeq Z\oplus p^mD',\qquad
+       \exp(\im\iota)=\exp Z.
+\end{equation}
+The projection to $Z$ is canonical. In particular
+\[
+           \iota=0\quad\Longleftrightarrow\quad
+                              p^m B_E\subseteq N' .
+\]
+If $\Gal(E'/K)$ has exponent $p^t$ and all $s_v=t$, the exponent
+of the image is $p^{\max(0,t-m)}$.
+\end{proposition}
+
+\begin{proof}
+Write $C=C(E')\subset P$ and let $U\subset P$ be the group over
+$E$. Then $D'\subset C\subset U$, with $C$ abelian and $U/C$
+abelian of order $p^m$. By~\eqref{eq:genus},
+$P/D'=\mathcal A/N'$ and $U/D'=B_E/N'$. In particular there is
+a homomorphism $P\to\mathcal A/N'$ that we denote by a bar.
+
+\smallskip
+\noindent\emph{A power test.}
+For $g\in P$ and $n$ any power of $p$,
+\begin{equation}\label{eq:liftpower}
+              n\bar g=0\quad\Longrightarrow\quad g^n\in nD'.
+\end{equation}
+To see this, list the inertia vectors in increasing order of
+$s_v$ and keep each that increases the rational span. These
+vectors form an integral basis. Indeed a basis selected among
+$(1,\pm e_i)$ uses every index, with both signs at exactly one
+index. Its determinant is $\pm2$. Every skipped vector is an
+integral combination of the preceding basis vectors by expressing
+it in the full basis. Thus $N'$ has diagonal generators in this
+basis with entries the corresponding $p^{s_v}$. Lift the coordinates
+of $\bar g$ by powers of the selected inertia generators. Each
+such power has $n$th power one by the diagonal description and
+the order of inertia in $P$. Their product differs from $g$ by
+an element of $D'$. The power homomorphism modulo $nD'$
+proved above gives~\eqref{eq:liftpower}.
+
+\smallskip
+\noindent\emph{Transfer.}
+Let $V\colon U\to C$ be group transfer. Its image is the image
+of $\iota$. Indeed for a prime of $E$ away from $p$ with
+Frobenius $g\in U$, its extension has Artin symbol equal to
+the product of the conjugates of $g^q$ over representatives of
+$U/\langle g,C\rangle$, where $q$ is the order of $g$ in $U/C$.
+The cosets index the primes above it and $q$ is the residue degree.
+This is the cycle formula for transfer. Such primes generate the
+class group, and every conjugacy class of $U$ occurs by Chebotarev
+over $E$. Transfer is invariant under conjugation by $U$ and
+the Artin map here sees just the $p$-primary part.
+
+In fact transfer here is exactly the power map,
+\begin{equation}\label{eq:transferpower}
+                  V(g)=g^{p^m}\qquad(g\in U).
+\end{equation}
+Use a cyclic factor decomposition of $U/\langle g,C\rangle$.
+Choosing a lift of a generator of each factor gives, on $c=g^q$
+in the abelian group $C$, a product of operators
+$\sum_{i=0}^{p^a-1}T^i$, where $T$ denotes conjugation by the
+lift and $p^a$ the factor order. We have $J^b C=0$ since
+$JC\subset D'$. Also $T^{p^a}c=c$, since the corresponding
+power of the lift lies in $\langle g,C\rangle$ and hence
+centralizes $g^q$. Use additive notation on $C$. Equation
+\eqref{eq:sumU} gives
+\[
+        0=(T^{p^a}-1)c=(1+B)p^a(T-1)c .
+\]
+Since $1+B$ is invertible we get $p^a(T-1)c=0$. Thus $p^aBc=0$
+and the sum of operators acts on $c$ as exactly $p^a$.
+The product of the factor orders is $p^m/q$, which proves
+\eqref{eq:transferpower}. In particular $V(D')=p^mD'$.
+
+Projecting by the bar map now gives the short exact sequence
+\[
+            0\longrightarrow p^mD'\longrightarrow
+                  \im\iota\longrightarrow Z\longrightarrow0.
+\]
+Indeed $\overline{V(g)}=p^m\bar g$ and if this vanishes,
+\eqref{eq:liftpower} puts $V(g)$ in $p^mD'$. If the projection
+has order $p^j$, then $V(g)^{p^j}\in p^{m+j}D'$ by the same
+argument, since $C$ is abelian. Thus the lift can be corrected
+by an element of $p^mD'$ to have that same order. Doing this
+on cyclic generators of $Z$ gives a splitting.
+
+\smallskip
+\noindent\emph{The exponent.}
+We use the residual line condition at this last step.
+For any lift $x\in\Theta$ of an element of $\mathcal A$
+whose minus image in $L/H$ is primitive, we have
+\begin{equation}\label{eq:primitive}
+                       [x,Y]=D .
+\end{equation}
+The bracket here is the image of the homomorphism on $Y$
+given by conjugation minus one. Modulo $JD+pD$ it is
+the image of $x\wedge H$ in the quotient of $W$ by
+$\bigwedge^2(H/pH)$ from the proof of
+Proposition~\ref{prop:sections}. A nonzero form annihilating this
+image would vanish on the hyperplane spanned by $H$ and the
+minus component of $x$ modulo $p$. It would thus be $z\wedge w$
+for a nonzero $z$ on the given residual line. Vanishing on the
+local wedges would contradict~\eqref{eq:avoid}. This proves
+surjectivity on the reduction. Conjugation on $Y$ factors through
+$\Gamma$, so the image is stable. Nakayama gives~\eqref{eq:primitive}.
+
+Suppose $p^j Z=0$ and put $n=p^{m+j}$. Since $H\subset B_E$,
+every $y$ in the image of $Y$ in $P$ satisfies $y^n\in nD'$
+by~\eqref{eq:liftpower}. Use $x$ as in~\eqref{eq:primitive}
+and denote its image in $P$ by the same letter. Then
+\[
+              n[x,y]=[x,y^n]\in J(nD')
+\]
+in additive notation on $D'$, since $y$ centralizes $D'$.
+These elements exhaust $nD'$ by~\eqref{eq:primitive}. Nilpotence
+gives $nD'=0$. This proves the exponent assertion. Finally if
+all $s_v=t$, then $N'=p^t\mathcal A$ and $B_E$ contains the
+nonzero direct summand $H$. This proves the last formula.
+\end{proof}
+
+\begin{corollary}\label{cor:asym}
+Suppose $E'$ contains the cyclotomic layer of degree $p^t$
+and $\Gal(E'/K)$ has exponent $p^t$. Write the elementary
+divisors of the minus quotient of $\Gal(E'/K)$ as $p^u,p^v$,
+where $0\le u\le v\le t$, allowing trivial factors. Use
+$C_j=\Z/p^j\Z$ for $j\ge0$ and $a_+=\max(0,a)$. Then
+\begin{align}
+ C(E')&\simeq C_t^{d-2}\oplus C_{t-u}\oplus C_{t-v}
+                                      \oplus D/p^uD .\label{eq:shape}\\
+ \im\iota&\simeq C_{(t-m)_+}^{d-2}\oplus
+       \bigoplus_{i=1}^3 C_{(t-m-r_i)_+}
+                         \oplus p^m(D/p^uD),\label{eq:anyimage}
+\end{align}
+where $p^{r_1},p^{r_2},p^{r_3}$ are the elementary divisors of
+$\Gal(E/K)$, again padded with ones. In particular the image
+is zero exactly when $[E:K]\le p^{u+v}$. These formulas determine
+the entire group types from the exponents when $d=4,5$, with
+$D\simeq\Zp^{\,1},\Zp^{\,3}$ respectively.
+\end{corollary}
+
+\begin{proof}
+In the quotient $\Theta_t$ by the subgroup of $p^t$th powers,
+the preimage of $\Gal(E_t/E')$ is generated by $Y/p^tY$ and
+$x_1^{p^u},x_2^{p^v}$ for lifts of a suitable basis of $L/H$.
+Indeed the subgroup defining $E'$ in $\Gamma$ is a direct sum
+of $p^t$ times the cyclotomic axis and a sublattice of $L/H$.
+The commutators of the first lift power with $Y/p^tY$ give
+$p^u(D/p^tD)$ by~\eqref{eq:primitive} and~\eqref{eq:sumU}.
+All the commutators lie in that subgroup by the same sum formula.
+Quotienting by it gives precisely $P$. In fact $P$ factors
+through $\Theta_t$ by the power argument and its kernel over
+$E'$ is abelian. Conversely the displayed quotient has abelian
+kernel over $E'$ and the inertia orders already agree because
+of the cyclotomic layer. Thus $D'\simeq D/p^uD$. Here
+$D\cap p^tY=p^tD$ since $Y/D=H$ is free.
+
+Now $N'=p^t\mathcal A$. Apply Proposition~\ref{prop:anytransfer}
+first with $E=E'$ and then for arbitrary $E$, using elementary
+divisors of $B_E\subset\mathcal A$. The vanishing condition
+$m\ge t$ gives the degree criterion since $[E':K]=p^{t+u+v}$.
+The ranks for $d=4,5$ follow from~\eqref{eq:boundY}.
+\end{proof}

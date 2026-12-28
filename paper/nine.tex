@@ -1,0 +1,292 @@
+\section{Nine pairs and real diagonal completion}\label{sec:nine}
+
+Consider the pattern with the nine diagonal entries missing in a
+real matrix of order nine. The completion corank is nine minus the
+\emph{minimum} achievable rank over the reals. A value is typical
+if attained on a nonempty Euclidean open set of the specified entries.
+
+\begin{proposition}\label{prop:nine}
+The typical coranks for this pattern are exactly $2,3$. More
+precisely, each even number from $0$ to $42$ occurs on a nonempty
+open set as the number of real completions of rank six. The
+corresponding complex fibres consist of $42$ simple completions.
+\end{proposition}
+
+This answers Question~3.15 of \cite{DK} affirmatively. We first give
+an exhaustion criterion that will also be used for a CM field.
+
+\subsection{Simple solutions exhaust the compact problem}
+
+Use nine ordered pairs of covectors $(a_i,b_i)$ in dimension nine
+over an algebraically closed field of characteristic zero. A solution
+is a three-space $U$ together with nine projective choices
+$[u_i:v_i]$ satisfying
+\begin{equation}\label{eq:projectivepair}
+           (u_i b_i-v_i a_i)|_U=0\qquad(1\le i\le9).
+\end{equation}
+If the $a_i$ are
+the coordinate covectors and the $b_i$ are the rows of $M$, the
+finite choices give
+\[
+                   (M-\diag\lambda)X=0,
+  \qquad \lambda_i=v_i/u_i ,
+\]
+where $X$ is a frame for $U$. Normalize three independent rows of
+$X$ to the identity. There are $27$ equations in nine slopes and
+the remaining $18$ frame entries. Call a solution simple if the
+Jacobian is invertible in local coordinates. In the finite chart
+at rank six this is equivalent to~\eqref{eq:tensors} by elimination.
+
+\begin{lemma}\label{lem:exhaust}
+If a system has $42$ distinct simple solutions, they exhaust the
+projective problem. In particular, if the $42$ are finite then
+there are none at infinity. In either case no solution has a pair
+vanishing on $U$.
+\end{lemma}
+\begin{proof}
+With both covectors of every pair variable, the incidence is a
+vector bundle over $\operatorname{Gr}(3,9)\times(\PP^1)^9$.
+Indeed each pair imposes three independent linear conditions on
+its own covectors. The total space is integral and covered by
+affine coordinate charts, by solving for three components per pair.
+The general degree is $42$ by Proposition~\ref{prop:product},
+after using the first covectors as coordinates. The general fibre
+has no infinite points by the boundary count there.
+
+If an extra point exists, take a line in a total-space chart from
+it to a point over the general open. With parameter $T$ vanishing at
+the extra point, the image curve of systems over the Laurent series
+field is in the general open. Each of the $42$ simple points also
+continues along this curve over the power series ring. To determine
+the next coefficient, solve with the original invertible Jacobian.
+These continuations and the chosen line have distinct specializations,
+hence are distinct by separatedness. This contradicts the general
+degree. A pair vanishing on $U$ would allow an entire projective
+line of choices.
+\end{proof}
+
+Our example has entries in $\{-1,0,1\}$. Use the off-diagonal entries of
+\begin{equation}\label{eq:example9}
+ M=\begin{pmatrix}
+ 0 & 0 & 1 & -1 & 1 & 1 & -1 & 1 & 1\\
+ -1 & 0 & 1 & 1 & 1 & -1 & 1 & 0 & -1\\
+ 0 & -1 & 0 & 0 & -1 & 1 & -1 & 1 & 1\\
+ -1 & 0 & -1 & 0 & 1 & 1 & -1 & -1 & 0\\
+ 0 & 1 & 1 & 0 & 0 & 0 & -1 & 1 & 1\\
+ 1 & -1 & 1 & 1 & 1 & 0 & -1 & 1 & 0\\
+ 1 & 0 & -1 & 0 & 0 & 0 & 0 & 1 & 1\\
+ -1 & 0 & 0 & -1 & 1 & -1 & -1 & 0 & 0\\
+ 1 & -1 & 1 & 0 & 1 & 0 & -1 & -1 & 0
+ \end{pmatrix}.
+\end{equation}
+
+\subsection{An integer certificate for the real obstruction}
+
+\begin{proposition}\label{prop:box}
+Take any real off-diagonal data differing entrywise from
+\eqref{eq:example9} by at most $1/20000$. The minimum real rank
+of a diagonal completion is seven.
+\end{proposition}
+
+The proof of this more explicit assertion can be read independently
+of the complex enumeration. We describe the certificate with the
+indexing of the file \code{audit/positive.json}, starting at zero.
+Write $A$ for the perturbed matrix with diagonal zero. Let
+$x_{ijk}$ be the signed three-row minors of a $9$ by $3$ real
+matrix $X$. Arrange the $84$ minors with increasing indices in
+lexicographic order in the vector $x$. A repeated index gives zero.
+For $i,j\in\{0,\ldots,8\}$ put
+\[
+       L_{ij}(A,x)=\sum_{k=0}^8 A_{ik}x_{ijk}.
+\]
+If the columns of $X$ give a three-space in the kernel of a
+completion, then every $L_{ij}(A,x)$ vanishes. Indeed the determinant
+has rows $X_i,X_j,(AX)_i$ and the last is a multiple of the first.
+The determinant also vanishes if the two rows $X_i,(AX)_i$ are
+merely dependent. For $S=(s_0,s_1,s_2,s_3)$ use the quadratic
+\[
+       P_{ijS}(x)=\sum_{k=0}^3(-1)^k x_{ij s_k}\,x_{S\setminus s_k},
+\]
+keeping the other indices in order. It vanishes by expanding the
+linear relation among the four indicated rows with their signed
+minors as coefficients.
+
+The four arrays in the certificate specify an integer quadratic
+form at $A=M$ and a real one at every $A$. It is
+\begin{equation}\label{eq:pos}
+ Q_A(x)=\sum_{i,j,S} h_{ijS}P_{ijS}(x)
+     -\sum_\nu c_\nu(b_\nu x)^2
+     +\sum_{\alpha} L_{i_\alpha j_\alpha}(A,x)\,T_\alpha x .
+\end{equation}
+Read the $189$ records $(i,j,S,h_{ijS})$ from the first array.
+The second gives $42$ records, each consisting of the positions
+of the nonzero entries in the row $b_\nu$, their signs and a positive
+integer $c_\nu$. Nonzero entries have absolute value one. The last
+two arrays give $63$ labels $9i_\alpha+j_\alpha$ and their respective
+integer rows $T_\alpha$. In particular $Q_A(x)\le0$ on the proposed
+minors.
+
+Here are the details of the positive definiteness test, implemented
+in \code{audit/positive.py}. Expand~\eqref{eq:pos} as $x^\top C x$,
+entering each product in its indicated order. Put $G=C+C^\top$
+and use subscript $M$ for the unperturbed data. The margins
+\[
+          m_i=(G_M)_{ii}-\sum_{j\ne i}|(G_M)_{ij}|
+\]
+have minimum $122$ and maximum $167$. To allow perturbation,
+initialize an $84$ by $84$ zero matrix $D$. For each $\alpha$ and
+each $k$ distinct from $i_\alpha,j_\alpha$, add the absolute values
+of $T_\alpha$ to the row indexed by the sorted triple
+$(i_\alpha,j_\alpha,k)$. All labels have $i_\alpha\ne j_\alpha$.
+The entries of $|G-G_M|$ are bounded by $(D+D^\top)/20000$.
+The final integer check is
+\[
+           \min_i\left(20000\,m_i-\sum_j(D+D^\top)_{ij}\right)
+                          =559852 .
+\]
+Thus $G$ has strictly positive margins. Using
+$2|x_ix_j|\le x_i^2+x_j^2$ gives
+\[
+              2Q_A(x)\ \ge\ (559852/20000)\sum_i x_i^2 .
+\]
+All minors would vanish, contradicting independence of the columns.
+This excludes rank at most six throughout the box.
+
+To check rank seven directly, take the columns
+\[
+ v=(1,0,1,-2,0,0,1,1,-1)^\top,\qquad
+ w=(0,2,-2,4,1,2,-5,2,-4)^\top .
+\]
+Both are killed by $M-\diag(2,0,-1,2,3,4,0,0,0)$.
+Here is the calculation in a form stable under perturbation, now
+using indices $1,\ldots,9$. Set $G=\{1,3,4\}$ and $P=\{5,6\}$.
+Fix $v_1=1$, $v_P=0$ and solve $(Mv)_{G^c}=0$ for the remaining
+six entries. Use the ratios on $G$ to subtract the first three
+diagonal changes, giving $N$. Fix $w_1=0,w_5=1$ and solve
+$(Nw)_{P^c}=0$ for the remaining seven entries. Subtract the ratios
+on $P$. All the required denominators are nonzero and the two
+square systems have determinants $-3,4$ in increasing index order.
+The last changes preserve the first column relation.
+
+To check the whole box, use maximum norms on vectors and absolute
+row sums on matrices. The inverse norms of the two unperturbed
+square systems are $8,9$, as checked by cofactors in
+\code{audit/nine.py}. Put $\eta=1/20000$. The first matrix changes
+by at most $6\eta$, and the residual at $v$ by at most $7\eta$
+since $\sum |v_i|=7$. By the geometric series for the inverse, the
+first vector changes by at most
+\[
+                 d_v=\frac{8\cdot7\eta}{1-48\eta}<3/1000 .
+\]
+On $G$ the old denominators have absolute value at least one and
+the old slopes have absolute value at most two. Subtracting the
+old slope times the new denominator from the new numerator bounds
+the change of each slope by
+\[
+            d_\lambda=\frac{10d_v+\eta(7+6d_v)}{1-d_v}.
+\]
+Indeed the original rows have absolute sum at most eight, and
+only six entries of $v$ change. The new $N$ thus changes by at
+most $d_N=d_\lambda+8\eta<3/100$. The second solve changes $w$
+by at most $9\cdot5 d_N/(1-9d_N)<2$. In particular $w_6$ stays
+nonzero. Both fixed pivots survive, so this gives two independent
+kernel vectors throughout the box. This proves
+Proposition~\ref{prop:box}. The interior of this box is a
+nonempty open subset of $\mathbb{R}^{72}$. This also proves
+Theorem~\ref{thm:F}.
+
+\subsection{An independent complex count at the same matrix}
+
+We give a second certificate, this time identifying all the complex
+solutions of the compact problem at the centre of the box. For each
+of $21$ complex centres $c$, the file \code{audit/boxes.json}
+gives the three identity rows in increasing order, numbered from
+zero in the file. The coordinates are the nine slopes in order
+followed by the free rows of $X$ in row order, read from left to
+right. Each complex entry is a pair of integers divided by
+$D=10^{24}$. Include also the conjugates of these centres.
+
+Use $|a+bi|_1=|a|+|b|$ for real $a,b$, the maximum on vectors and
+the maximum absolute row sum on matrices. Let $F$ be the list of
+entries of $(M-\diag\lambda)X$ in row order and $J$ its Jacobian.
+The script \code{audit/nine.py} checks, for each listed centre,
+a square complex matrix $C$ with
+\begin{equation}\label{eq:digit}
+ \|F(c)\|\le10^{-19},\qquad
+ \|C\|\le10^6,\qquad \|1-CJ(c)\|\le1/8 .
+\end{equation}
+To reproduce $C$, augment $J(c)$ by the identity. Proceed down the
+columns, moving a row of largest remaining pivot norm to the current
+position, using the first in case of a tie. Divide the pivot row by
+the pivot and eliminate that column from all other rows. Round each
+quotient and each product before subtraction down to multiples of
+$1/D$ in both components. Take the right half. This construction
+only proposes $C$. All inequalities in~\eqref{eq:digit} are checked
+separately by integer products with denominators $D$ or $D^2$.
+The minimum distance between first slopes of the $42$ centres,
+multiplied by $D$, is
+\[
+                      106584824848752617543411 .
+\]
+
+On the closed ball of radius $\epsilon=10^{-9}$ around each centre,
+the Jacobian differs from its central value in norm by at most
+$2\epsilon$. Indeed each nonlinear term is a product of a slope
+and one free coordinate. Thus $x\mapsto x-CF(x)$ has Lipschitz
+constant at most $1/8+2\cdot10^6\epsilon<1/4$, and moves the centre
+by at most $10^{-13}$. It maps the ball into itself. The unique
+fixed point is a zero since $C$ is invertible, and the same
+derivative bound makes it simple. Conjugation preserves the tests.
+The first slopes separate all the balls, including conjugate
+balls, so every resulting solution is nonreal.
+Lemma~\ref{lem:exhaust} precludes any further solution. The strict
+contraction margins persist under small real perturbations of the
+specified entries, with the same balls and the same $C$.
+
+\subsection{The other real counts}
+
+For the opposite endpoint use \cite[Theorem~1]{Sot} on
+$\operatorname{Gr}(6,9)$. A six-plane must meet each of nine
+specified two-planes nontrivially. The conditions are special of
+codimension two. There exist real input planes for which the
+intersection is transverse and entirely real. This gives $42$
+points by the general degree, since the transverse count is stable.
+Taking annihilators gives the required three-spaces. A general
+small perturbation and choice of bases in the two-planes makes the
+first covectors independent and all choices finite. Thus we may
+use real matrices at both endpoints.
+
+We justify the intermediate counts. In full matrix space we can
+discard algebraic subsets of codimension at least two when joining
+general real points by a general segment. In the finite chart the
+only divisorial ramification is the ordinary fold of
+Section~\ref{sec:fields}. At its general image there is a single
+critical point. Smaller rank has image of codimension greater than
+one. At infinity the count in Section~\ref{sec:fields} discards
+all strata with at least two infinite coordinates. For a single
+infinite coordinate $i$, the image is contained in a proper closed
+set independent of row and column $i$, so we can also discard the
+part where $M_{ii}=0$. Interchange the two forms at $i$ and use
+the resulting first forms as coordinates. This rational change of
+matrix is invertible on $M_{ii}\ne0$, by performing the same swap
+again. The point is now in a finite chart with $\lambda'_i=0$.
+In the coordinates $(M'-\diag\lambda',\lambda')$ on the finite
+incidence, criticality at rank six depends only on the first
+matrix. It therefore has codimension at least two together with
+$\lambda'_i=0$. Thus the general crossing at infinity is unramified.
+
+Choose endpoints in the two open sets so that the segment also
+crosses the smooth branch hypersurface transversely. The excluded
+incidences of lines have smaller dimension, as seen by choosing a
+point on a bad locus or a point and a tangent direction. The compact
+incidence is proper. Away from crossings the real count is locally
+constant. At an unramified passage through infinity it is unchanged
+on the two adjacent intervals. At a real fold the unique critical
+point is real by conjugation, and the local real squaring map, up
+to a sign, changes the count by two. Hence all the indicated
+even counts occur on open sets of finite simple fibres. Projection
+to the off-diagonal entries preserves openness and the number of
+completions. Corank at least four is excluded generically by
+dimension. Corank at least two is available generically by the
+rational construction in Section~\ref{sec:rational}. This completes
+the proof of Proposition~\ref{prop:nine}.

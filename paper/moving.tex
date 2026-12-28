@@ -1,0 +1,703 @@
+\section{Full class groups in varying cyclic layers}\label{sec:moving}
+
+For a fixed $\Zp$-extension, Iwasawa's class number formula
+has a term proportional to the degree and one proportional
+to the level. What happens if we change the field at every
+level, keeping none of them in the tower? We give an exact
+formula for all elementary divisors for one such variation.
+Over a totally real field satisfying Leopoldt it accounts for
+\emph{every} sufficiently deep cyclic extension unramified
+outside $p$ and infinity.
+
+\subsection{Changing the layer by a finite character}
+
+Let $K_\infty/K$ be any $\Zp$-extension of number fields,
+with generator $\gamma$ and layers $K_j$ of degree $p^j$.
+Take a cyclic extension $M/K$ of degree $p^t$ linearly disjoint
+from $K_\infty$, with generator $\sigma$. We allow $t=0$.
+Write $L_\infty=MK_\infty$. For $r\ge t$ define $E_r$ by
+\begin{equation}\label{eq:slant}
+ \Gal(L_\infty/K)=\langle\sigma\rangle\times\langle\gamma\rangle,
+ \qquad
+ \Gal(L_\infty/E_r)=\langle\sigma\gamma^{p^{r-t}}\rangle ,
+\end{equation}
+where generated subgroups are closed. Thus $E_r/K$ is cyclic
+of degree $p^r$ and $K_{r-t}\subseteq E_r\subseteq MK_r$.
+If $t>0$, then $E_r$ does not lie in $E_{r+1}$. Indeed the
+generator at $r+1$ would have to be the $p$th power of the
+one at $r$, which has the wrong first coordinate.
+
+Use the ordinary unramified Iwasawa modules of $K_\infty/K$
+and $L_\infty/M$. At real places unramified means split.
+Write $\lambda_K$ for the $\lambda$-invariant of the first
+module. For the second, write $m_h$ for the multiplicity of
+$\Lambda/(p^h)$ in its elementary module over
+$\Lambda=\Zp[[\langle\gamma\rangle]]$, $h\ge1$. Thus its
+$\mu$-invariant is $\mu_M=\sum_h h m_h$.
+
+\begin{proposition}\label{prop:slant}
+There are integers $b_i$ and $c_h$, with only finitely many
+$c_h$ nonzero, such that for all sufficiently large $r$
+the full ordinary $p$-class group is
+\begin{equation}\label{eq:slanttype}
+ C(E_r)\simeq
+ \bigoplus_{i=1}^{\lambda_K}D_{r+b_i}
+ \ \oplus\!
+ \bigoplus_{h\ge1}D_h^{\,m_h p^{r-t}+c_h}.
+\end{equation}
+The multiplicities are nonnegative at these levels. In particular
+\begin{equation}\label{eq:slantorder}
+          \log_p|C(E_r)|=\mu_M p^{r-t}+\lambda_K r+\nu
+\end{equation}
+with a fixed integer $\nu$. No vanishing hypothesis on either
+Iwasawa invariant is needed.
+\end{proposition}
+
+The two coefficients are taken from \emph{different} towers.
+For $t=0$,~\eqref{eq:slantorder} is the classical formula
+\cite[Theorem 3.2.14]{Sha}. See also \cite{Sou} for a proof
+using rank functions and \cite{HM} for the mean exponent in
+towers. We give details of the treatment of bounded elementary
+divisors. Passing to a module up to finite kernel and cokernel
+without controlling the errors in the changing quotients would
+not determine the constants in~\eqref{eq:slanttype}.
+
+\subsection{A test over a power series ring of finite characteristic}
+
+For an integer $a>0$ put $R_a=(\Z/p^a\Z)[[T]]$, $z=1+T$.
+Let $D$ be a finitely generated $R_a$-module and let $\sigma$
+be a linear automorphism of $D$ of order dividing $p^t$.
+For $N$ running through powers of $p$ put
+\[
+ W_N=\sigma z^N-1,\qquad
+ V_n=1+z+\cdots+z^{n-1},\quad V_0=0.
+\]
+Use the $T$-adic topology. It is compact and Hausdorff, by
+finite generation over the compact Noetherian ring $R_a$.
+In particular any submodule, being finitely generated, is
+closed. Let $D_0$ be the submodule killed elementwise by a
+power of $T$. It is finite, since it is killed by a common
+power. Put
+\[
+   l(D)=\sum_{i=0}^{a-1}
+        \rk_{\mathbb F_p[[T]]} (p^iD/p^{i+1}D).
+\]
+\begin{lemma}\label{lem:moving}
+For all large $N$,
+\begin{equation}\label{eq:slantlength}
+ \log_p|D/W_ND|=N l(D)+\log_p|D_0^{\sigma=1}|.
+\end{equation}
+Suppose $f_N\in D$ converges and $Tf_N=P(z^N)$ for a fixed
+polynomial $P$ with coefficients in $D$. The solvability of
+$W_N y=f_N$ is eventually constant. In the soluble case one
+can choose convergent solutions. In any fixed continuous
+finite quotient of $D$ the set of images of all solutions
+is eventually constant.
+\end{lemma}
+
+\begin{proof}
+Write $\bar D=D/D_0$. Multiplication by $z^N-1$ is injective
+on $\bar D$, since modulo $p$ the multiplier is $T^N$.
+In fact it is $T^N+p Q(T)$, so a killed element is killed
+by $T^{aN}$. The same injectivity holds for $W_N$, by taking
+the $p^t$th power of the equation $\sigma z^N x=x$.
+On $D_0$ the action of $z^N$ is eventually trivial. Here
+$z^N-1$ tends to zero $T$-adically, as is seen by considering
+any fixed number of binomial coefficients modulo $p^a$.
+The kernel of $W_N$ on $D$ is therefore eventually $D_0^{\sigma=1}$.
+
+The logarithmic order of the cokernel minus that of the kernel
+is additive in short exact sequences by the snake lemma.
+Use the filtration by powers of $p$. On each characteristic
+$p$ quotient first remove its finite
+torsion submodule, which contributes zero to the difference.
+On the remaining free module of rank $e$ over $\mathbb F_p[[T]]$,
+the determinant of $W_N$ is $(z^N-1)^e=T^{Ne}$ because
+$\sigma$ is unipotent. This proves finiteness and the length
+formula.
+
+We need the following separation property on $\bar D$:
+\[
+ x\in W_N\bar D\ \text{for arbitrarily large }N
+                   \quad\Longrightarrow\quad x=0 .
+\]
+Indeed $A=\sigma-1$ is nilpotent, since $A^{p^t}$ is zero
+modulo $p$. For each of the indicated $N$ write $x=W_N y_N$.
+Starting with $A^u=0$, descend in $i$ from $u-1$ to zero.
+Once $A^{i+1}y_N=0$ for all these $N$, we have
+\[
+              A^i x=(z^N-1) A^i y_N .
+\]
+The right hand side tends to zero even with varying $y_N$.
+The left hand side is fixed, so injectivity gives $A^i y_N=0$.
+
+In $\bar D$ divide the polynomial $\bar P(Z)$ by $\sigma Z-1$,
+meaning that
+\[
+          \bar P(Z)=x+(\sigma Z-1)Q(Z)
+\]
+with $x$ constant. This is ordinary coefficient elimination
+since $\sigma$ is invertible. Solubility for arbitrarily large
+$N$ forces $x=0$ by separation. Then the equation on $\bar D$
+is exactly $T\bar y=Q(z^N)$, by injectivity of $W_N$ and $T$.
+Solubility amounts to $Q(1)\in T\bar D$. If this holds, the
+solutions converge to the unique preimage of $Q(1)$ under
+$T$, since $T$ is a homeomorphism onto its image.
+
+Lift these solutions to a convergent sequence in $D$. For
+example, fix a lift of the limit and lift each difference in
+as high a power of $T$ as possible, using zero for zero.
+The error in the equation is a convergent sequence in the
+finite group $D_0$ and hence eventually constant. On that
+group $W_N$ itself is eventually $\sigma-1$. This proves
+the solubility and convergence assertions. The final assertion
+follows from stabilization of the kernel.
+\end{proof}
+
+\subsection{The inertia relations for the varying quotient}
+
+Let $H$ be the maximal unramified abelian pro-$p$ extension
+of $L_\infty$ and $X=\Gal(H/L_\infty)$. The extension $H/K$ is
+Galois by the defining conditions. We use the standard
+identification of $X$ with the inverse limit under norm
+and its finite generation and torsion over $\Lambda$
+\cite[\S3.2]{Sha}. The actions of $\gamma$ and $\sigma$ on
+$X$ commute. Put
+\[
+       B=X[p^\infty],\qquad Y=X/B .
+\]
+The module $B$ has bounded exponent since $\Lambda$ is
+Noetherian, and $Y$ is finite free over $\Zp$ by the
+structure theorem. Fix $a\ge1$ with $p^aB=0$.
+
+Consider all primes $w$ of $L_\infty$ over finite places of $K$
+ramified in $K_\infty/K$. This is a finite set: each such
+place is over $p$ and has open inertia in $\langle\gamma\rangle$.
+It is nonempty by finiteness of the class group. At each $w$
+write $I_w$ for inertia over $K$ in the product
+in~\eqref{eq:slant}. The projection of $I_w$ to the second
+factor is open. Choose $c$ so large that $z=\gamma^{p^c}$
+belongs to all $I_w$. This is possible by taking $p^t$th
+powers. Increase $c$ so $z$ acts as the identity modulo $p^2$
+on $Y$, using continuity. For the rest of the proof set
+\[
+ N=p^{r-t-c},\qquad T=z-1,\qquad
+ d=\sigma z^N,\qquad h_w=[\langle\sigma\rangle:
+                       I_w\cap\langle\sigma\rangle].
+\]
+We restrict to $r\ge t+c$. Then $I_w\cap\langle d\rangle$
+is generated by $d^{h_w}$. At places not in this list the
+intersection with inertia is trivial, since the projection
+to $\langle\gamma\rangle$ is injective on $\langle d\rangle$.
+This also treats the real places.
+
+Choose lifts $u,v$ of $\sigma,z$ in $\Gal(H/K)$.
+At $w$ choose a prime of $H$ above it. The inertia there
+maps isomorphically to $I_w$, by unramifiedness over
+$L_\infty$. Denote the inverse by $s_w$. Use additive notation
+in $X$ and put
+\[
+ \begin{aligned}
+  y&=vuv^{-1}u^{-1},&
+  x_w&=s_w(\sigma^{h_w})u^{-h_w},&
+  y_w&=s_w(z)v^{-1}.
+ \end{aligned}
+\]
+Define $b_w(N)\in X$ by
+\begin{equation}\label{eq:slantinertia}
+ b_w(N)=x_w+\sigma^{h_w} V_{h_w N} y_w
+               -\sum_{i=0}^{h_w-1}\sigma^i V_{iN} y .
+\end{equation}
+Here $V_n$ acts through $z$ as in Lemma~\ref{lem:moving}.
+
+\begin{lemma}\label{lem:slantpresentation}
+There is an isomorphism
+\begin{equation}\label{eq:slantpresentation}
+ C(E_r)\simeq
+ (X\oplus\Zp)\big/
+ \left((W_N X\oplus 0)+\sum_w\Zp(b_w(N),h_w)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The group over $E_r$ is the semidirect product of $X$ with
+the procyclic group generated by $u v^N$ lifting $d$. Its
+abelianization therefore has first summand $X/W_N X$ and
+second summand $\Zp$. The Hilbert $p$-class field of $E_r$
+lies in $H$ by base change. It remains exactly to kill inertia
+in this abelianization. Taking all $w$ includes all primes
+over each prime of $E_r$ in question, possibly with repetition.
+
+The lift $s_w(d^{h_w})$ differs from $(u v^N)^{h_w}$ by
+$b_w(N)$ on the left. Indeed, $v^j u v^{-j}=(V_j y)u$
+in mixed notation, as follows by induction from the definition
+of $y$. Thus in $(u v^N)^{h_w}$ the correction to $u^{h_w}v^{Nh_w}$
+is the sum in~\eqref{eq:slantinertia}. In
+$s_w(\sigma^{h_w})s_w(z)^{Nh_w}$ it is the sum of the first
+two terms there. This proves the presentation.
+\end{proof}
+
+\subsection{The counts at bounded exponent}
+
+For each fixed $e\ge1$ write $D=X/p^e X$, a finitely generated
+module over $R_e$ with $T=z-1$. Here
+\begin{equation}\label{eq:muheight}
+            l(D)=p^c\sum_h m_h\min(e,h).
+\end{equation}
+Indeed the length $l$ is additive on modules of bounded
+$p$-power exponent, either by localizing at the prime $(p)$
+of $\Zp[[T]]$ or by the filtration calculation in
+Lemma~\ref{lem:moving}. Finite modules have length zero.
+So the formula can be computed on the elementary module:
+a finite kernel or cokernel also introduces only finite
+errors after reduction. The distinguished polynomial factors
+become finite. For the other factors use that $\Lambda$
+is free of rank $p^c$ over $\Zp[[T]]$, by cosets.
+
+For any fixed combination $f_N$ of the $b_w(N)$ in $D$ the
+hypotheses of Lemma~\ref{lem:moving} hold. Indeed
+$T V_{iN}=(z^N)^i-1$, and $V_{iN}$ tends to zero in $R_e$,
+by the same binomial coefficient test. There are only finitely
+many coefficients to test modulo $p^e$. For each combination,
+the second coordinate is fixed and membership of the first
+in $W_ND$ is eventually constant. Consequently the order of
+the subgroup generated by the inertia rows in
+$(D/W_N D)\oplus D_e$ is eventually constant. We have proved
+\begin{equation}\label{eq:truncslant}
+ \log_p|C(E_r)/p^e C(E_r)|=
+ p^{r-t}\sum_h m_h\min(e,h)+c(e)
+\end{equation}
+with a fixed integer $c(e)$.
+
+\subsection{The growing cyclic factors}
+
+Write $g$ for the number of primes $w$ in the presentation.
+Let
+\[
+ f_N:X\oplus\Zp^g\to X\oplus\Zp,\qquad
+ (x,b)\longmapsto(W_N x,0)+\sum_w b'_w(b_w(N),h_w),
+\]
+where $b=(b'_w)_w$. Let $\bar f_N$ be the induced map with
+$X$ replaced by $Y$ in source and target. Its entries are
+analytic in $N$ near zero. In fact on $Y$ write $z=1+P$
+with $P\equiv0\bmod p^2$. Then
+\[
+ z^{iN}=\sum_{j\ge0}\binom{iN}{j}P^j,\qquad
+ V_{iN}=\sum_{j\ge1}\binom{iN}{j}P^{j-1}.
+\]
+The coefficients of the numerator polynomials of the binomial
+terms are integral, and $\ord_p j!\le j$. This gives convergent
+power series on $\Zp$ including $p=2$, and the sums agree with
+the original operators at all positive integer arguments.
+
+The image of
+\[
+       f_N^{-1}\bigl(p^a(X\oplus\Zp)\bigr)
+                    \quad\text{in}\quad Y\oplus\Zp^g
+\]
+is a \emph{fixed} finite index lattice $U$ for all large $N$.
+To check this, it suffices to determine its reduction modulo
+$p^a$, since it contains $p^a(Y\oplus\Zp^g)$. Fix the inertia
+coefficients modulo $p^a$ as before. If the last coordinate
+vanishes modulo $p^a$, the possible first coordinates modulo
+$p^aY$ are exactly the images in this finite quotient of the
+solutions of the equation in Lemma~\ref{lem:moving} on
+$X/p^a X$, with right side the negative inertia combination.
+The last assertion of that lemma proves the claim.
+
+Since the projection $p^a X\to p^a Y$ is an isomorphism, we get
+\begin{equation}\label{eq:slantlattice}
+       p^a C(E_r)\simeq p^a(Y\oplus\Zp)/\bar f_N U .
+\end{equation}
+In fixed bases, the matrix of this map of lattices is still
+analytic with coefficients in $\Qp$ near zero. It has full row
+rank for all sufficiently large $N=p^{r-t-c}$ by finiteness.
+A nonzero minor as an analytic germ has valuation
+$u(r-t-c)+v$ at these arguments for all large $r$, where $u$
+is its order of vanishing and $v$ is the valuation of its
+leading coefficient. Taking minima at each size and then
+successive differences shows that every Smith exponent is
+eventually affine in $r$ with nonnegative integer slope.
+The number of positive slopes is the corank at $N=0$
+over $\Qp$. Indeed the partial sums of the slopes vanish
+exactly up to the rank at zero.
+
+To evaluate this corank let $G=\Gal(H/K_\infty)$. Then
+$G/X$ is cyclic of order $p^t$ with generator lifted by $u$.
+The closed commutator group is $(\sigma-1)X$ since the quotient
+by this subgroup is generated by a central group and one
+element. Hence
+\[
+ G^{\rm ab}\otimes_{\Zp}\Qp
+       \simeq (Y\otimes_{\Zp}\Qp)_{\langle\sigma\rangle}.
+\]
+At $N=0$ the map on the first summand of $\bar f_0$ is
+$\sigma-1$, and each inertia row is the image of $(x_w,h_w)$.
+In the displayed rational space $x_w$ maps to $-h_w$ times
+the image of $u$, since $s_w(\sigma^{h_w})$ has finite order.
+Thus the rows kill exactly one further dimension, namely the
+additional coordinate with its prescribed image of $u$.
+There is at least one row. The corank is therefore
+$\dim_{\Qp}(G^{\rm ab}\otimes_{\Zp}\Qp)$.
+The maximal unramified abelian pro-$p$ extension of $K_\infty$
+lies in $H$ by base change. The kernel of the corresponding
+quotient of $G^{\rm ab}$ is generated topologically by inertia
+images. Each has exponent dividing $p^t$ by unramifiedness
+over $L_\infty$, including at infinity. Hence the kernel
+disappears after inverting $p$. This proves that the corank
+is $\lambda_K$.
+
+For the upper bound on each slope we give the argument since
+the number of other factors need not be bounded. The exponent
+of $C(MK_r)$ divides $p^{r+O(1)}$. Indeed fix $j$ large
+enough for total ramification at all ramifying primes over
+$MK_j$, and for $\gamma^{p^j}$ to act trivially modulo $p^2$
+on $Y$. Let $J_j$ be the kernel of the surjection from $X$
+to $C(MK_j)$. For $r\ge j$ the corresponding kernel is
+\[
+       J_r=\biggl(\sum_{i=0}^{p^{r-j}-1}\gamma^{i p^j}\biggr)J_j
+\]
+by \cite[Lemma 3.2.13]{Sha}. On $Y$ the sum is $p^{r-j}$
+times an automorphism. Factor it into geometric sums of
+length $p$. For each factor the operator is $p$ times
+the identity modulo $p^2$. Since the image of $J_j$ contains
+$p^bY$ for a fixed $b$, the exponent bound follows, allowing
+the additional factor $p^a$ for $B$. Extension of ideals to
+$MK_r$ followed by norm is multiplication by $p^t$ on $C(E_r)$.
+This gives the same upper bound with a changed constant for
+$C(E_r)$. Every positive slope is therefore one.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:slant}]
+Equation~\eqref{eq:slantlattice} now gives the $\lambda_K$
+growing factors with fixed shifts, adding $a$ to their indices
+to pass back to $C(E_r)$. All other factors of index greater
+than $a$ form a fixed finite list. For $1\le h\le a$, twice
+the logarithmic order in~\eqref{eq:truncslant} for $e=h$
+minus the corresponding orders in logarithms for $e=h-1,h+1$
+counts the factors of index exactly $h$, with the value at
+zero taken to be zero. The coefficient of $p^{r-t}$ in this
+difference is $m_h$. We have $m_h=0$ for $h>a$ by the choice
+of $a$ and localization at $(p)$. This proves both formulas.
+\end{proof}
+
+\subsection{All cyclic extensions of a totally real field}\label{sec:allreal}
+
+Let $F$ be totally real and assume Leopoldt at $p$.
+Use $F_\infty/F$ cyclotomic and write $F(j)$ for its layer of
+degree $p^j$. For this application let $\mathcal A$ be the
+maximal abelian pro-$p$ group over $F$ as in
+Section~\ref{sec:detection}. Choose a splitting
+$\mathcal A=\langle\gamma\rangle\oplus T_0$ with $T_0$
+finite of exponent $p^\tau$ and $\gamma$ projecting to a
+generator of the cyclotomic quotient.
+For $r>\tau$ there are exactly $|T_0|$ cyclic extensions of
+degree $p^r$ unramified away from $p$ and infinity.
+In fact a defining character to $D_r$ is primitive precisely
+when its value on $\gamma$ is a unit, so normalize this value
+to one. Its remaining data are an arbitrary character
+$\theta:T_0\to\Qp/\Zp$, using $D_r\simeq p^{-r}\Zp/\Zp$.
+For $\theta$ of order $p^t$ let $M_\theta$ be the field
+obtained by killing $\langle\gamma\rangle$ and $\ker\theta$,
+and choose $\sigma$ with $\theta(\sigma)=-1/p^t\bmod\Zp$.
+The field for this character is precisely $E_r$ of
+\eqref{eq:slant} with $K=F$ and $M=M_\theta$.
+Thus~\eqref{eq:slanttype} gives a finite list of formulas
+valid simultaneously, one per character.
+
+In particular the number of cyclic factors whose orders grow
+without bound is always $\lambda_F$, the cyclotomic
+$\lambda$-invariant of $F$. If $F$ is abelian over $\Q$, we
+will see that the remaining factors form a fixed finite group
+for each real signature and that this group is independent
+of the finite twist once the real signature is specified.
+No assertion that $\lambda_F$ vanishes is needed.
+
+\subsection{A criterion for all the finite twists}\label{sec:alltwists}
+
+For $p=2$ let $U$ be any set of real places of $F$, and
+for odd $p$ take $U=\varnothing$. Use $P_j(U)$ as in
+Section~\ref{sec:realsign}, now allowing any class number and
+any splitting type at $p$. Thus it is the Galois group of
+the maximal abelian $p$-extension of $F(j)$ unramified at all
+finite places and split at real places not over $U$. Put
+\[
+ X_U=\varprojlim_j P_j(U),\qquad
+ F^*=\begin{cases} F & (p>2),\\ F(\sqrt{-1}) & (p=2).\end{cases}
+\]
+Write $U(E)$ for the set of real places becoming complex in
+$E$, and use cyclotomic invariants throughout this subsection.
+
+\begin{proposition}\label{prop:alltwists}
+Let $F$ be totally real and satisfy Leopoldt at $p$. Take all
+cyclic extensions $E/F$ of degree $p^r$ unramified outside $p$
+and infinity.
+\begin{enumerate}
+\item The $p$-ranks of $C(E)$ are bounded over all $r,E$ if
+and only if $\mu_{F^*}=0$. In that case each $X_U$ is finitely
+generated over $\Zp$ of rank $\lambda_F$, and for the fixed
+character $\theta$ above there are fixed integers $b_i$ with
+\begin{equation}\label{eq:alltypes}
+ C(E_r)\simeq (X_{U(E_r)})_{\rm tors}
+              \oplus\bigoplus_{i=1}^{\lambda_F} D_{r+b_i}
+                       \qquad(r\text{ sufficiently large}).
+\end{equation}
+\item The orders are bounded over all $r,E$ if and only if
+$\mu_{F^*}=0$ and $\lambda_F=0$. For abelian $F/\Q$ the
+rank bound and~\eqref{eq:alltypes} are unconditional, and the
+order bound is equivalent to Greenberg's conjecture for $F$ at $p$.
+\item In the bounded order case, take $s$ so all primes
+over $p$ are totally ramified from $F(s)$ up and the orders of
+the narrow $p$-class groups of $F(s),F(s+1)$ agree.
+For $r\ge s+1+\tau$, norm gives
+\[
+                 C(E)\simeq P_s(U(E))
+\]
+with its action. The Hilbert $p$-class field is obtained by
+base change from the class field of this quotient.
+At every $r>\tau$ and $p=2$ all $2^{[F: \Q]}$ subsets $U(E)$
+occur equally often.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose $s_0$ so the stated total ramification holds from
+$F(s_0)$ up. For $s\ge s_0$ and $r\ge s+1+\tau$ the extension
+$E$ contains $F(s+1)$ by the normalized character description.
+Every prime above $p$ in $F(s)$ is totally ramified in $E$.
+Indeed its inertia surjects onto the first layer of a cyclic
+$p$-group. Norm from $C(E)$ to $P_s(U(E))$ is onto. The
+corresponding class field below is disjoint from $E$ by total
+ramification, and becomes everywhere unramified over $E$.
+Norm down the cyclotomic tower on the $P_j(U)$ is likewise
+onto from $s_0$ up.
+
+For $p=2$ the real inertia elements are independent over
+$\mathbb F_2$ in $\mathcal A$. As for~\eqref{eq:binaryH},
+the completed ordinary units inject into the product of the
+dyadic unit groups by Leopoldt and detection of $-1$.
+The image of the local units and signs in $\mathcal A$ still
+has just these global relations, now with possibly nontrivial
+ordinary class group as cokernel. Thus every prescription on
+real inertia extends to a character of $T_0$ and occurs equally
+often. In particular all real places can be made complex.
+For odd $p$ the narrow and ordinary primary groups coincide.
+
+We recall the precise stability input. For $1\le e\le\infty$
+put $B[e]'=B/p^eB$ here, with $B[\infty]'=B$. Suppose
+\[
+ |P_s(U)[e]'|=|P_{s+1}(U)[e]'|,\qquad s\ge s_0 .
+\]
+Then norm is an isomorphism on these quotients at all subsequent
+cyclotomic layers, and
+\begin{equation}\label{eq:maskstep}
+       C(E)[e]'\simeq P_s(U)[e]'
+       \qquad (r\ge s+1+\tau,\quad U(E)=U).
+\end{equation}
+This is the stability theorem of Mizusawa and Yamamoto
+\cite[Theorem 2.1]{MY}, extending the theorems of Fukuda
+and of Li, Ouyang, Xu and Zhang. Apply it successively to
+two steps at a time, once along the cyclotomic tower and
+separately along the subfields of $E$ from $F(s)$ up. In
+the notation of that theorem use $T=\varnothing$,
+$S$ the real places over $U$, and $\Sigma$ their union with
+all places over $p$. The set $\Sigma\setminus S$ is nonempty
+and totally ramified. On the final field of the second chain
+there are no real places left over $U$, giving the ordinary
+group there. The isomorphisms are induced by restriction on
+class fields and hence by norm. Compare also the stability
+criteria for generalized class groups in \cite{Gr}.
+
+For each $U$ and fixed $e$, boundedness of $|P_j(U)[e]'|$
+is thus equivalent to boundedness of $|C(E)[e]'|$ over the
+fields with this $U$. For one direction use eventual equality
+by monotonicity, for the other use norm surjectivity and the
+existence of fields of arbitrarily large degree with these
+real places. In particular we may test bounded ranks on the
+narrow groups alone, taking $e=1$ and all allowed real places.
+Bounded orders can be tested the same way with $e=\infty$.
+Equality at a pair of levels for the narrow groups implies
+equality for every $P_j(U)$ at those levels: norm maps the
+real inertia generators over the excluded places onto their
+counterparts below, by restriction of real embeddings.
+This proves the norm assertion of part (3) and the class field
+description follows by disjointness and equality of degrees.
+
+For odd $p$ bounded ranks on the tower mean $\mu_F=0$ by
+the structure theorem. For $p=2$ let $A_j=C(F(j)(\sqrt{-1}))$,
+let $\iota$ be relative conjugation and put
+$B_j=A_j/(\iota-1)A_j$. If $d$ is the binary rank of $A_j$
+then the binary rank of $B_j$ is between $d/2$ and $d$,
+since $(\iota-1)^2=0$ modulo two. Write $R_j$ for the narrow
+primary group of $F(j)$. We claim
+\begin{equation}\label{eq:rankdiff}
+     \rk_2 R_j-1\le \rk_2 B_j\le \rk_2 R_j+g_j,
+\end{equation}
+where $g_j$ is the number of dyadic places of $F(j)$.
+Indeed in the Hilbert $2$-class field of $F(j)(\sqrt{-1})$
+the largest subextension abelian over $F(j)$ has group $D$
+with subgroup $B_j$ of index two. This follows from the
+commutator calculation for cyclic quotients. It contains
+the narrow class field for $R_j$ by base change. The kernel
+of $D\to R_j$ is generated by at most $g_j$ inertia elements
+of order at most two, since no other finite prime ramifies.
+This proves~\eqref{eq:rankdiff}, as binary rank cannot increase
+on taking subgroups of finite abelian groups.
+The $g_j$ are bounded and $F(j)(\sqrt{-1})$ are the cyclotomic
+layers of $F^*$. This gives the rank criterion.
+
+Assume this criterion holds. For each $U$ the ranks of $P_j(U)$
+are bounded. The inverse limit $X_U$ is therefore finitely
+generated over $\Zp$, by surjectivity on the tail and compactness.
+It maps onto the ordinary module $X_\varnothing$ with kernel
+killed by two, since the kernels at finite levels are generated
+by real involutions. Hence its rank is $\lambda_F$. For each
+fixed $e<\infty$ the quotients by $p^e$ stabilize and coincide
+with $X_U/p^eX_U$, again by compactness. Bounded ranks imply
+$m_h=0$ for every twist and every $h$, by~\eqref{eq:truncslant}
+with $e=1$. Taking $e$ larger than the bounded indices in
+\eqref{eq:slanttype} and in the torsion of $X_U$, we conclude
+from~\eqref{eq:maskstep} that the two bounded parts coincide.
+This proves~\eqref{eq:alltypes}, and the order criterion follows.
+For abelian $F$ use Ax--Brumer and Ferrero--Washington for the
+respective fields. Here $\mu_F=0$ also, so $\lambda_F=0$ is
+exactly Greenberg's condition.
+\end{proof}
+
+In particular, at two, when $\mu_{F^*}=0$, the bounded part
+of the group in~\eqref{eq:alltypes} has the distribution of
+$(X_U)_{\rm tors}$ for the uniform distribution on subsets $U$.
+For a single finite twist the numbers $b_i$ may depend on
+more data. We make no assertion that a positive $\lambda_F$
+occurs for a totally real field in its cyclotomic tower.
+
+\subsection{Reading the limiting maximum from the imaginary tower}
+\label{sec:realvalue}
+
+Return to $p=2$ and a totally real $F$ with odd ordinary class
+number and one dyadic place. Let $2^a$ be the degree of the
+intersection of $F$ with the cyclotomic $\Z_2$-extension of
+$\Q$. Let $e$ be the ramification index at two in $F$ and put
+\[
+           c=e/2^a,\qquad \epsilon=\begin{cases}
+                      0&c\text{ odd},\\
+                      1&c\text{ even}.
+                      \end{cases}
+\]
+Write $K_j=F(j)(\sqrt{-1})$, so $\lambda_{F^*},\mu_{F^*}$
+are the invariants of $(K_j)_j$. The number $c$ is an integer.
+
+\begin{proposition}\label{prop:realvalue}
+If $\mu_{F^*}=0$, the eventual signature deficiency of the
+ordinary units of $F(j)$ is exactly
+\begin{equation}\label{eq:realvalue}
+                         D=\lambda_{F^*}+\epsilon .
+\end{equation}
+In fact the deficiency has this value as soon as $2^j\ge D$.
+Under Leopoldt for $F$ at two, the maximum order of the full
+ordinary $2$-class groups of the cyclic extensions in
+Proposition~\ref{prop:alltwists} is $2^D$ for all
+$r\ge s+1+\tau$ with $s\ge0$ and $2^s\ge D$.
+\end{proposition}
+
+One must allow for a finite submodule in the imaginary tower.
+For general CM fields at two see Atsuta \cite[Theorems 1.1
+and 1.3]{Ats}. We give the calculation needed here by descent
+of ideals, so it applies to~\eqref{eq:realvalue} without
+Leopoldt.
+
+\begin{proof}
+Let $\zeta_j$ be a primitive $2^{a+j+2}$th root of unity.
+We have $K_j=F(\zeta_j)$, with no higher $2$-power roots of
+unity since their real parts would enlarge the real cyclotomic
+intersection of $F(j)$. The real field of conductor dividing
+$2^{a+j+2}$ generated by $\zeta_j+\zeta_j^{-1}$ has degree
+$2^{a+j}$ and is totally ramified at two. The corresponding
+ramification index in $F(j)$ is $2^j e$. Thus
+$(1-\zeta_j)(1-\zeta_j^{-1})$ has valuation $c$ in $F(j)$.
+At every dyadic prime of $K_j$, $1-\zeta_j$ and its conjugate
+have equal valuation since their ratio is a unit. If $K_j/F(j)$
+is unramified at two, $c$ is consequently even. If ramified,
+the valuation of $1-\zeta_j$ in $K_j$ is $c$.
+
+We record a restriction on capitulation. Suppose $k>j$ and
+an ideal $\mathfrak a$ of $K_j$ becomes principal, say
+$\mathfrak a\OO_{K_k}=(x)$. Write a bar for complex conjugation
+and $G=\Gal(K_k/K_j)$. For $\rho\in G$, $\rho x/x$ is a unit,
+so $\rho(x/\bar x)/(x/\bar x)$ is a root of unity by the
+absolute values at all embeddings. This cocycle with values
+in roots of unity is a coboundary. For odd order roots this
+follows from coprime orders. For the $2$-power roots the norm
+is onto since in each quadratic step the norm takes a primitive
+root to the negative of its square, still primitive below.
+For a finite cyclic action the norm kernel then equals the
+image of a generator minus one by counting.
+
+Thus $(x/\bar x)/\xi\in K_j$ for a root of unity $\xi$ in
+$K_k$. Write $\xi=z/\bar z$ with $z$ a root of unity or a root
+of unity times $1-\zeta_k$. Indeed on roots the map is squaring,
+and $(1-\zeta_k)/(1-\zeta_k^{-1})=-\zeta_k$ represents the
+other coset. Hilbert 90 on $K_j/F(j)$ now gives
+\[
+              x=z y u,\qquad y\in K_j^\times,\quad
+                              u\in F(k)^\times .
+\]
+The ideal $\mathfrak a/(y)$ is invariant under conjugation,
+by extension to $K_k$ and injectivity on ideals. Every such
+ideal is extended from $F(j)$ except possibly for a single
+extra dyadic prime if ramified: at a split prime the two
+valuations are equal and at an inert one the ramification
+index is one. Since $F(j)$ has odd class number this leaves
+at most the primary class of the ramified dyadic prime,
+which is killed by two.
+
+When $c$ is odd the latter class is zero, since $1-\zeta_j$
+has valuation $c$ there and no other prime in its ideal.
+When $c$ is even and the prime is ramified, its primary class
+is nonzero. Otherwise an odd power of the prime would be
+principal with generator $w$. Then $w/\bar w$ would be a
+root of unity. The same description of root ratios gives
+$w=z' u'$ with $u'\in F(j)^\times$ and $z'$ a root of unity
+possibly times $1-\zeta_j$. Its valuation would be even,
+a contradiction.
+
+Let $X$ be the unramified module of the imaginary tower. It
+is finitely generated over $\Z_2$ since $\mu_{F^*}=0$. Every
+element of its finite torsion subgroup projects at high levels
+to classes capitulating further up. Indeed a sufficiently deep
+open subgroup acts trivially on this finite subgroup. For
+$k$ sufficiently far above such a $j$, extension after norm
+on its projection to $K_k$ is the sum of the actions of $G$,
+which kills that projection. This is extension of the projected
+class at level $j$.
+
+If the dyadic prime becomes unramified in $K_j/F(j)$ it stays
+unramified by base change. The preceding ideal calculation then
+gives zero torsion. In the persistently ramified case the
+torsion is zero for odd $c$ and has order two for even $c$.
+For the upper bound use the capitulation restriction at every
+high level and injectivity of projection there on a fixed finite
+subgroup of the inverse limit. For the lower bound the nonzero
+primary classes of the dyadic primes form a compatible system
+under norm, since the primes are totally ramified from level
+to level.
+
+The eventual binary rank of $C(K_j)$ equals the rank of $X/2X$
+by norm surjectivity on a tail and compactness. This is
+$\lambda_{F^*}$ plus one just in the case of nonzero torsion.
+In the proof of Proposition~\ref{prop:realsign} the signature
+deficiency is this class rank in the ramified case, and one
+larger in the unramified case. Since unramified implies $c$
+even, the two corrections together give exactly $\epsilon$.
+
+The Jordan block formula following that proposition shows
+that once $2^j\ge D$ every length has been reached. Apply the
+norm isomorphism in Proposition~\ref{prop:alltwists} with
+all real places becoming complex to attain $2^D$. All the other
+groups are its quotients.
+\end{proof}
+
+For the family~\eqref{eq:realbase} we have $c=1$ and the
+deficiency stabilizes at $m$. Thus the imaginary cyclotomic
+$\lambda$-invariant there is $m$. In particular for $F=\Q(\sqrt{21})$
+the two growing cyclic factors in the imaginary tower are reflected
+in a largest ordinary class group of order four in the finite
+cyclic layers over the real field.

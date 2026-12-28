@@ -1,0 +1,280 @@
+\section{When the signs are correlated}\label{sec:orbit}
+
+The argument with valuations also gives restrictions in fields
+for which independent sign changes are impossible. In this section
+$K$ is any CM field of degree $2d$ and $p$ splits completely in
+$K$. We assume Log. We use $F_*$ from Section~\ref{sec:logs} throughout.
+Calculations with representations and ranks may be made over an
+algebraic closure of $\Qp$. In that closure take $E$ to be the
+algebraic closure of $F_*$. Extending the base field from $F_*$ to
+$E$ leaves transcendence degrees unchanged.
+
+\subsection{The space of possible matrices}
+
+Write $G=\Gal(N/\Q)$ and let $\rho$ act on the space $V^-$ with
+basis the $d$ differences of conjugate embeddings. Its matrices
+have the signs and positions in~\eqref{eq:val}. Put
+\[
+            \mathcal A=\Span_E\{\rho(g)\mid g\in G\}.
+\]
+We call a point of this linear space generic over $E$ if its
+coordinates in one, or equivalently every, $E$-basis of the
+space are algebraically independent over $E$.
+
+\begin{lemma}\label{lem:groupalg}
+The matrix $R$ is a generic point of $\mathcal A$ over $E$.
+In particular Theorem~\ref{thm:C} applies.
+\end{lemma}
+\begin{proof}
+The space has a rational basis. A rational linear relation on the
+matrix entries that kills all $\rho(g)$, after clearing denominators,
+gives a product of the $\alpha_{ij}$ with zero valuation everywhere
+above $p$. At other finite primes its valuations are already zero.
+This unit has absolute value one at all archimedean places since
+each factor is a conjugate of $\pi_i/\bar\pi_i$. It is torsion,
+so the relation holds exactly on $R$. Here one can use the
+bounded integral coefficients of the polynomials of all powers of
+the unit. This proves membership in the indicated space.
+
+Select a maximal independent list of coordinate functions on this
+space. The corresponding logarithms are rationally independent
+together with any finite independent list of the generating
+logarithms for $F_*$. Indeed a relation would make the valuation
+sum constant on $G$ by the argument for
+Proposition~\ref{prop:largefield}. Simultaneous conjugation changes
+the sign of the matrix of valuations, so this constant is zero.
+The coefficients on the selected entries then vanish. Applying Log
+and clearing denominators as before proves genericity. The common
+rational factor $h$ makes no difference. The algebra contains the
+identity, so the determinant is nonzero at its generic point.
+Lemma~\ref{lem:plus} supplies the other rank.
+\end{proof}
+
+Write the split representation as
+\begin{equation}\label{eq:decomp}
+ V^-=\bigoplus_\nu W_\nu\otimes E^{m_\nu},\qquad
+ \mathcal A=\bigoplus_\nu\operatorname{End}(W_\nu)\otimes 1_{m_\nu},
+ \qquad n_\nu=\dim W_\nu .
+\end{equation}
+Here the $W_\nu$ are pairwise nonisomorphic irreducible
+representations. The algebra identity follows from matrix coefficient
+orthogonality. In fixed bases,
+\[
+ \frac{n_\nu}{|G|}\sum_{g\in G}
+      (W_\nu(g^{-1}))_{ji}\rho(g)
+\]
+acts by the matrix unit in position $(i,j)$ on the indicated
+irreducible factor and by zero on the others. Indeed averaging the
+conjugates of a map between irreducibles gives an intertwiner,
+zero between different types and the scalar determined by the trace
+on a single type. Apply this to the elementary maps.
+Also $m_\nu\le n_\nu$, since the orbit of any coordinate vector
+spans $V^-$ and a single tensor in $W_\nu\otimes E^{m_\nu}$ uses
+at most $n_\nu$ independent multiplicity coordinates.
+
+In particular the entries of $R$ are independent over $F_*$
+exactly when $V^-$ is absolutely irreducible. This gives a necessary
+and sufficient group test for the matrix input in
+Theorem~\ref{thm:D}. Absolute irreducibility suffices for all its
+conclusions. We next allow many summands and repeated types.
+
+\subsection{Bounds from low rank operators}
+
+For a nonzero minus vector $x$, keep $k,w,s,z$ from Theorem~\ref{thm:D}.
+Write $a$ for the transcendence degree of its slopes and $b$ for
+that of its projective coordinates over $E$. The blocks in
+\eqref{eq:decomp} are fixed over $E$. Put
+$M=\max_\nu m_\nu$. A component of $x$ is called present if its
+projection to the corresponding summand in~\eqref{eq:decomp} is nonzero.
+
+\begin{proposition}\label{prop:mult}
+The following hold with no assumption on independent sign changes.
+\begin{enumerate}
+\item If $b=0$, then $z=0$ and
+\[
+                k=w\le\min_{\nu\ {\rm present}}m_\nu .
+\]
+Thus a single present component of multiplicity one excludes
+positive defect. In particular this holds for every such direction
+when the representation is multiplicity free, for example when
+$K/\Q$ is abelian.
+\item For all $x$ one has $\max(k,w-z)\le M a$.
+\item For prime $d$, one has $w\le b+1$, including on the
+boundary of the support. No abelian hypothesis is needed.
+\end{enumerate}
+\end{proposition}
+
+For the proof, normalize one coordinate of $x$ to one. For a
+matrix $T$ put
+\[
+           L_x(T)=\diag(x)T-\diag(Tx).
+\]
+Its kernel at $R$ is the minus wedge space. By nonsingularity of
+$R$ this has the full wedge nullity $w$ of the direction.
+For any $T$, the equality
+$\diag(Tx)y=\diag(x)Ty$ on this kernel at $T$ gives
+\begin{equation}\label{eq:ranktest}
+          \dim\ker L_x(T)\le\rk T+\#\{i\mid (Tx)_i=0\}.
+\end{equation}
+In fact the image under $\diag(Tx)$ has dimension at most $\rk T$.
+This argument never divides by a coordinate of $x$.
+
+\begin{proof}[Proof of the first two assertions]
+When $b=0$ we have $x\in E^d$. In any present component choose
+a linear form $\phi$ on $W_\nu$ whose contraction with $x_\nu$
+is a nonzero vector $u$ of multiplicity coordinates. The operator
+sending $v$ to $\phi(v)q$ on $W_\nu$, extended by the identity on
+the multiplicity factor and zero on the other types, gives a
+$T\in\mathcal A$ of rank $m_\nu$ for $q\ne0$. Its output at $x$
+is $q\otimes u$. As $q$ varies, these outputs form a nonzero
+invariant subspace. No coordinate is identically zero on this
+subspace by transitivity on the pairs. We can therefore choose
+$q$ for which every output coordinate is nonzero. This property
+and the rank lower bound on $L_x(T)$ from~\eqref{eq:ranktest}
+hold at $R$ by genericity, using nonvanishing of finitely many
+polynomials over $E$. Hence there are no silent pairs, and the
+first assertion follows from~\eqref{eq:basic}.
+
+For the second assertion choose the matrix unit basis of
+\eqref{eq:decomp}, and write $R=\sum_j t_j T_j$ in this basis.
+All $T_j$ have rank at most $M$. Over $E(\lambda_i\mid i\in I)$
+at most $a$ of the $t_j$ need to be discarded to leave an
+independent list, by additivity of transcendence degree.
+Replace the discarded coefficients by fresh indeterminates. The new
+principal block on $I$ minus the same diagonal has full rank. Indeed
+the determinant polynomial is nonzero, as one sees by substituting
+a scalar matrix with an indeterminate scalar. The changes have
+total rank at most $Ma$. The original block has nullity at least
+$k$ by~\eqref{eq:rect}, and at least $w-z$ by the horizontal
+rectangle, since setting the $z$ silent coordinates to zero costs at
+most $z$ dimensions. This proves the bound.
+\end{proof}
+
+We use the following dimension test. For the fixed normalized
+vector $x$ define the integer
+\begin{equation}\label{eq:matrixloss}
+ c_x=\dim\mathcal A-\tau_{E(x)}(R)
+            =b-\tau_{E(R)}(x).
+\end{equation}
+Thus $0\le c_x\le b$. This records how much of the transcendence
+degree of the regulator is lost on adjoining the direction.
+
+\begin{lemma}\label{lem:slice}
+Let $\mathcal B$ be a linear subspace of $\mathcal A$ of
+dimension greater than $c_x$, over the algebraic closure of $E(x)$.
+If $\dim\ker L_x(T)\le u$ for each nonzero $T\in\mathcal B$, then
+$w\le u$.
+\end{lemma}
+\begin{proof}
+Let $D=\dim\mathcal A$. The cone of $T$ with
+$\dim\ker L_x(T)\ge w$ is defined over the algebraic closure of
+$E(x)$ by homogeneous minors. Its dimension is at least $D-c_x$,
+since it contains $R$. Intersecting with $\mathcal B$ imposes
+$D-\dim\mathcal B$ linear equations. All components of the cone
+contain the origin. By the height theorem at the vertex the
+intersection has positive dimension. Apply the hypothesis to a
+nonzero point.
+\end{proof}
+
+\begin{proof}[Proof of the third assertion of Proposition~\ref{prop:mult}]
+We prove the stronger bound
+\begin{equation}\label{eq:primeFourier}
+                  w+\tau_{E(R)}(x)\le b+1 .
+\end{equation}
+The permutation group on pairs is transitive of degree $d$.
+For prime $d$, Cauchy's theorem gives a $d$-cycle. Lift it to a
+signed permutation $g$. After ordering the coordinates along
+the cycle and changing signs it acts as a shift, with a possible
+minus sign on the return. Its eigenvalues are a common factor
+times the $d$th roots of unity. Write $F$ for the matrix of its
+eigenvectors. Both $F$ and $F^{-1}$ are Fourier matrices up to
+row and column scalings and permutations. In particular every
+square minor of either matrix is nonzero by Chebotarev's theorem
+on Fourier minors, see \cite[Lemma~1.3]{Tao}. This result over
+the complex numbers transfers since the entries can be taken
+algebraic.
+
+At least $b+1$ entries of $F^{-1}x$ are nonzero. Indeed $h$
+nonzero entries give at most $h-1$ projective parameters in a
+fixed algebraic basis. Choose $r=c_x+1$ of the nonzero positions
+and call the resulting index set $J$. Let $U$ be the corresponding
+$r$ columns of $F$ and $V$ the corresponding rows of $F^{-1}$.
+Use the space
+\[
+         \mathcal B=\{U\diag(t)V\mid t\in\overline{E(x)}^r\}.
+\]
+It lies in $\mathcal A$ since each eigenprojector is a polynomial
+in $g$, and has dimension $r$ since $VU=1_r$.
+
+For nonzero $T\in\mathcal B$, the vector $Tx$ is nonzero, since
+every entry of $Vx$ is nonzero. Its zero set $Z_T$ has size less
+than $r$, by the maximal minors of $U$. We claim that
+\begin{equation}\label{eq:inversefourier}
+                V\colon\ker L_x(T)\longrightarrow
+                         \overline{E(x)}^r
+                 \quad\text{is injective}.
+\end{equation}
+In fact if $Vy=0$ in this kernel then $Ty=0$, so
+$\diag(Tx)y=0$. Thus $y$ is supported on $Z_T$. But the columns
+of $V$ at these positions are independent, by extending them
+to any $r$ columns and using a maximal minor of $V$. Hence $y=0$.
+In particular even when some entries of $t$ vanish we have
+$\dim\ker L_x(T)\le r$. Lemma~\ref{lem:slice} now proves
+\eqref{eq:primeFourier}. Using only the forward Fourier matrix in
+\eqref{eq:ranktest} would have counted up to $r-1$ extra zeros.
+\end{proof}
+
+The argument works at any order with a signed cycle, provided
+we have $r>c_x$ nonzero frequencies for which the indicated
+maximal minors of $U,V$ never vanish. In particular, take any
+$r$ consecutive nonzero frequencies in cyclic order, or use a
+step prime to $d$. The two maximal minor tests are then ordinary
+Vandermonde determinants on distinct roots of unity. One may even
+allow zero frequencies within this progression if more than $c_x$
+positions are nonzero: in $\mathcal B$ use parameters only at
+these positions, keeping $U,V$ at the original size. The bound is
+then $w\le r$, the length of the progression. In particular
+\eqref{eq:primeFourier} holds in composite half-degree for a
+direction with full frequency support for a signed cycle.
+
+For example, in \emph{every} split CM field of prime half-degree,
+no point on the pencils of positive defect given by
+Theorem~\ref{thm:B} has algebraic coordinates over $F_*$. This
+includes the finitely many removed points since even these points
+have wedge nullity at least two.
+
+\subsection{A block bound for full support}
+
+The full matrix at infinity gives another bound on the slopes.
+For $0\le l\le d$ define
+\[
+ C(l)=\min\left\{\sum_\nu h_\nu^2\ \middle|\
+     0\le h_\nu\le n_\nu,\ h_\nu\in\Z,\ %
+               \sum_\nu m_\nu h_\nu\ge l\right\}.
+\]
+
+\begin{proposition}\label{prop:blockprice}
+If $s=d$, then $a\ge C(k)$. In particular $k^2\le
+a\sum_\nu m_\nu^2$.
+\end{proposition}
+\begin{proof}
+The matrices $T$ in $\mathcal A$ with
+$\rk(T-\diag\lambda)\le d-k$ form a closed set over the algebraic
+closure of $E(\lambda)$, containing $R$. Its dimension is at
+least $D-a$. In its projective closure, points at infinity
+satisfy $\rk T\le d-k$ by the leading minors. In the block
+description of $\mathcal A$, a type with block nullity $h_\nu$
+contributes $m_\nu h_\nu$ to the nullity and costs $h_\nu^2$ in
+codimension. The latter count follows by solving for the complementary
+square in an invertible minor chart. Thus the cone at infinity
+allowed by the minors has dimension $D-C(k)$. If $D-a>0$, the
+projective closure meets the hyperplane at infinity in dimension
+at least $D-a-1$, at most $D-C(k)-1$. If $D-a\le0$ the result
+is immediate. Cauchy--Schwarz gives the last inequality.
+\end{proof}
+
+For one absolutely irreducible type this recovers $k^2$ as the
+lower bound on $a$ in full support. For an abelian group it gives
+$k$. The degree in the direction and the degree in the slopes
+therefore admit restrictions even when one cannot treat the $d^2$
+entries as independent variables.

@@ -1,0 +1,135 @@
+\subsection{Recovering omitted coefficients of a signed cycle}
+\label{sec:recovercycle}
+
+The proof by dimension gives no field degree for the coefficients
+lost on adjoining the direction. We give a second argument with
+such a bound. It is a rectangular multiparameter eigenvalue
+calculation. The binomial count for a transverse linear space
+of complementary dimension in the rectangular rank problem is
+classical, see \cite[Lemma~1]{BSS}. We need a system with an
+extra equation, an explicit allowance for larger kernels and
+a field of definition. Here is a direct interpolation proof.
+
+\begin{lemma}\label{lem:recovercycle}
+Let $1\le r<d$ and let $U,V,C$ be matrices of sizes $d$ by $r$,
+$r$ by $d$ and $d$ by $d$ over a characteristic-zero field $H$.
+Assume all maximal minors of $U$ and $V$ are nonzero.
+For a tuple $\alpha$ of length $r$ over any extension, put
+\[
+                 Y_\alpha=\ker V\cap
+                      \ker(C-\diag(U\alpha)),\qquad
+                       l_\alpha=\dim Y_\alpha .
+\]
+There are only finitely many tuples with $l_\alpha>0$
+in an algebraically closed overfield. They are algebraic over $H$
+and satisfy
+\begin{equation}\label{eq:eigenweight}
+              \sum_{l_\alpha>0}\binom{l_\alpha+r-1}{r}
+                      \ \le\ \binom{d-1}r .
+\end{equation}
+In particular, for an individual tuple with $l_\alpha>0$,
+\[
+                [H(\alpha):H]\binom{l_\alpha+r-1}{r}
+                             \le\binom{d-1}r .
+\]
+\end{lemma}
+\begin{proof}
+On the $(d-r)$-dimensional space $\ker V$ let $y_i$ be the
+coordinate forms. Each $d-r$ of these forms is a basis of the
+dual, by solving at the complementary minor of $V$.
+The space $W$ of degree-$r$ forms there has dimension
+$\binom{d-1}r$. Products $y_I=\prod_{i\in I} y_i$ with
+$|I|=r$ span it. Indeed if an index occurs twice, write one
+of the two copies using only indices outside the support of
+the product, possible since at least $d-r$ such indices
+are available. Repeat, increasing the support each time.
+
+Select a basis of $W$ from the $y_I$. For each selected $I$
+and $i\in I$ use the polynomial
+\[
+                  (Cy)_i\prod_{j\in I\setminus\{i\}}y_j .
+\]
+Its restriction to $Y_\alpha$ equals $(U\alpha)_i y_I$.
+For each $I$ multiply this list of $r$ polynomials by the
+inverse of $U_{I,*}$. Send $y_I$ to the $j$th entry of the
+result to define an endomorphism $A_j$ of $W$ over $H$.
+Writing $D_\alpha$ for restriction of forms to $Y_\alpha$
+over the larger field gives
+\[
+                         D_\alpha A_j=\alpha_j D_\alpha .
+\]
+Restriction is onto in degree $r$ by extending linear forms.
+Thus for $l_\alpha>0$ the dual operators have a simultaneous
+eigenspace of dimension at least $\binom{l_\alpha+r-1}r$.
+In particular every $\alpha_j$ is algebraic. The spaces for
+distinct tuples are independent: on any finite list take a
+linear combination of the operators separating the eigenvalues.
+Commutativity on the entire space is unnecessary. This proves
+\eqref{eq:eigenweight}. Conjugate tuples have equal kernel
+dimensions, giving the field bound by separability.
+\end{proof}
+
+Here is an equality example for the lemma, also for its field
+degree. Fix $d$ distinct nodes $a_i$ and use the evaluation matrix
+of $1,T,\ldots,T^{r-1}$ for $U$. Put $P=\prod_i(T-a_i)$ and
+$V=U^\top\diag(1/P'(a_i))$. By interpolation $\ker V$ consists
+of the evaluations of polynomials $Y$ of degree at most $d-r-1$:
+the coefficient of $T^{d-1}$ in $T^jY$ is zero for $0\le j<r$.
+Choose a monic separable polynomial $G$ of degree $d-1$. Let
+$C$ act on this kernel by evaluating $T^rY-y_*G$, where $y_*$
+is the coefficient of $T^{d-r-1}$ in $Y$, and extend linearly.
+For a solution with $Y\ne0$, denoting the polynomial with
+coefficients $\alpha$ by $A$, one has
+\[
+                       (T^r-A)Y=y_*G .
+\]
+Indeed the equality holds on all $d$ nodes and both sides have
+degree at most $d-1$. Hence $y_*\ne0$ and each monic divisor
+of $G$ of degree $r$ gives exactly one tuple, with $l_\alpha=1$.
+Over the symmetric function field of $d-1$ independent roots
+with fixed rational nodes, the permutations of the roots are
+transitive on their $r$-subsets. Thus all $\binom{d-1}r$ tuples
+are conjugate there. This example concerns the lemma on its own.
+
+\begin{proposition}\label{prop:recovercycle}
+Use a signed cycle as in the proof of
+Proposition~\ref{prop:mult}, allowing any $d$. Take $J$ of
+size $1\le r<w$ with $U,V$ as there, requiring only the two
+maximal minor conditions. Extend the $d$ spectral projectors of
+the cycle to an $E$-basis of $\mathcal A$. Write
+\[
+               R=R_0+U\diag(t)V
+\]
+where $t$ consists of the coefficients at $J$ and $R_0$ contains
+all the others. Over $H=E(x,R_0)$ all the $t_j$ with
+$(Vx)_j\ne0$ are jointly algebraic of degree at most
+\begin{equation}\label{eq:omitdegree}
+                    \left\lfloor
+                   \binom{d-1}r\bigg/\binom{w-1}r
+                    \right\rfloor.
+\end{equation}
+This recovery statement only requires the displayed matrix
+decomposition, with $w=\dim\ker L_x(R)$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:recovercycle} with
+\[
+                  C=L_x(R_0),\qquad
+                  \alpha_j=t_j(Vx)_j .
+\]
+On $\ker V$ the map $L_x(R)$ is $C-\diag(U\alpha)$. Thus
+$l_\alpha\ge w-r$ by intersection with a space of codimension
+$r$. The field of the requested entries is exactly $H(\alpha)$.
+\end{proof}
+
+Under Log each recovered entry costs one unit of $c_x$ by
+independence of all the coefficients over $E$. Indeed
+$\tau_{E(x)}(R)$ is at most $\dim\mathcal A$ minus the number
+recovered. At prime $d$ this gives another proof of
+\eqref{eq:primeFourier}: if $w>c_x+1$, omit $c_x+1$
+positions detected by $F^{-1}x$. All are recovered, a
+contradiction. For any $d$ and any progression of $r<w$
+frequencies with step prime to $d$, at most $c_x$ can be
+nonzero in $F^{-1}x$. For instance with $w=3$ in prime
+half-degree one may omit any two detected coefficients, with
+joint recovery degree at most $(d-1)(d-2)/2$.

@@ -1,0 +1,563 @@
+\section{The question and the main theorems}\label{sec:problem}
+
+When a prime above $p$ splits completely in a $\Zp$-extension, a character
+factoring through its local decomposition group must vanish there. This
+changes the geometry of the Gross defect. Two local characters can have
+zero exterior product even though only one of them vanishes. At a
+direction with a trivial local character, a matrix of exterior products
+can therefore have a much larger kernel than the localization problem
+it was meant to test.
+
+We study this discrepancy and the directions on which the defect is
+positive. The starting point is the question raised in \cite[p.~1444]{M}
+of describing the $\Zp$-extensions with positive Gross defect. The prime
+is arbitrary throughout, including $2$. The CM constructions below give
+a range of defects without a transcendence hypothesis. In a separate
+argument, logarithmic independence limits the possible defects and the
+fields of definition of the exceptional directions.
+
+\subsection{A direction and its local lines}
+
+For a number field $K$, put $S=S_p(K)$ and let
+\[
+ V=\Hom_{\mathrm{cont}}(G_{K,S},\Qp),\qquad
+ W_v=\Hom_{\mathrm{cont}}(K_v^\times,\Qp),\qquad
+ L_v\colon V\longrightarrow W_v .
+\]
+Here $G_{K,S}$ allows ramification above $p$ and at infinity, and $L_v$
+is restriction followed by local reciprocity. A continuous additive
+character at a finite place away from $p$ kills the local units. Indeed,
+their open pro-$\ell$ subgroup has trivial image for $\ell\ne p$, and
+the remaining finite group has trivial image as well. Thus all
+$\Zp$-extensions are represented. The group of ideal classes is finite,
+so the maps $L_v$ jointly separate points. Each $W_v$ has dimension
+$1+[K_v:\Qp]$ by the valuation and the logarithm on an open subgroup of
+units. In particular $V$ is finite dimensional.
+
+A nonzero $x\in V$ has nonzero compact image, hence image isomorphic to
+$\Zp$. Two such characters cut out the same extension exactly when one
+is a nonzero scalar multiple of the other. We give $\PP(V)(\Qp)$ its
+usual $p$-adic topology. Write $K_x$ for the extension cut out by $x$,
+$\Gamma_x=\Gal(K_x/K)$, and $X'(K_x)$ for the Galois group of the maximal
+abelian pro-$p$ extension of $K_x$ unramified everywhere and split
+completely above $p$. The Gross defect is
+\begin{equation}\label{eq:defect}
+ \delta(x)=\rk_{\Zp}\bigl(X'(K_x)_{\Gamma_x}\bigr).
+\end{equation}
+The subscript means coinvariants. Write $\Exc_r$ for the set of
+directions of defect exactly $r$ and $\Exc_{\ge r}$ for defect at least
+$r$. All projective loci below refer to rational directions unless
+a scalar extension is specified.
+
+\subsection{The two kernels}
+
+By the localization theorem \cite[Proposition 3.3]{M}, $\delta(x)$ is
+the dimension of the kernel of
+\begin{equation}\label{eq:loc}
+ \Loc_x\colon V/\Qp x\longrightarrow
+             \bigoplus_{v\in S} W_v/\Qp L_vx .
+\end{equation}
+To match the local denominator with that theorem, the image of the
+decomposition group in $\Gamma_x$ is either zero or an open subgroup
+of $\Zp$. Its character space pulls back to precisely $\Qp L_vx$ in both
+cases. Extending scalars to $\overline{\Q}_p$ as in \cite{M} does
+not change this kernel dimension. We retain the convention
+$\Qp 0=\{0\}$.
+
+For completeness, there is a direct argument on compact groups.
+Put $N_x=\ker x$ and $A=X'(K_x)_{\Gamma_x}$. The maximal extension
+defining $X'(K_x)$ is Galois over $K$, since its defining conditions
+are stable under conjugation. It is unramified outside the allowed
+places over $K$. Passing to coinvariants, with closed commutator
+subgroup, gives a quotient of $G_{K,S}$ in a central extension
+\[
+              1\longrightarrow A\longrightarrow H
+                \longrightarrow\Gamma_x\longrightarrow 1 .
+\]
+The group $H$ is pro-$p$. A lift of a topological generator of
+$\Gamma_x$ gives a section by taking continuous $\Zp$-powers.
+Centrality now gives $H\simeq A\times\Gamma_x$. In particular $A$
+is finitely generated over $\Zp$, since the maximal abelian pro-$p$
+quotient of $G_{K,S}$ is so by class field theory.
+
+A character in the preimage of $\ker\Loc_x$ restricts to $N_x$
+trivially on the decomposition groups above $p$. Its restriction
+therefore factors through $X'(K_x)$ and then through $A$ by invariance.
+Conversely every character of $A$ extends by the splitting to $H$ and
+pulls back to such a character of $G_{K,S}$. At real places a finite
+decomposition group contributes no additive character, also for $p=2$.
+The kernel of restriction consists exactly of the multiples of $x$.
+Thus $\ker\Loc_x$ is naturally the $\Qp$-dual of $A\otimes_{\Zp}\Qp$.
+
+Define two subspaces of $V$
+\begin{align}
+ \Fibre(x)&=\{y\mid L_vy\in\Qp L_vx\text{ for every }v\in S\},
+                                                         \label{eq:fiber}\\
+ \Weak(x)&=\{y\mid L_vx\wedge L_vy=0\text{ for every }v\in S\}.
+                                                         \label{eq:wedge}
+\end{align}
+We call $\dim\Weak(x)$ the \emph{wedge nullity}, measured before
+quotienting by $x$. The preimage of $\ker\Loc_x$ in $V$ is $\Fibre(x)$.
+Consequently
+\begin{equation}\label{eq:basic}
+  1+\delta(x)=\dim\Fibre(x)\le\dim\Weak(x),\qquad
+  \Fibre(x)=\Weak(x)\cap\bigcap_{L_vx=0}\ker L_v .
+\end{equation}
+In particular the only possible discrepancy is at primes which split
+completely in $K_x/K$.
+
+\begin{mainthm}[Closure and levels]\label{thm:A}
+\resultA
+\end{mainthm}
+The first level of the closure assertion, proved in Section~\ref{sec:lines}, is
+\[
+  \overline{\Exc_{\ge1}}=\{[x]\mid\dim\Weak(x)\ge2\}.
+\]
+The right hand side is cut out by minors. It is also the closure among
+rational points for the Zariski topology. In particular, every nonempty
+$\Exc_{\ge r}$ with $r>0$ fails to be closed in either topology. The
+quantifiers on the exact levels are important. For each $m<r$ we
+produce at least one such specialization. We do not assert that every
+point of $\Exc_m$ is a limit from $\Exc_r$.
+
+The higher closures behave differently. In
+Section~\ref{sec:descent} we exhibit a projective line of
+directions for $\Q(\zeta_{29})$ at $233$ on which every
+defect is zero. Exactly $157$ of its $234$ residue discs are
+in the closure of defect two. None of the other $77$ meets
+that closure, even though all points have geometric witnesses.
+This rules out every finite Boolean combination of polynomial
+equations for the second closure. The curve of witnesses has
+genus $80$ and geometric monodromy $S_5$. A second calculation
+in degree $26$ and a parameter count for independent matrices
+locate two distinct thresholds for descent.
+Section~\ref{sec:finitefibres} classifies all finite multiple
+fibres in the first possible independent size. In a further
+degree-$26$ example at $2526299$, exactly $1686$ points fail
+descent. Section~\ref{sec:allperiods} computes the entire
+difference unconditionally and shows that all levels descend
+after a finite coefficient extension exactly when its residue
+degree is divisible by $1280$. The degree-$28$ example of
+Section~\ref{sec:normal} even exhibits a single boundary point
+on a line over the original coefficient field.
+
+\begin{mainthm}[Generic CM defect, pencils and loss of equations]\label{thm:B}
+\resultB
+\end{mainthm}
+The support refers to the nonzero restrictions to local units,
+indexed by the places of $K^+$ above $p$. At a split pair the two
+minus restrictions determine one another. Generic means on a
+dense Zariski open part of the prescribed support. Here
+anticyclotomic means that complex conjugation acts by $-1$ on
+the character, with respect to the CM involution of $K/K^+$. In
+particular every completely split prime in every CM field of degree
+at least ten gives infinitely many exceptional directions. For
+$d\ge17$ one obtains defect at least two, and for $d\ge49$ defect at
+least three. The last assertion of Theorem~\ref{thm:B} gives a point
+where the upper estimate $\dim\Weak(x)-1$ can exceed the actual defect
+by an arbitrarily large amount as $d$ varies.
+
+\subsection{Which directions can be exceptional?}
+
+Fix $K$, $d$ and $p$ as in the split case of Theorem~\ref{thm:B}. Choose one prime
+$\mathfrak p_i$ from each conjugate pair above $p$, with corresponding
+embedding $\sigma_i\colon K\longrightarrow\Qp$. Put
+\begin{equation}\label{eq:R}
+ R_{ij}=\frac{1}{h_i}\log_p\sigma_j(\pi_i/\bar\pi_i),
+ \qquad (\pi_i)=\mathfrak p_i^{h_i},\qquad h_i>0 .
+\end{equation}
+We normalize $\log_p p=0$. The rank of the logarithms of units of $K^+$
+at the $d$ chosen embeddings is called the plus unit rank. When it is
+$d-1$, characters have coordinates $(a,x)\in\Qp\oplus\Qp^d$ as proved
+in Section~\ref{sec:split}. The scalar $a$ is the cyclotomic component.
+We abbreviate $\delta(0,x)$ to $\delta(x)$ when working with minus
+vectors. Define
+\begin{equation}\label{eq:support}
+ I=\{i\mid x_i\ne0\},\quad Z=\{i\mid x_i=(Rx)_i=0\},\quad
+ \lambda_i=(Rx)_i/x_i\quad(i\in I).
+\end{equation}
+The set $Z$ records the silent pairs. Put $s=|I|$ and $z=|Z|$.
+
+\begin{mainthm}[Support formula]\label{thm:C}
+\resultC
+\end{mainthm}
+Explicitly the matrix with nullity $1+\delta(x)$ is
+\begin{equation}\label{eq:rect}
+  \begin{pmatrix}R_{I,I}-\diag(\lambda_i)_{i\in I}\\[2pt]R_{Z,I}\end{pmatrix}.
+\end{equation}
+Its extra rows enforce the vanishing of the second local coordinate
+where both coordinates of the given character vanish. Neither of the
+rank assumptions in Theorem~\ref{thm:C} is used for Theorem~\ref{thm:B}.
+
+\begin{mainthm}[Relative transcendence degrees]\label{thm:D}
+\resultD
+\end{mainthm}
+Independent sign changes means that the Galois group on the $2d$
+embeddings contains the subgroup that interchanges the members of
+any chosen set of conjugate pairs and fixes every other embedding.
+Section~\ref{sec:logs} specifies the coefficient field, the weak
+logarithm input and the convention for projective transcendence degree.
+Section~\ref{sec:degree} proves the extension of the coefficient
+field and the exact jump at $2d$. There, the term degree of
+an algebraic number refers to the degree of its minimal polynomial
+over $\Q$.
+One consequence is $(1+\delta)^2\le d$ on every direction. A direction
+defined over the algebraic closure of the unit logarithm field has
+defect zero. Section~\ref{sec:sharp} proves sharpness over an algebraic closure,
+for each allowable support, silent set and defect, with the least
+possible wedge nullity $\max(k,z)$. Prescribing the
+direction and the slopes together gives a trade-off that is invisible
+in the square bound.
+
+Section~\ref{sec:orbit} treats arbitrary signs under Log.
+Absolute irreducibility of the representation on differences of
+conjugate embeddings suffices for Theorem~\ref{thm:D}.
+Proposition~\ref{prop:thirty} excludes positive defect for directions
+algebraic over the field of logarithms of units at all places
+above $p$, in \emph{every} CM field of degree at most thirty
+at any completely split prime. For this we strengthen the
+multiplicity bound by comparing the poles of a rational matrix
+and analyze the remaining regular action of $A_4$ to second order.
+A Sylow subgroup gives the same exclusion in half-degrees
+$q,2q,q^2,2q^2$ for any prime $q$. In prime half-degree the
+wedge nullity is bounded above by the projective transcendence
+degree plus one for all minus directions. In fact one can
+subtract the degree of transcendence remaining over the
+regulator field. The proof uses both directions of the Fourier
+transform for a signed cycle. We can also exclude \emph{one}
+parameter. In every prime half-degree at least five the exact
+minimum projective transcendence degree of a positive direction
+is two, without any hypothesis on the signs. We prove the lower
+bound by examining a possible common divisor of the maximal rank
+tests and attain it on five consecutive coordinates. In contrast,
+a line in the cyclotomic field of conductor $163$ gives both
+positive defect and wedge nullity $27$ at different points of
+projective transcendence degree one. The nullity calculations
+there are unconditional. See Proposition~\ref{prop:onecost} and
+Example~\ref{ex:repeat}.
+
+Sections~\ref{sec:rational}--\ref{sec:dimensions} address rational
+attainment. We give sufficient sizes for points over the original
+field with both nullities prescribed. On every nonempty local
+stratum the three degrees have a complete spectrum
+\eqref{eq:spectrum}. Each triple occurs densely even if the points
+are required to be algebraic over the base with the entries of $R$
+adjoined, by Proposition~\ref{prop:flag}. Under the hypotheses of
+Theorem~\ref{thm:D}, if $r>0$ and $\Exc_{\ge r}$ is nonempty,
+its closure has codimension $r(r+1)+1$ in the full projective
+space, and full-support directions of defect exactly $r$ are dense
+in it.
+
+Section~\ref{sec:exponentials} asks how many parameters are needed
+if one may also take convergent exponentials. It uses a stronger
+input, Hypothesis Exp from \cite[Theorem A]{PS}. Even simultaneous
+presentations still require at least $k(k-1)$ parameters for the
+direction. Proposition~\ref{prop:simcost} gives all six numbers
+together, comprising the original three degrees and the three
+minima allowing exponentials. Proposition~\ref{prop:expflag}
+also determines the degree over the whole matrix field.
+Section~\ref{sec:supply} uses just the numerical inequality
+over $\Cp$ in a separate problem about finite expressions.
+
+\begin{mainthm}[Two completely split primes]\label{thm:E}
+\resultE
+\end{mainthm}
+In particular the uniform threshold $d=5$ for positive defect in
+Theorem~\ref{thm:B} cannot be reduced to four. We derive a criterion for
+four complementary pairs in Section~\ref{sec:four} and give certificates
+for these primes in Section~\ref{sec:examples}.
+
+Section~\ref{sec:fields} studies fields of definition over the
+field generated by the regulator. It gives a direct product of
+symmetric groups for different supports and different choices
+of prescribed slopes on the same matrix.
+
+\subsection{Further applications}
+
+There are two related questions. How many slopes must remain free
+to obtain a solution over an extension of odd degree? And how many
+solutions can actually be rational over a given local field?
+Section~\ref{sec:index} computes the greatest common divisor of the
+degrees of closed points, also when the solutions vary in families.
+For a single rank condition the first odd degree occurs at
+$z+1+B_z(2^{k-1}-1)$ free positions, where $B_z$ is the least power
+of two at least $z+3$. In the missing-diagonal problem this gives
+real completions of corank at least $k$ for general data of order
+at least $2^{k+1}-3$.
+
+For order nine the same finite incidence appears over two kinds
+of local fields. Over the reals the completion corank is nine
+minus the smallest achievable rank. A corank is typical if attained
+on a nonempty Euclidean open set of the specified entries.
+
+\begin{mainthm}[The missing diagonal in order nine]\label{thm:F}
+\resultF
+\end{mainthm}
+Theorem~\ref{thm:F} answers Question~3.15 of \cite{DK}.
+We give the matrix in~\eqref{eq:example9} and prove the theorem by
+a strictly diagonally dominant quadratic form in three-row minors.
+Proposition~\ref{prop:nine} gives more. The typical real coranks are
+two and three, and every even number from zero to $42$ occurs on an
+open set as the number of real rank-six completions. Proposition~\ref{prop:seven} gives a CM field
+of degree eighteen whose first seven completely split primes have
+respectively $2,0,1,1,1,1,3$ projective planes carrying defect two.
+Both conclusions use explicit certificates and are unconditional.
+With Log, Corollary~\ref{cor:three} gives a joint degree of $68880$
+over the regulator field at the seventh prime.
+
+\begin{mainthm}[Arithmetic equivalence]\label{thm:G}
+\resultG
+\end{mainthm}
+Here arithmetic equivalence means equality of Dedekind zeta
+functions. The two fields have the same maximal real subfield.
+Their minus regulators are even conjugate over $\Q$ in the sense
+that one fixed rational change of basis intertwines the two
+$p$-adic operators. This change of basis mixes different primes.
+The section on arithmetic equivalence, Section~\ref{sec:equal},
+proves the result without Log.
+
+\begin{mainthm}[Cyclic layers]\label{thm:H}
+\resultH
+\end{mainthm}
+Extensions are counted as fields over the specified base. The
+coinvariants need not exhaust the class group. Their vanishing,
+however, is equivalent to vanishing of the indicated primary
+group. Section~\ref{sec:class} gives the class number test and the
+full ordinary groups. Section~\ref{sec:density} studies the effect
+of removing a varying prime. Section~\ref{sec:finite} gives the
+distribution at every order and a classification of growth along
+each tower, including the first layer with a nonzero group.
+
+\begin{mainthm}[Hasse norm principle]\label{thm:I}
+\resultI
+\end{mainthm}
+In fact Section~\ref{sec:norms} determines the obstruction group
+for every such extension. The two fields give different limiting
+frequencies of failure when ordered by degree. A general link to
+Theorem~\ref{thm:A} explains why the closure, including points of
+defect zero, enters the norm problem. We also relate the cyclic
+counts in Theorem~\ref{thm:H} to local cyclicity in higher rank.
+
+\begin{mainthm}[Ordinary class groups in three variables]\label{thm:J}
+\resultJ
+\end{mainthm}
+Here we retain the primes over $p$. Section~\ref{sec:three}
+computes a canonical quotient of the class group up to the third
+term of the lower central series over the ground field. This
+gives the full group in the minimal case. Section~\ref{sec:over}
+extends the calculation to every subfield of an associated
+three-variable tower and gives a generation criterion for the
+unramified Iwasawa module of the compositum of all $\Zp$-extensions.
+Section~\ref{sec:vanish} determines every abelian pro-$p$ extension
+unramified away from $p$ with zero ordinary unramified module.
+There are exactly twenty $\Zp$-extensions with that property
+over each field. This differs from the split-at-$p$ condition
+in Theorem~\ref{thm:H}.
+
+\subsection{Beyond complete splitting}
+
+Sections~\ref{sec:places} and~\ref{sec:capacities} return to the
+original question for CM fields at arbitrary primes. On a fixed
+support of nonzero minus unit coordinates let $h$ count those
+active places of $K^+$ which do not split in $K/K^+$. The
+generic defect is $\max(0,h-1)$, unconditionally. Its distribution
+over rational primes is given by negative cycles. Arithmetic
+equivalence preserves the generic value at every prime, even
+though Theorem~\ref{thm:G} separates the exceptional sets.
+
+Under the logarithm hypothesis for algebraic arguments in
+$\Cp$ and absolute irreducibility of the signed representation,
+the degrees of individual completions enter the test for higher
+defect. We obtain a necessary and sufficient geometric criterion,
+a simultaneous spectrum of four transcendence degrees and an
+index formula in terms of tableau coefficients.
+
+Section~\ref{sec:which} gives a decision rule at the first level.
+For $d\ge5$ it suffices unconditionally that $p$ have two or more
+places in $K^+$ and that no place of degree $d-1$ split in $K/K^+$.
+Under two rank conditions this is also necessary. If $K^+/\Q$
+is abelian, the first condition alone is necessary and sufficient
+without any hypothesis. The section also describes closures below
+and above the generic level at arbitrary splitting types.
+
+The same maximum can be read from finite layers without a
+hypothesis on the field. In Section~\ref{sec:detection} we show
+that it is the slope of the largest logarithmic order of the
+coinvariants $B(E)$ over cyclic extensions of degree $p^r$,
+including those which do not lift to a tower. We compute all
+the eventual elementary divisors on each fixed tower and the
+maximal order of the norm obstruction at fixed rank. For $B(E)$
+the bounded correction to the maximal logarithmic order is
+eventually periodic. It is eventually constant with an explicit
+optimization formula when the number of relevant places is at
+most $p+1+\Delta$. For $\Q(\sqrt7)$ at two every level has
+maximum order two, while the only tower always gives order one.
+For real abelian fields of degree $2n$, with $n$ an arbitrary
+power of two, this ratio can reach $2^n$ at every level. We
+count the extensions giving each group, with one finite torsion
+module as input for an entire family of ground fields.
+For sufficiently deep layers in this family we determine the
+full ordinary $2$-class group with action and construct the
+Hilbert $2$-class field by radicals. Over $\Q(\sqrt{21})$, for
+example, six out of eight cyclic extensions of degree $2^r$
+unramified outside two and infinity have odd class number for
+every $r\ge4$. In the other two the group has order four and
+exponent two. Section~\ref{sec:realsign} gives a general
+criterion for bounded orders over totally real fields with one
+dyadic place, odd ordinary class number and Leopoldt at two.
+
+The coefficient \emph{proportional to degree} and the one
+\emph{proportional to level} for the full ordinary class groups
+can come from different towers. In Section~\ref{sec:moving} we
+start with any $\Zp$-extension and twist its finite layers by a
+fixed finite cyclic character. The resulting fields need not
+be nested. We determine the eventual elementary divisor
+pattern, including the multiplicities of bounded factors.
+In~\eqref{eq:slantorder} the $\mu$-term comes from the tower
+after finite base change, but the $\lambda$-term is from the
+original tower. For a totally real base satisfying Leopoldt,
+finitely many such formulas account for all deep cyclic
+extensions unramified outside $p$ and infinity. Over a totally
+real abelian base their ordinary $p$-class groups have bounded
+ranks. Bounded orders are equivalent to Greenberg's conjecture
+for the base at $p$.
+
+With two primes and full decomposition at each,
+Section~\ref{sec:twoplaces} computes the ordinary primary
+class groups of every finite Galois $p$-layer unramified
+elsewhere. Norm to its largest abelian subfield over the
+base is an isomorphism. The two-variable series
+\eqref{eq:bothcount} counts all abelian layers by degree
+and class group. There is an exact change of limiting law
+between the imaginary quadratic and higher degree cases.
+
+Section~\ref{sec:laws} studies random directions with $K$ and
+$p$ fixed, under the two ranks and independence of the block
+entries. The distribution of the infinite minus coinvariants
+is a finite mixture obtained from rectangular matrices over
+$\Zp$ with independent Haar entries. In all directions, and
+also for uniform cyclic layers, we determine joint tails and
+the growth exponents of all positive moments of the order.
+
+In Section~\ref{sec:deep} the square case in good reduction
+yields an exact count at every level. This applies
+unconditionally to the seven primes in degree eighteen.
+At $479599$ there are $690034092111$ first layers with two
+nontrivial factors in the coinvariants. At $260983$ there are
+no such layers, even at higher exponents.
+
+For the ordinary groups we also compute extension of ideals
+between finite levels of many three-variable towers. By
+Proposition~\ref{prop:transfer}, every primary class at level
+$r$ becomes principal at level $s\ge r$ exactly when $2s\ge3r$.
+This applies to the towers giving equality in Theorem~\ref{thm:J}
+and to all lifts of at least a proportion $(1-27/p)^2$ of the
+residual two-spaces in Corollary~\ref{cor:sevenH}. At the seven
+primes we also obtain a global support bound of codimension at
+least three for the unramified module over the compositum.
+Proposition~\ref{prop:anytransfer} gives the exponent of the
+image of extension of ideals for \emph{every} nested pair of
+finite layers in these towers. It uses just their sublattices
+and the inertia vectors. When the top field has exponent $p^t$
+over $K$ and all inertia orders are $p^t$, all classes of the
+lower field become principal exactly when the relative degree
+is at least $p^t$. Proposition~\ref{prop:least} computes the least
+degree for total capitulation without that inertia condition,
+and Corollary~\ref{cor:firstcyclic} counts exactly which minimizers
+of Theorem~\ref{thm:J} admit it in one cyclic step within the
+three-generator range.
+
+For the largest factor alone, Section~\ref{sec:largest} obtains
+a leading term with an exponentially decreasing relative error
+at all seven primes. The probability that the order of this
+factor reaches $p^n$ has scale $p^{-2n}$ on the minus space and
+$p^{-3n}$ on the full space. We give the leading coefficients
+as integrals on a double cover. To control contributions from
+the singular fibres we iterate a quadratic invariant of binary
+forms up to degree $64$. Together the two calculations give
+the moment exponents at all seven primes unconditionally.
+
+Section~\ref{sec:supply} counts the subfields needed to give
+a positive direction. Under Log in the completely split,
+absolutely irreducible case with $d\ge5$, five degree-$2d$
+fields suffice and are necessary for a rational direction over
+the field of the supplied logarithms, even with all lower
+degrees allowed. We also classify the supports of size at most
+four in the degree-eighteen field unconditionally. At $479599$,
+under the numerical inequality of \cite[Theorem A]{PS}, the least
+maximum degree for finding a defect-two point on each of the
+three planes is $11480$, $820$ or $42$ with one, two or three
+polynomial steps, respectively. Proposition~\ref{prop:rootsteps}
+gives a criterion for any list of degree bounds. All algebraic
+constants and their logarithms are supplied, and radicals, field
+operations, exponentials and logarithms are free.
+For many marked problems, even at arbitrarily close parameters
+on one analytic sheet, Proposition~\ref{prop:markedproduct}
+separates the splitting fields. Proposition~\ref{prop:multibudget}
+then gives a product condition on the degrees of the polynomial
+steps. For quintics one can obtain all five solutions at the
+cost of choosing just one.
+
+How much does disclosing some of the columns help? Under Log,
+in the absolutely irreducible case, supplying $R$ on a rational
+subspace has no effect on the minimum $Q-k$ for the direction
+anywhere outside the subspace. Proposition~\ref{prop:offU} also
+gives the distribution of the possible costs under Exp.
+We give two proofs of the underlying inequality, one by
+counting flags and one by projecting along a single vector.
+
+In degree ten the closure can be a quintic elliptic scroll.
+In a single CM field, at $1024$ completely split primes,
+we realize all possible pairs of subsets of the five places
+specifying vertical and horizontal rulings. The former govern
+which unit coordinates can be omitted. The latter affect the
+distribution of class group orders after taking coinvariants.
+Propositions~\ref{prop:scroll} and~\ref{prop:ellcount} give the
+geometry and the exact counts at every depth, unconditionally.
+
+\subsection{Relation to earlier work}
+
+Kisilevsky \cite{Kis} and Jaulent--Sands \cite{JS} give examples in the
+study of nonsemisimple Iwasawa modules. The character conditions in
+\cite[\S3]{Kis} include a nontrivial restriction to the decomposition
+subgroup. The present construction works even when the prime splits
+completely in the finite CM field. We make no assertion about
+semisimplicity based solely on a positive defect.
+
+Kataoka's $s'(K_x/K)$ in \cite[\S4]{Kat} is precisely $\delta(x)$.
+In fact write $M_0$ for the Galois group of the compositum of all
+$\Zp$-extensions of $K$, tensored with $\Qp$, $D_v$ for the
+decomposition subspaces, and $N=\ker(x\colon M_0\to\Qp)$.
+Then $M_0^\vee=V$ and~\eqref{eq:loc} is dual to the description
+\[
+                 \delta(x)=\dim\left(N\Big/\sum_{v\in S}(N\cap D_v)\right).
+\]
+Indeed a character
+on $N$ extends to $M_0$, uniquely modulo $x$, and it kills
+$N\cap D_v$ exactly when the extension is proportional to $x$ on
+$D_v$. Proposition~4.5 of \cite{Kat} identifies the generic value
+with the minimum on the locus where no place above $p$ splits
+completely. Its proof uses Lemma~3.3, with the exterior calculation
+in \S9. The exceptional directions on that locus, and what happens
+when a local restriction vanishes, are central here. On the finitely
+split locus the condition called arithmetic semisimplicity in
+\cite[Definition~7]{JS} is $\delta=0$.
+
+Maksoud's Theorem 1.8 \cite{M} considers extensions obtained by base
+change from a fixed imaginary quadratic field. Its finiteness statement
+concerns that smaller space. Our CM pencils vary in the space of
+extensions of the CM field itself. For the trivial auxiliary extension
+and trivial character in \cite[Proposition 5.4(2)]{M}, the matrix there
+computes the wedge nullity after imposing the global unit relations.
+The published result gives an upper estimate and equality when no
+prime over $p$ splits completely in the tower. Formula~\eqref{eq:basic}
+keeps the missing equations. Theorems~\ref{thm:A} and~\ref{thm:B}
+identify the role of the estimate on the boundary.
+
+The logarithmic input in Theorem~\ref{thm:D} is explicitly conditional.
+The fixed-place problem in \cite{PUR} uses ordinary units. In the present
+problem both the allowed local line and the support can vary with the
+character. The entries of~\eqref{eq:R} involve $p$-units with nonzero
+valuations, so an independence statement restricted to ordinary units
+does not suffice. The necessary extension of the independence argument
+is given in Section~\ref{sec:logs}.

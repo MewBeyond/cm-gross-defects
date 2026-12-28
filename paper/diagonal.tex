@@ -1,0 +1,154 @@
+\section{The full space of principal relations}\label{sec:diagonal}
+
+There is a second way to finish the octic calculation. It explains
+how to check the dimension of the character space using only the
+displayed generators, without assuming that they generate the
+$p$-units up to finite index. We first give the construction of
+the local logarithm used in this verification.
+
+\subsection{A local limit}
+
+For any prime $p$ and any $x\in\Qp$ put
+\[
+       D_n(x)=\frac{x^{p^n}-1}{p^n}.
+\]
+If $|z|_p<1$, the binomial theorem gives a finite sum
+\[
+  D_n(1+z)=\sum_{j\ge0}\binom{p^n-1}{j}\frac{z^{j+1}}{j+1}.
+\]
+For fixed $j$ the binomial coefficient tends to $(-1)^j$ in $\Qp$.
+Indeed its value at $j=0$ is one and passing from $j$ to $j+1$
+multiplies it by $p^n/(j+1)-1$. Its norm is at most one for all
+$n,j$. The norm of the whole summand is at most
+$(j+1)|z|_p^{j+1}$, a summable real majorant. Thus
+\begin{equation}\label{eq:local-limit}
+   D_n(1+z)\ \longrightarrow\
+   \mathcal L(z)=\sum_{j\ge0}(-1)^j\frac{z^{j+1}}{j+1}.
+\end{equation}
+Whenever $D_n(x)$ and $D_n(y)$ converge, $y^{p^n}\to1$ and
+\[
+      D_n(xy)=D_n(x)y^{p^n}+D_n(y).
+\]
+It follows that the limit is additive on products in its domain,
+and the limit on an $m$th power is $m$ times the original limit
+for $m\ge0$.
+
+For $x\ne0$ put $u(x)=x/p^{\ord_p x}$. The element $u(x)^{p-1}$
+is congruent to one modulo $p$. Therefore
+\begin{equation}\label{eq:local-branch}
+ \log_p x=\frac{\mathcal L(u(x)^{p-1}-1)}{p-1}
+\end{equation}
+is defined, takes $p$ to zero and is additive on products.
+If $x=1+z$ with $|z|_p<1$, this equals $\mathcal L(z)$ by the power
+rule. Conversely, those properties force~\eqref{eq:local-branch}.
+For $|z|_p\le p^{-2}$ the same majorant gives
+$|\mathcal L(z)-z|_p\le p^{-1}|z|_p$. Hence the logarithm is
+continuous at one and, by its product rule, on $\Qp^\times$.
+The use of the smaller ball in this last estimate includes $p=2$.
+
+\subsection{Two evaluations determine a local character}
+
+For any prime the maps $-\frac{p-1}{p}\log_p$ and $\ord_p$ form
+a basis of the continuous homomorphisms $\Qp^\times\to\Qp$.
+Here is a proof with the radius used in the formalization.
+Let $U=1+p^2\Zp$ and put $g=1+p^2$. For $x,y\in U$ the
+nonlinear estimate above and $|y|_p=1$ give
+\[
+      |\log_p x-\log_p y|_p
+        =|\log_p(x/y)|_p=|x/y-1|_p=|x-y|_p .
+\]
+In particular $|\log_p g|_p=p^{-2}$. Approximate
+$\log_p x/\log_p g\in\Zp$ by nonnegative integers $n_j$.
+By the displayed isometry $g^{n_j}\to x$. Thus a continuous
+character vanishing on $g$ vanishes on $U$. Every local unit
+has a positive power in $U$, so the character vanishes on
+all units. If it also vanishes on $p$, it is zero.
+The two proposed characters are continuous and their evaluations
+on $g,p$ form an invertible diagonal matrix. This proves existence
+and uniqueness of the coordinates. An injective linear change
+from coefficient pairs to functions preserves membership in a
+span even when the spanning vector vanishes.
+
+\subsection{A finite set of trace vectors}
+
+Return to the octic field of Section~\ref{sec:examples} and write
+$\sigma_j$ for the eight embeddings into $\Qp$, now indexed by the
+individual places. For $b\in K$ with $p^a b$ integral for some
+integer $a\ge0$, suppose $|\sigma_j b|_p\le1$ for every $j$. Then
+\[
+                      \operatorname{Tr}_{K/\Q}(b)\in\Z .
+\]
+Indeed the trace belongs to $p^{-a}\Z$, and the sum over the eight
+embeddings lies in $\Zp$. The intersection is $\Z$.
+
+Suppose $y\in K^\times$ has only $p$-power denominators, all its
+local images are units and $|\rho y|=1$ for every complex embedding
+$\rho$. For $n\ge0$ consider the vector
+\[
+    \big(\operatorname{Tr}_{K/\Q}(y^n\alpha^i)\big)_{0\le i<8}.
+\]
+Every coordinate is an integer by the preceding observation. Its
+ordinary absolute value is at most $\sum_\rho|\rho\alpha^i|$,
+independently of $n$. Two vectors therefore coincide. The trace
+pairing is nondegenerate, and the powers of $\alpha$ form a basis.
+The corresponding powers of $y$ coincide, so $y$ is a root of unity.
+
+In particular, if $u$ and $u^{-1}$ have only $p$-power denominators
+and every $\sigma_j u$ is a unit, apply this argument to
+$y=u/\bar u$. Conjugation in $K$ sends $\alpha$ to $-\alpha$.
+The four positive roots in Section~\ref{sec:examples} show that it
+acts by complex conjugation at every complex embedding. Hence the
+logarithms of $u$ agree at conjugate places.
+
+\subsection{Testing every principal relation}
+
+Use the eight scaled logarithms
+$\ell_j(x)=(p-1)\log_p(\sigma_j x)/p$ and set
+$\nu_j(x)=\ord_p(\sigma_j x)$. Let $W$ consist of all eight pairs
+$(s_j,t_j)$ of local coefficients satisfying
+\begin{equation}\label{eq:allunits}
+   \sum_j\ell_j(x)s_j=\sum_j\nu_j(x)t_j
+       \qquad(x\in\OO_K[1/p]^\times).
+\end{equation}
+It suffices to test integral $x$ dividing some $p^a$. Indeed $p$
+itself is tested. An arbitrary $p$-unit can be multiplied by $p^N$
+so that the result is integral and all eight valuations are
+nonnegative. Clearing denominators of the inverse gives the required
+divisibility. Subtract the relation for $p$ multiplied by $N$.
+
+\begin{proposition}\label{prop:principal}
+For each of the two primes in Theorem~\ref{thm:E}, $W$ is exactly
+the image of~\eqref{eq:signed} with $R$ replaced by $\widetilde R$.
+In particular it has dimension five.
+\end{proposition}
+\begin{proof}
+For an integral divisor $x$ of $p^a$, its absolute norm divides
+$p^{8a}$. The sum of the eight logarithms vanishes. This proves
+\eqref{eq:allunits} for the cyclotomic column.
+
+For the minus columns, denote the eight prime generators including
+their conjugates by $\gamma_j$, with corresponding exponents $h_j$.
+Each $h_j$ divides two. Form
+\[
+       b=\prod_j\gamma_j^{(2/h_j)\nu_j(x)},\qquad u=x^2/b .
+\]
+At every displayed place $u$ is a unit. Both $u$ and $u^{-1}$
+have only $p$-power denominators. By the trace argument its logarithms
+agree in pairs. They thus pair to zero against the opposite first
+coordinates of any minus column. For each $\gamma_j$ the left side
+of~\eqref{eq:allunits} equals $h_j t_j$ by the definition of
+$\widetilde R$. Consequently the left side for $x^2$ equals that for
+$b$, namely $2\sum_j\nu_j(x)t_j$. This gives the desired equality.
+
+These signed columns give an injection from a space of dimension
+five. Conversely the three ordinary unit tests have rank three, so
+the sums of the first coordinates in each pair are constant.
+The equations on the eight $\gamma_j$ then determine every second
+coordinate. There are at most five free parameters, proving the
+assertion.
+\end{proof}
+
+Finally \eqref{eq:cft} identifies $W$ with the space of global
+characters in the chosen local basis. Thus the verification can
+start with the full set of principal relations and recover all the
+linear data used in the two examples.

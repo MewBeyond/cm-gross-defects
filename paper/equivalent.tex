@@ -1,0 +1,234 @@
+\section{Arithmetic equivalence does not determine positive defect}
+\label{sec:equal}
+
+We prove Theorem~\ref{thm:G}. The main point is that the answer
+to the existence question can change even when the permutation
+characters on all embeddings agree. We give the fields, the
+intertwiner and two separate calculations of the local matrices.
+
+\subsection{Two quadratic extensions of the same real field}
+
+In this section take
+\begin{align*}
+ f(t)&=t^4-21t^3+150t^2-417t+388,\\
+ D(t)&=333-201t+36t^2-2t^3,\\
+ P(t)&=647-378t+61t^2-3t^3.
+\end{align*}
+Let $f(\theta)=0$ and $F=\Q(\theta)$. The signs of $f$ at
+$2,5/2,3,8,9$ alternate starting with $+$. Modulo $5$ it has
+no factor of degree one or two, checked by the $5+25$ monic trial
+divisors. Modulo $2$ the factorization is $t(t^3+t^2+1)$.
+The discriminant is $337657=59^2\cdot97$. Thus $F$ is totally
+real of degree four, with normal closure of group $S_4$. Indeed
+a subgroup containing a four-cycle and a three-cycle has order
+divisible by twelve and cannot be $A_4$.
+
+Take
+\[
+  \alpha^2=-\theta,\qquad
+  \beta=\frac{\alpha P(\theta)}{\sqrt{388}},\qquad
+  K_1=F(\alpha),\qquad K_2=F(\beta).
+\]
+Reduction using $f$ gives three identities
+\begin{align}
+  \theta P(\theta)^2&=388D(\theta),\nonumber\\
+  D(\theta)^4-63D(\theta)^3+483D(\theta)^2-702D(\theta)+97&=0,
+                                                               \label{eq:D}\\
+  10101-5421D(\theta)+858D(\theta)^2-14D(\theta)^3&=1111\theta.\nonumber
+\end{align}
+In particular $D(\theta)$ is totally positive and generates $F$.
+We have $\beta^2=-D(\theta)$. The two fields are CM and have
+the defining polynomials of Theorem~\ref{thm:G}. They are
+nonisomorphic. An isomorphism would identify their maximal real
+subfields and would be the identity on $F$, since a point
+stabilizer in $S_4$ is self-normalizing. But $97$ is not a square
+in $F$, since the point stabilizer contains an odd permutation
+and $\sqrt{97}$ generates the discriminant field. This excludes
+equality of the two quadratic extensions.
+
+Set $p=101$. Label the roots and signs in $\Qp$ by the following
+residues, with $\sqrt{388}$ reducing to $40$.
+\begin{equation}\label{eq:labels}
+\begin{array}{c|rrrr}
+ i&1&2&3&4\\ \hline
+ \theta_i &1&81&71&70\\
+ \alpha_i &10&11&38&43\\
+ \beta_i &6&71&37&37
+\end{array}
+\end{equation}
+The four distinct roots of $f$ lift uniquely. At each one the
+quadratics for $\alpha_i$ and $\beta_i$ have two distinct roots
+modulo $p$. This gives eight embeddings on each side. The last two
+entries $37$ in the table cannot be separated by the residue
+of $\beta$ alone. The $\theta$ labels distinguish the two places.
+In particular no argument assumes that the second octic polynomial
+has simple reduction at this prime.
+
+\subsection{The permutation characters}
+
+Put $\mathbf a=(\alpha_1,\ldots,\alpha_4)$ and likewise
+for $\mathbf b$, both row vectors. We claim
+\begin{equation}\label{eq:skew}
+  \mathbf a S=\mathbf b,\qquad
+  S=\begin{pmatrix}
+       0&-1&-1&1\\ 1&0&-1&-1\\ 1&1&0&1\\ -1&1&-1&0
+     \end{pmatrix},\qquad S^\top S=3I_4 .
+\end{equation}
+For each root $t=\theta_i$, write
+$s=21-t,\ a=150-ts,\ b=417-ta$. These are the elementary
+symmetric functions of the other three roots. Polynomial reduction
+gives
+\[
+                    ((D(t)-s)^2-4a)^2=64bD(t).
+\]
+For three square roots of the other three $\theta$ values the
+four squared sums with signs up to simultaneous reversal are the
+roots of $((Y-s)^2-4a)^2-64bY$, by expansion. Thus $\beta_i$
+is a signed sum of the three $\alpha_j$ with $j\ne i$. Of the
+eight sign choices just one agrees modulo $101$ at each $i$,
+namely column $i$ in~\eqref{eq:skew}. This proves the identity
+in characteristic zero and uniqueness with the specified omitted
+index.
+
+Let $g$ act on the four $\theta_i$ by $\sigma$, and on the signed
+bases by $\rho_1(g),\rho_2(g)$ as in
+Lemma~\ref{lem:transport}. Both matrices have their nonzero
+entries at $(\sigma i,i)$. Applying $g$ to the signed sums omits
+exactly $\sigma i$ in column $i$. Uniqueness gives
+\[
+             \rho_1(g)S=S\rho_2(g),\qquad
+             \rho_2(g)=\operatorname{sgn}(\sigma)\rho_1(g),
+\]
+where the second equality follows from the discriminant field
+and the definition of $\beta_i$. The two rational permutation
+modules on eight embeddings therefore agree. Sums within pairs
+give the same four-letter action and differences are intertwined
+by $S$. This proves arithmetic equivalence by the Gassmann
+criterion \cite[Proposition 2.6 and Theorem 2.10]{Su}. In
+particular the Euler factors agree also at ramified primes, since
+the isomorphism respects Frobenius on inertia invariants.
+
+The same equivalence holds over $\Z[1/3]$. Label the two
+bases of eight embeddings by $(i,x)$ with $x=\pm1$ and use the
+integer matrices
+\[
+  W_{(i,x),(j,y)}=[S_{ij}=xy],\qquad
+  V_{(i,x),(j,y)}=W_{(j,y),(i,x)}-[i=j].
+\]
+The brackets denote indicators. The signed intertwining identity
+says exactly that $W$ is invariant under the simultaneous actions
+on its rows and columns. On sums within pairs it acts by
+$\mathbf J-I_4$, where $\mathbf J$ is the all-ones matrix.
+On differences it acts by $S$. On these two spaces $V$ acts by
+$\mathbf J-3I_4$ and $S^\top$, respectively. Consequently
+\[
+              WV=VW=3I_8,\qquad \det W=-27.
+\]
+These are integer identities, valid even before inverting two.
+This isomorphism of permutation modules therefore persists
+over $\Z_\ell$ for every $\ell\ne3$, including our prime $101$.
+
+There are exactly $48$ automorphisms of the common normal closure.
+The kernel on the four real roots consists of simultaneous sign
+changes, since a diagonal sign matrix commuting with $S$ is scalar,
+and conjugation realizes the nontrivial choice. The signed
+representation is absolutely irreducible. Indeed for $i\ne j$
+lift the transposition of the other two indices. The signs at $i,j$
+are opposite by the two matrix identities, so the $(i,j)$ entry
+of any commuting operator vanishes. Transitivity forces the
+diagonal to be scalar. Complete reducibility gives the claim.
+
+Consequently Lemma~\ref{lem:transport} applies unconditionally.
+Under Log, Corollary~\ref{cor:jump} and Proposition~\ref{prop:bases}
+also apply. The two regulators have sixteen independent entries
+each over $F_{\le7}$, and together still only sixteen. Yet over
+the common regulator field the two pairs of geometric planes give
+a compositum of degree four.
+
+\subsection{Independent local calculations}
+
+For the common real field take the units with ascending coefficient
+lists in $\theta$
+\[
+         (-3,1),\quad(47,-29,3),\quad(79,-65,15,-1).
+\]
+Their norms are $1,-1,1$ and their scaled logarithms, in the order
+of~\eqref{eq:labels}, reduce to
+\[
+             \begin{pmatrix}24&3&18&56\\77&100&80&46\\49&71&97&86\end{pmatrix}.
+\]
+The first minor is $89$, so both plus ranks are three.
+For $K_1$, the generators are listed in ascending powers of $\alpha$.
+Each has $h_i=8$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r|rrrrrrrr}
+ $i$&0&1&2&3&4&5&6&7\\ \hline
+1&$-2461$&$-2336$&$-1944$&$-1688$&$-423$&$-319$&$-27$&$-18$\\
+2&$-1267$&944&$-698$&610&$-107$&117&$-5$&7\\
+3&$-663$&904&$-272$&534&$-1$&85&3&4\\
+4&327&292&332&249&107&60&9&4
+\end{tabular}
+\end{center}
+For $K_2$ the following two rows for each $i$ give $a_i,b_i$
+in $\pi_i=a_i(\theta)+b_i(\theta)\beta$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrc|rrrr}
+$i$&$h_i$&&0&1&2&3\\ \hline
+1&24&$a$&16697680&$-10659042$&2063981&$-123486$\\
+&&$b$&12553555&$-10457718$&2715525&$-205195$\\
+2&8&$a$&$-660$&527&$-126$&9\\
+&&$b$&361&$-244$&49&$-3$\\
+3&24&$a$&4818424&$-3938932$&620589&$-26036$\\
+&&$b$&2553545&$-899118$&$-260785$&39419\\
+4&24&$a$&$-29803424$&23810926&$-5241338$&343121\\
+&&$b$&42535083&$-36339126$&8925123&$-636357$
+\end{tabular}
+\end{center}
+
+For either table write the generator as $a+b y$ with $y^2=-D_0$,
+where $D_0=\theta$ or $D(\theta)$. The determinant of multiplication
+by $a^2+D_0b^2$ on $1,\theta,\theta^2,\theta^3$ is $101^{h_i}$.
+Lifting~\eqref{eq:labels} to $101^{26}$ and evaluating gives
+valuation $h_i$ at the chosen positive label $i$ and zero at the
+other seven labels. This proves the ideal identities by the norms.
+The same lifts suffice for the Fermat quotient of the unit part,
+since $h_i+2\le26$. With the factor $(p-1)/p$ as before, direct
+evaluation gives
+\[
+ \widetilde R_1\equiv
+ \begin{pmatrix}33&52&18&45\\65&64&61&11\\73&50&3&84\\41&66&43&0\end{pmatrix},
+ \qquad
+ \widetilde R_2\equiv
+ \begin{pmatrix}25&40&21&57\\85&29&6&15\\52&88&92&41\\61&46&69&55\end{pmatrix}
+                   \pmod {101}.
+\]
+Both determinants reduce to $95$. The six stack determinants
+are respectively
+\[
+           (22,98,63,90,92,60),\qquad(27,58,24,22,45,47).
+\]
+The two instances of~\eqref{eq:T} give
+\[
+        T_1\equiv\begin{pmatrix}74&18\\75&32\end{pmatrix},
+        \qquad T_2\equiv\begin{pmatrix}65&90\\47&77\end{pmatrix}
+                  \pmod {101}.
+\]
+The discriminants are $94$ and $96$ modulo $101$. The former
+is a nonsquare and the latter has roots $46,55$. Hence exactly
+two eigenlines occur on the second side and none on the first,
+by simple lifting and reduction of a putative square root.
+Corollary~\ref{cor:octic} now proves Theorem~\ref{thm:G}.
+
+The independent calculation in \code{audit/equivalent.py} lifts
+to $101^{34}$ for a second comparison. For a unit part $u$ it
+uses $(u^{(p-1)p^{n-1}}-1)/p^n$ modulo $p^n$, with $n=5$.
+This formula follows by expanding the exponential since the
+exponent times $\log_p u$ belongs to $p^n\Zp$ and $p$ is odd.
+It gives the same determinant $5244507208$ on both sides modulo
+$101^5$ and checks the intertwining before taking determinants.
+The finite comparison is independent of the exact argument in
+Lemma~\ref{lem:transport}.

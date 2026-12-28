@@ -1,0 +1,197 @@
+\section{Prescribing both nullities}\label{sec:prescribed}
+
+We now fix the wedge nullity as well as the defect. The price for
+doing this is precisely the extra term in~\eqref{eq:both}. The
+rectangular construction in Section~\ref{sec:sharp} corrects a basis
+on one side of a matrix. Here two corrections must agree on the
+common square.
+
+\begin{proposition}\label{prop:prescribed}
+Work over the algebraically closed field and the independent matrix
+of Proposition~\ref{prop:frontier}. Prescribe disjoint sets $I,Z$
+of sizes $s,z$ and integers $k\ge1$, $t\ge0$. Set
+\[
+ m=k+z,\qquad n=t+z,\qquad Q=mk+t(n-k).
+\]
+A minus direction with this support and silent set, defect $k-1$ and
+wedge nullity $n$ exists if and only if
+\begin{equation}\label{eq:prescribed}
+                 |k-t|\le z,\qquad Q\le s.
+\end{equation}
+When these conditions hold, for every $a,b\ge0$ with $a+b=s-Q$ there
+is such a direction with
+\begin{equation}\label{eq:trade}
+ \tau_F(\lambda)=Q+b,\qquad \tau_F([x])=Q-k+a,\qquad
+ \tau_F(\lambda,[x])=s+Q-k .
+\end{equation}
+\end{proposition}
+
+For necessity, each of the ranks of the two rectangles
+in~\eqref{eq:twokernels} lies between $\rk A$ and $\rk A+z$.
+Their difference in absolute value is $|k-t|$. The other condition
+follows from Proposition~\ref{prop:both}. If $t=0$ or $n=k$, then
+$n=\max(k,z)$ and $Q=mk$. Proposition~\ref{prop:frontier} applies.
+Assume henceforth that $t>0$ and $\ell=n-k>0$. Put $r=\max(k,t)$.
+The inequalities give $r\le m,n$.
+
+\subsection{Two adapted bases}
+
+We work with the full $(s+z)$ by $(s+z)$ block on $I\cup Z$, including
+the unused bottom right block. We will construct a matrix $N_0$ with
+$k$ right and $t$ left null vectors supported on $I$. Throughout
+this construction coordinates in an ordered block start at zero.
+Order $I$ in four parts
+\[
+   [m]\times[k],\quad [t]\times[\ell],\quad
+   \mathcal A,\quad\mathcal B,\qquad [j]=\{0,\ldots,j-1\},
+\]
+where the last two parts have sizes $a,b$. Define an $s$ by $k$
+matrix $U$, an $s$ by $\ell$ matrix $W$, and an $m$ by $s$ matrix $P$
+by the following table. Coordinate vectors in it have the indicated
+row or column orientation.
+\[
+\begin{array}{c|ccc}
+ c & U_{c,*} & W_{c,*} & P_{*,c}\\ \hline
+ (i,j)\ \text{in the first part}&e_j&0&e_i\\
+ (i,j)\ \text{in the second part}&e_0&e_j&e_i\\
+ \mathcal A\cup\mathcal B&e_0&0&0
+\end{array}
+\]
+The $e_i$ in the second part is defined because $t\le m$.
+Let $V$ be the first $t$ rows of $P$. In particular
+$U\mathbf1=\mathbf1$.
+
+Complete $[U\ W]$ to an invertible matrix $X$ by appending the
+coordinate columns except for the positions $(0,j)$ in the two
+rectangles. Complete $P$ to an invertible matrix $Y$ by appending
+the coordinate rows except for $(i,0)$ in the first rectangle.
+Use the given order for the appended coordinates. The selected
+minors in the two completions are respectively block triangular
+with identity diagonal blocks and the identity. The first $k$ rows
+of $X^{-1}$ thus select $(0,j)$ in the first rectangle, and the
+first $t$ columns of $Y^{-1}$ are the coordinate columns $(i,0)$
+in that rectangle.
+
+In these bases take
+\[
+  N_0=
+  \begin{pmatrix}
+   Y^{-1} E_r X^{-1}&Y^{-1}J_t\\
+   J_k^\top X^{-1}&0
+  \end{pmatrix},\qquad
+  E_r=\diag(0_r,\mathbf1_{s-r}),
+\]
+where $J_c$ is the $s$ by $z$ matrix with columns $e_c,\ldots,
+e_{c+z-1}$. Thus $N_0\widehat U=0$ and $\widehat V N_0=0$,
+where hats extend by zeros on $Z$. Extend the first $k$ rows of
+$X^{-1}$ and the first $t$ columns of $Y^{-1}$ in the same way,
+calling the results $L$ and $G$. Then $L\widehat U=1_k$ and
+$\widehat V G=1_t$.
+
+\subsection{The common diagonal}
+
+Let $D$ be a square matrix of indeterminates of order $s+z$. Put
+$T=D-\Delta(\lambda)$ with $\Delta(\lambda)$ zero off the diagonal
+indexed by $I$. Write $T_{11},T_{12},T_{21},T_{22}$ for its blocks.
+We seek matrices $H$ and $J$ of linear forms, of the same sizes and
+support as $\widehat U$ and $\widehat V$, satisfying
+\begin{equation}\label{eq:liftboth}
+       N_0H=-T\widehat U,\qquad JN_0=-\widehat V T,\qquad
+       LH=0,\qquad JG=0.
+\end{equation}
+
+For clarity set $M=YT_{11}X$, $B=T_{21}X$, $C=YT_{12}$. The first
+equation for the nonzero block $H_I$, in the coordinates
+$H'=X^{-1}H_I$, prescribes the rows of $E_rH'$ and $J_k^\top H'$
+as the first $k$ columns of $-M$ and $-B$. Set the first $k$ rows
+of $H'$ to zero. Every other row is prescribed at least once
+because $r\le m$. The compatibility conditions are exactly
+\begin{equation}\label{eq:right}
+ M_{ij}=
+ \begin{cases}0&i<r,\\ B_{i-k,j}&r\le i<m,\end{cases}
+                       \qquad i<m,\quad j<k .
+\end{equation}
+The second equation, in the coordinates $J'=J_IY^{-1}$ with its
+first $t$ columns zero, similarly prescribes the columns of $J'E_r$
+and $J'J_t$. This time the conditions are
+\begin{equation}\label{eq:left}
+ M_{ij}=
+ \begin{cases}0&j<r,\\ C_{i,j-t}&r\le j<n,\end{cases}
+                       \qquad i<t,\quad j<n .
+\end{equation}
+On their $t$ by $k$ overlap the conditions agree, both prescribing
+zero. The total number of distinct equations is $mk+t(n-k)=Q$.
+
+The coefficients in the table explain why these equations can all
+be solved by a single diagonal. On the first $t$ rows and columns
+$k,\ldots,n-1$ of $Y\diag(\lambda)X$, the matrix is
+$V\diag(\lambda)W$. This reads off the second rectangle of $\lambda$
+entry by entry. Use~\eqref{eq:left} to set these entries first.
+In the first $m$ rows and $k$ columns the matrix is
+$P\diag(\lambda)U$. Its contribution from the first rectangle is
+again the rectangle itself. The contribution from the second one is
+already known. Thus~\eqref{eq:right} determines the first rectangle.
+Neither system uses $\mathcal A,\mathcal B$. Set $\lambda_c=0$ for
+$c\in\mathcal A$, and
+\[
+                  \lambda_c=\sum_{j\in I}D_{cj}
+                        \qquad(c\in\mathcal B).
+\]
+All the unknowns in~\eqref{eq:liftboth} have now been found as
+linear forms with zero constant term.
+
+For $c\in\mathcal B$, row $c$ of the upper left block of $N_0$ is
+$e_c^\top-e_{(0,0)}^\top$, using the first rectangle for $(0,0)$.
+Indeed the extra coordinates come last in both completed bases.
+The $c$-coordinate in the domain basis subtracts the value at
+$(0,0)$, and the codomain coordinate is unchanged. By $LH=0$,
+row $c$ of $N_0H$ equals row $c$ of $H$. Equation~\eqref{eq:liftboth}
+and the choice of $\lambda_c$ imply
+\[
+                         (H\mathbf1)_c=0.
+\]
+
+\subsection{A cubic correction}
+
+Put $U'=\widehat U+H$, $V'=\widehat V+J$. Define
+\begin{equation}\label{eq:cubic}
+        \Phi(D)=(1-GV')(N_0+T)(1-U'L)+\Delta(\lambda).
+\end{equation}
+Since $LU'=1_k$ and $V'G=1_t$, subtracting $\Delta(\lambda)$ gives
+a matrix killing $U'$ on the right and $V'$ on the left. Moreover
+\[
+            (N_0+T)U'=TH,\qquad V'(N_0+T)=JT.
+\]
+Consequently the two projections in~\eqref{eq:cubic} change the
+middle matrix only in degrees two and three. The constant and
+linear terms of $\Phi$ are $N_0+D$.
+
+Apply~\eqref{eq:change} to send $\Phi$ to $R_{I\cup Z,I\cup Z}$,
+again leaving the other variables unchanged. Mark the vector
+$U'\mathbf1$. Its coordinates on $I$ have constant term one,
+and the $k$ pivots and the $b$ coordinates in $\mathcal B$ are
+identically one. Extend by zero. On every row outside $I\cup Z$
+the pairing has nonzero linear part, so the support and silent
+sets are exact. The two nullities in~\eqref{eq:twokernels} before
+adding $z$ to the second one are $k'=k+u$, $t'=t+v$ with $u,v\ge0$.
+
+Write $Q'=k'(k'+z)+t'(t'+z-k')$. The joint degree is at least
+$s+Q'-k'$ by Proposition~\ref{prop:both}, and at most
+$(s-a)+(s-k-b)=s+Q-k$ by the prescribed constants. But
+\[
+   (Q'-k')-(Q-k)
+    =u(2k+z-t-1)+v(2t+z-k)+u^2+v^2-uv .
+\]
+The two linear coefficients are at least $k-1$ and $t$ by
+\eqref{eq:prescribed}. The quadratic part is positive unless $u=v=0$.
+This proves both exact nullities. The joint degree is the sum of
+the two separate upper bounds, so both individual degrees are
+exact as well. This completes the proof of
+Proposition~\ref{prop:prescribed}.
+
+\begin{example}
+For an independent matrix of order four, $k=t=z=1$ forces $s=3$. The condition $Q=3$ forces all three slopes on this
+support to be independent, and the two projective coordinates to
+be independent of one another and of those slopes. This is a case
+where the defect is zero and the wedge nullity is two.
+\end{example}

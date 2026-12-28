@@ -1,0 +1,290 @@
+\section{Adjoining logarithms of smaller degree}\label{sec:degree}
+
+Here we allow logarithms with nonzero valuations above $p$ in the
+coefficient field. We compute precisely how much of the regulator
+they determine. We retain the split CM assumptions and Log from
+Section~\ref{sec:orbit}. Identify $N$ with its image in $\Qp$.
+For a collection $\mathcal H$ of subgroups of $G$, define
+\begin{align*}
+ F_{\rm in}&=F_*\big(\log_p u\mid u\in (N^J)^\times,\
+                                      J\in\mathcal H\big),\\
+ F_{\rm out}&=F_*\big(\log_p u\mid u\in\Qp^\times
+       \text{ algebraic over }\Q,\
+       N\cap\Q(u)\subseteq N^J\text{ for some }J\in\mathcal H\big).
+\end{align*}
+Thus $F_{\rm in}\subseteq F_{\rm out}$. No condition is imposed on
+the intersection of $N$ with a compositum of all auxiliary fields.
+In particular the upper field can use degrees as large as desired.
+
+Put $P_J=|J|^{-1}\sum_{g\in J}\rho(g)$ and, in the notation
+of~\eqref{eq:decomp}, put
+\[
+         r_\nu=\dim\sum_{J\in\mathcal H}W_\nu^J,\qquad
+         D_0=\sum_\nu n_\nu r_\nu .
+\]
+The sum of fixed spaces need not be direct. We write $F_*(R)$ for
+the field generated over $F_*$ by all entries of $R$.
+
+\begin{proposition}\label{prop:threshold}
+For every $F_{\rm in}\subseteq B\subseteq F_{\rm out}$ one has
+\begin{align}
+ \trdeg_B B(R)&=\sum_\nu n_\nu(n_\nu-r_\nu), \label{eq:logthreshold}\\
+ B\cap F_*(R)&=F_*(R P_J\mid J\in\mathcal H). \label{eq:meet}
+\end{align}
+The latter field is purely transcendental of degree $D_0$ over
+$F_*$. Moreover $B$ and $F_*(R)$ are linearly disjoint over this
+intersection.
+\end{proposition}
+
+\begin{proof}
+Each entry of $R P_J$ lies in $F_{\rm in}$. Indeed
+$h|J|(R P_J)_{ij}$ is the logarithm of the norm of $\alpha_{ij}$
+from $N$ to $N^J$, by the signed permutation rule.
+On $\mathcal A$ the rational linear map
+\[
+                   T\longmapsto (T P_J)_{J\in\mathcal H}
+\]
+has rank $D_0$. On each endomorphism block it records exactly the
+restriction to the sum of the fixed spaces. Choose $D_0$ independent
+rational coordinates among its entries and complete them to a basis
+of linear forms on $\mathcal A$, using entries of $T$. Call the two
+lists at $R$ respectively $u$ and $v$. By Lemma~\ref{lem:groupalg}
+they are jointly algebraically independent over $F_*$, and
+$F_*(R)=F_*(u,v)$.
+
+We prove that $v$ stays algebraically independent over $F_{\rm out}$.
+Choose any finite independent list of the generating logarithms
+of that field over $\Q$, including generators allowed in $F_*$.
+Consider a rational linear relation between them and $v$, and let
+$\ell$ be the corresponding combination of the second list of
+coordinate forms. After clearing denominators and including the
+common factor $h$, the product has logarithm zero. As in
+Lemma~\ref{lem:sign}, a power of the product is a power of $p$.
+Take the norm to $N$ in a common finite Galois closure $L$.
+
+For each auxiliary algebraic number $\beta$ in the product one has
+\[
+                   N_{L/N}(\beta)\in N\cap\Q(\beta).
+\]
+Indeed $\Gal(L/N)$ is normal, so every automorphism fixing $\beta$
+permutes the factors of this norm. For the generators of $F_*$
+the norm has zero valuation at every prime above $p$. Each other
+auxiliary norm is fixed by at least one $J\in\mathcal H$.
+Applying the valuations $v_g$ thus writes the function
+$g\mapsto\ell(\rho(g))$ as a constant plus a sum of functions
+on $G$, each invariant under right translation by one such $J$.
+Here the norm of an entry argument in $N$ simply raises it to
+the common power $[L:N]$.
+
+To read off the consequence, write
+$\ell(T)=\sum_\nu\operatorname{Tr}(C_\nu T_\nu)$ on the endomorphism
+blocks. Matrix coefficient orthogonality gives
+\[
+       C_\nu=\frac{n_\nu}{|G|}\sum_{g\in G}
+                  \ell(\rho(g)) W_\nu(g^{-1}).
+\]
+The constant contributes zero, since conjugation acts by $-1$.
+A right $J$-invariant function gives an operator with image in
+$W_\nu^J$, by averaging on the right. Thus any $T$ in the kernel
+of the displayed restriction map satisfies $T_\nu C_\nu=0$ for
+every $\nu$. Hence $\ell$ is in the span of the first list of
+coordinate forms. By the choice of the two lists this forces
+$\ell=0$. The remaining coefficients vanish by independence.
+Applying Log to the finite lists and clearing denominators proves the
+claimed algebraic independence. In doing so one can include any
+finite list of generators by first taking a rational basis of its
+logarithms.
+
+It follows that $B(v)$ is purely transcendental over $B$ and
+$F_*(u)\subseteq B$. The monomials in $v$ remain independent over
+$B$. Clearing common denominators in $F_*(u)[v]$ now gives linear
+disjointness over $F_*(u)$, and hence the intersection and degree
+formulas.
+\end{proof}
+
+\subsection{An exact jump}
+
+For $m\ge1$ write $F_{\le m}$ for $F_*$ enlarged by the logarithms
+of all nonzero elements of $\Qp$ of degree at most $m$ over $\Q$.
+Define
+\[
+      e_\nu=\min\{[G:J]\mid W_\nu^J\ne0\}.
+\]
+For the collection of all subgroups of index at most $m$, the sum
+of the fixed spaces is invariant under $G$. It is zero for
+$m<e_\nu$ and all of $W_\nu$ otherwise. Moreover
+$F_{\rm in}\subseteq F_{\le m}\subseteq F_{\rm out}$. Thus
+\begin{equation}\label{eq:steps}
+              \trdeg_{F_{\le m}} F_{\le m}(R)
+                         =\sum_{e_\nu>m} n_\nu^2.
+\end{equation}
+The same expression holds if we bound only the degree of
+$N\cap\Q(u)$ in the definition of the coefficient field.
+
+\begin{corollary}\label{cor:jump}
+When $V^-$ is absolutely irreducible, all $d^2$ entries of $R$ are
+algebraically independent over $F_{\le 2d-1}$. They remain so on
+adjoining the logarithms of all nonzero algebraic $u\in\Qp$ with
+$[N\cap\Q(u):\Q]<2d$. At degree $2d$ all the entries already belong
+to $F_{\le 2d}$. The conclusions of Theorem~\ref{thm:D} hold over
+either of the enlarged coefficient fields below the jump.
+\end{corollary}
+\begin{proof}
+A nonzero fixed vector for $J$ has an orbit spanning the
+irreducible space. This orbit is closed under negation because
+it includes the action of complex conjugation. It has size at
+least $2d$ by taking a basis and its negatives, so $[G:J]\ge 2d$.
+Conversely the orbit of a coordinate vector has size $2d$.
+This proves the jump. The generators $\alpha_{ij}$ themselves
+have degree at most $2d$, which proves the last containment even
+without Log. The enlarged fields are countable. The degree and
+local spectrum arguments apply since the independence of the
+matrix has just been proved over those fields.
+\end{proof}
+
+For a different application assume $d\ge3$ is odd and all sign
+changes are available. Let $J$ be the group of even sign changes.
+The two fields $N^+$ and $N^J$ generate $N$ since complex
+conjugation changes all $d$ signs and does not belong to $J$.
+Yet neither $J$ nor conjugation fixes a nonzero vector in $V^-$.
+Proposition~\ref{prop:threshold} shows that the entries of $R$
+remain independent even after adjoining \emph{both} sets of
+logarithms, of all nonzero elements of each field. Allowing
+logarithms of elements of their compositum would give all of $R$.
+The degree-eighteen field in Section~\ref{sec:higher} is an example.
+
+Even within one normal closure it matters which subfields occur.
+For example in the full signed permutation group on $d\ge3$ pairs,
+the stabilizers of $e_1,e_2,e_1+e_2$ have fixed spaces exactly
+the lines of those vectors. For the third stabilizer use the swap
+of the two indices and sign changes outside them. The three
+subfields together yield $2d$ independent parameters of $R$, the
+first two columns, leaving $d(d-2)$ independent over the resulting
+coefficient field. The third field gives the sum of these columns.
+
+\subsection{Which fields cause the first loss?}
+
+There is a finer description at the threshold. A choice of basis
+up to signed permutation gives a set of $2d$ signed basis vectors.
+Two such sets differing by an overall nonzero scalar will be
+identified. We work over $\Q$ in making this choice.
+
+\begin{proposition}\label{prop:firstfields}
+Suppose $V^-$ is absolutely irreducible. Among fields $D\subset\Qp$
+of degree $2d$, adjoining the logarithms of $D^\times$ to $F_*$
+lowers the degree of independence of $R$ precisely for the following
+fields. Take a $G$-stable set of signed basis vectors in $V^-$,
+choose one vector $v$ and put
+\[
+                     D=N^{\operatorname{Stab}_G(v)} .
+\]
+For each such field the loss is exactly $d$. These fields are CM.
+Up to isomorphism their list is indexed without repetition by the
+sets just described. For a collection of the fields inside $N$, the
+loss is $d$ times the dimension of the span of their chosen vectors.
+
+If all signs are independent, the list up to isomorphism consists
+of $K$ itself and one field for each invariant partition of the $d$
+positions into pairs. In the latter case replace the two vectors
+$e_i,e_j$ on each pair by $e_i+e_j,e_i-e_j$.
+\end{proposition}
+\begin{proof}
+A field outside $N$ has intersection of smaller degree, hence
+causes no loss by Corollary~\ref{cor:jump}. For $D=N^J$ the loss
+criterion is $(V^-)^J\ne0$ by~\eqref{eq:logthreshold}. The linear
+equations have rational coefficients. Take a rational nonzero
+solution $v$. Its orbit must have exactly $2d$ elements and
+$J$ must be its full stabilizer by the argument for the jump.
+Thus the orbit consists of a basis and its negatives. Conversely
+each such stable set is a single orbit by irreducibility. Each
+stabilizer gives a degree $2d$ field. Complex conjugation is
+central and negates the nonzero vector. Its restriction to this
+field is a nonidentity involution whose fixed field is totally
+real, and no embedding of the larger field is real.
+
+For $u\in(V^-)^J$ the rule $gv\mapsto gu$ extends linearly to
+a $G$-endomorphism, since negation is induced by conjugation.
+It is scalar by absolute irreducibility. Thus the fixed space
+is exactly the line on $v$. Conjugate stabilizers correspond
+to the same signed basis up to a common scalar. This proves
+the assertions including the loss formula by
+Proposition~\ref{prop:threshold}.
+
+Now suppose the signs are independent and $v$ uses $a$ positions.
+There are at least $d/a$ distinct translates of the support since
+they cover every position. Each gives at least $2^a$ vectors in
+the orbit. Thus $2^a\le2a$ and $a=1$ or $2$. For $a=1$ we get the
+original basis. For $a=2$ equality forces the supports to partition
+the positions. The stabilizer of a pair in the permutation group
+contains a swap of its members by transitivity. Since only four
+vectors are available there, the two coefficients must agree up
+to sign. This gives exactly the indicated signed bases. Conversely
+each indicated basis works by direct inspection.
+\end{proof}
+
+For example the degree-eighteen field below has no partner of this
+kind because $d$ is odd. In general with independent signs, the
+span dimension in the proposition can be read from a graph on the
+$d$ positions. For a coordinate vector mark its position, and for
+$e_i\pm e_j$ impose the edge relation $x_i=\mp x_j$. The dimension
+is $d$ minus the number of unmarked connected components with
+consistent signs around every cycle. Indeed each such component,
+including an unmarked isolated vertex, gives one free variable in
+the orthogonal complement. A mark or a negative cycle forces the
+whole component to be zero.
+
+\subsection{Many fields at the same prime}
+
+\begin{corollary}\label{cor:many}
+For any $d\ge1$ and prime $p$, there are infinitely many CM
+fields of degree $2d$ with the same maximal real field and with
+$p$ split completely, such that under Log the entries of all their
+minus regulators together are algebraically independent over
+$F_{\le 2d-1}$.
+\end{corollary}
+\begin{proof}
+Choose a totally real field $D$ of degree $d$ with $p$ split
+completely. For instance choose the coefficients of a monic
+rational polynomial close to monic polynomials with $d$ distinct
+roots over the reals and over $\Qp$, respectively, and Eisenstein
+at a third place. These are open conditions by simple roots and
+Hensel lifting. Weak approximation gives all three. Write $D'$
+for its normal closure.
+
+Inductively choose an odd prime $q$ different from $p$, split
+completely in $D'$, avoiding primes used in or ramifying in
+previous normal closures. Such primes exist by Chebotarev.
+Choose a totally positive element $A$ of $D$ with valuation one
+at just one place over $q$, valuation zero at the others there,
+and $-A$ a square at every place over $p$. These conditions are
+again open, including for $p=2$. In choosing $q$ we avoid all primes below the supports of the
+fractional ideals of the previously chosen elements. Adjoin $\sqrt{-A}$ to $D$.
+
+The $d$ conjugates of $-A$ in $D'$ have disjoint nonempty
+valuation supports above this $q$. Indeed a place of $D'$ above
+$q$ induces the selected place of $D$ along exactly one of the
+$d$ embeddings. In any dependence of square classes use the
+latest chosen element and its new prime. The valuations force
+all exponents for that element to be even. Thus all the conjugates
+in any finite stage have independent square classes. The Galois
+group over $D'$ allows every sign change independently by elementary
+quadratic extension theory.
+
+For a finite family repeat the proof of
+Proposition~\ref{prop:threshold} in the common normal closure with
+the direct sum of the signed representations. The generic point
+is now the tuple of matrices. In detail, the same valuation test
+on a rational linear combination gives its value on the direct
+sum of the signed matrices. The vanishing test with conjugation
+and the proof using norms therefore apply unchanged. The summands
+are irreducible by independence of the signs and transitivity.
+They are pairwise nonisomorphic, since a sign change on one acts
+trivially on all the others. Each has the same degree threshold
+$2d$ by the orbit argument. Thus every entry in the finite family
+is independent over $F_{\le 2d-1}$, as claimed.
+\end{proof}
+
+In particular one can adjoin all entries of all the other
+regulators in this sequence when applying the local degree
+spectrum to any one of them. The coefficient field is still
+countable.

@@ -1,0 +1,288 @@
+\section{Detecting the defect in finite layers}\label{sec:detection}
+
+We return to arbitrary number fields. Up to a bounded error, the
+largest possible logarithmic order of the split class group
+coinvariants in a cyclic layer is linear in the level. Its slope
+is precisely the largest Gross defect. The cyclic layers used in
+the maximum need not lie in any $\Zp$-extension. We give
+finite-level comparisons as well, retaining the contributions of
+torsion and of primes that split.
+
+\subsection{A comparison with locally cyclic extensions}
+
+Fix $K$ and $p$. All extensions in this section are unramified
+away from $p$ and infinity. Let $\mathcal A$ be the maximal
+abelian pro-$p$ quotient of $G_{K,S}$ and $\mathcal D_v$ its
+decomposition images for $v$ in $S^*=S_p(K)\cup S_\infty(K)$.
+The infinite places are included so that ordinary ideal classes
+are used also at $p=2$. Take $C$ to be the least nonnegative
+integer such that
+\[
+             p^C\mathcal A\subset \sum_{v\in S^*}\mathcal D_v .
+\]
+The quotient of $\mathcal A$ by this sum is the $p$-primary part of the class group of $K$ modulo the
+primes above $p$. Let $L$ be any nonnegative integer with
+$p^{L+1}>|S^*|$. Trivial decomposition images may be dropped
+from the count.
+
+Write $D_r=\Z/p^r\Z$. For a cyclic extension $E/K$ of degree
+$p^r$ put $B(E)=C'(E)_{\Gal(E/K)}$ as in Section~\ref{sec:finite}.
+For a finite abelian $p$-group $B$ let $a_j(B)$ be the exponent
+index of its $j$th largest elementary divisor, padded with zeros.
+Thus $a_j(B)\ge m>0$ if and only if $B$ surjects onto $D_m^j$.
+Set
+\[
+       b_j(r)=\max_{[E:K]=p^r\ {\rm cyclic}} a_j(B(E)),
+       \qquad \Delta=\max_{[x]\in\PP(V)}\delta(x).
+\]
+The maxima exist. The groups are quotients of open subgroups of
+the finitely generated $\mathcal A$, the sets of cyclic layers
+are finite, and the cyclotomic tower supplies every level. For
+$t\ge2$, let $\mathcal L_t(m)$ mean that there exists a locally
+cyclic extension with group $D_m^t$.
+
+\begin{proposition}\label{prop:comparelevels}
+For $r,m,j\ge1$ the following implications hold.
+\begin{align}
+   b_j(r)\ge m+C &\ \Longrightarrow\ \mathcal L_{j+1}(m),
+       \label{eq:upcompare}\\
+   \mathcal L_{j+1}(m)&\ \Longrightarrow\ b_j(m)\ge m-L .
+       \label{eq:downcompare}
+\end{align}
+Always $b_1(r)\le r+C$. Thus if $C=L=0$, the test
+$b_j(r)=r$ is equivalent to $\mathcal L_{j+1}(r)$ at every level.
+\end{proposition}
+\begin{proof}
+For a surjection $\chi:\mathcal A\to D_r$ with kernel $J$ put
+$N=\sum_{v\in S^*}(\mathcal D_v\cap J)$. The central extension
+argument in Lemma~\ref{lem:finite} gives $B(E)=J/N$. Every
+decomposition group in $W=\mathcal A/N$ at the indicated places
+maps injectively to $D_r$. At all other places the extension
+is unramified. Moreover $p^{r+C}\mathcal A\subset N$, giving
+the upper bound on the exponent.
+
+Choose $E$ realizing the premise of~\eqref{eq:upcompare}, so
+$m\le r$. In $W$ lift $1\in D_r$ to $u$. The element $p^r u$
+of $B(E)$ is killed by $p^C$. Take a surjection $B(E)\to D_{m+C}^j$
+and reduce it to $D_m^j$. It kills $p^r u$, so extends to $W$
+by sending $u$ to zero. Adjoin $\chi\bmod p^m$ to get a
+surjection from $W$ onto $D_m^{j+1}$. The decomposition images
+remain cyclic.
+
+For the reverse implication we can assume $m>L$. Let
+$G=D_m^{j+1}$ be the given Galois group. Every nonzero local
+image at $v\in S^*$ has a generator $p^{f_v}u_v$ with $u_v$
+primitive. Choose a uniform linear functional on $G$. The
+probability that its value on a fixed $u_v$ is zero modulo
+$p^{L+1}$ is $p^{-L-1}$. Thus some functional avoids all these
+conditions. Removing any common power of $p$ from lifts of
+its coefficients gives a primitive one, without increasing
+any of the valuations. If there are no conditions, simply
+choose a projection. Its kernel $H\simeq D_m^j$ meets every
+local image at $S^*$ in a subgroup killed by $p^L$. The cyclic
+subextension cut out by the functional has $B(E)$ surjecting
+onto $H$ modulo the sum of these intersections, by the same
+formula $J/N$. The latter quotient surjects onto $D_{m-L}^j$
+since $H[p^L]=p^{m-L}H$.
+\end{proof}
+
+\subsection{Growth, stabilization and compatibility}
+
+\begin{proposition}\label{prop:growthlevels}
+The sequence $b_j(r)-r$ is nonincreasing. For $1\le j\le\Delta$
+it is eventually an integer constant. For each such $j$ one can
+choose a single $\Zp$-extension whose layers attain $b_j(r)$
+for all sufficiently large $r$. For $j>\Delta$ the numbers
+$b_j(r)$ are bounded. In particular,
+\begin{equation}\label{eq:ordergrowth}
+     \max_{[E:K]=p^r\ {\rm cyclic}}\log_p |B(E)|=r\Delta+O_{K,p}(1).
+\end{equation}
+The same slope is obtained using only layers of a single
+well-chosen tower.
+\end{proposition}
+\begin{proof}
+First, $\mathcal L_t(m)$ holds at arbitrarily large levels if
+and only if $t\le\Delta+1$. In one direction take compatible
+quotients of a locally cyclic tower from
+Proposition~\ref{prop:thin_norm}. In the other, reduction gives
+a finitely branching tree of surjections from $\mathcal A$ onto
+$D_m^t$ with cyclic local images. Arbitrarily deep vertices give
+an infinite path. The resulting map onto $\Zp^t$ is surjective
+by compactness. Its local images have rank at most one since
+all their reductions are cyclic. Apply the same proposition.
+Together with Proposition~\ref{prop:comparelevels} this proves
+boundedness for $j>\Delta$ and $r-L\le b_j(r)\le r+C$ for
+$j\le\Delta$.
+
+For monotonicity take $r\ge2$ and write a cyclic character as a map to
+$\Qp/\Zp$ of order $p^r$. Define a finite group
+\[
+ U(\chi)=\{f\in\Hom_{\rm cont}(\mathcal A,\Qp/\Zp):
+       f|_{\mathcal D_v}\in\langle\chi|_{\mathcal D_v}\rangle
+                         \text{ for all }v\in S^*\}.
+\]
+This is the dual of $W$ in the preceding proof, and
+$U(\chi)/\langle\chi\rangle=B(E)^\vee$. Multiplication by $p$
+maps $U(\chi)$ to $U(p\chi)$. On the indicated quotients its
+kernel is killed by $p$, since $pf\in\langle p\chi\rangle$
+implies $pf\in\langle\chi\rangle$. Thus $pB(E)^\vee$ is a
+quotient of a subgroup of $B(E')^\vee$, where $E'$ is the
+preceding layer. Elementary divisors cannot increase under
+subquotients, by duality and the surjection test for $a_j$.
+Hence
+\[
+               a_j(B(E'))\ge a_j(B(E))-1 .
+\]
+This proves monotonicity and therefore eventual constancy for
+$j\le\Delta$. From the level of constancy onwards the parent of
+each maximizing layer is again maximizing. The finite branching
+argument now gives a single tower. No simultaneous maximization is needed.
+
+Finally the number of elementary divisors of $B(E)$ is bounded
+by the number of generators of $\mathcal A$. This follows by
+writing $\mathcal A$ as a quotient of a finite free module
+over $\Zp$ and taking the inverse image of $J$. The upper bound
+in~\eqref{eq:ordergrowth} follows. For $\Delta>0$ take a tower
+attaining the maximum for $j=\Delta$. All its first $\Delta$
+exponent indices are at least $r-L$. If $\Delta=0$ any tower
+works.
+\end{proof}
+
+\subsection{The intercepts on a single tower}
+
+Fix a primitive $\xi:\mathcal A\to\Zp$ and let $E_r$ denote
+its layer of degree $p^r$. Write
+\[
+ \begin{split}
+    J_\xi&=\ker\xi,\qquad
+    N_\infty=\sum_{v\in S^*}(\mathcal D_v\cap J_\xi),\\
+    A_\xi&=J_\xi/N_\infty=X'(K_\xi)_{\Gamma_\xi},\qquad
+    F_\xi=(A_\xi)_{\rm tors},\qquad \Lambda_0=A_\xi/F_\xi .
+ \end{split}
+\]
+Use the central extension argument in Section~\ref{sec:problem}.
+Write $\Lambda=(\mathcal A/N_\infty)/F_\xi$, so
+$\Lambda_0=\ker(\xi:\Lambda\to\Zp)$. For each $v$ with
+$\xi(\mathcal D_v)=p^{e_v}\Zp\ne0$ choose
+$d_v\in\mathcal D_v$ with value $p^{e_v}$, and let $\bar d_v$
+be its image in $\Lambda$. Form the lattices
+\[
+   P=\sum_v\Zp p^{-e_v}\bar d_v\subset\Lambda\otimes\Qp,\qquad
+   P_0=P\cap(\Lambda_0\otimes\Qp).
+\]
+Use only the indicated nonzero images. There is at least one.
+The choice of lift makes no difference. If $e=\max_v e_v$,
+then
+\[
+                  p^C\Lambda\subset P\subset p^{-e}\Lambda ,
+                   \qquad \xi(P)=\Zp .
+\]
+Indeed each decomposition image in $\Lambda$ is generated by
+$\bar d_v$ or zero. Write $p^{s_1},\ldots,p^{s_\delta}$ for
+the relative elementary divisors of $P_0$ in $\Lambda_0$, in
+decreasing order of exponents, where $\delta=\delta(\xi)$.
+Thus $-e\le s_i\le C$.
+
+\begin{proposition}\label{prop:intercepts}
+If $p^\nu F_\xi=0$ and $r\ge\max(1,e+\nu)$ then
+\begin{equation}\label{eq:intercepts}
+                 B(E_r)\simeq F_\xi\oplus
+                           \bigoplus_{i=1}^{\delta}D_{r+s_i}
+\end{equation}
+with $D_0=0$. For $1\le j\le\Delta$, the eventual value of
+$b_j(r)-r$ is the largest $s_j$ over the towers with
+$\delta\ge j$.
+\end{proposition}
+\begin{proof}
+Split $\mathcal A/N_\infty$ as $F_\xi\oplus\Lambda$. The
+image modulo $N_\infty$ of the sum of the local kernels at
+level $r$ is generated by the images of $p^{r-e_v}d_v$.
+The indicated multiples kill every torsion component in the
+chosen splitting. Thus the image is exactly $0\oplus p^rP$.
+The numerator of the coinvariants modulo $N_\infty$ is
+$F_\xi\oplus\xi^{-1}(p^r\Zp)$ in the same coordinates.
+Since $\xi(P)=\Zp$, the free-coordinate quotient is
+$\Lambda_0/p^rP_0$. This proves~\eqref{eq:intercepts}.
+For the last assertion use the single maximizing tower of
+Proposition~\ref{prop:growthlevels}. It must have $\delta\ge j$
+by~\eqref{eq:intercepts}. On each fixed tower the finite
+torsion factors eventually come after all the growing ones.
+\end{proof}
+
+More generally fix nonnegative integral weights $w_1,\ldots,w_\Delta$,
+not all zero. The eventual value of
+\[
+           \max_E\sum_{i=1}^{\Delta} w_i\bigl(a_i(B(E))-r\bigr)
+\]
+is the maximum of $\sum_{i:w_i>0}w_i s_i$ over towers of defect
+at least the last index of positive weight. Indeed the same
+monotonicity and finite branching proof works for this weighted
+sum, using the tower for $j=\Delta$ for a common lower bound.
+This does not require a single tower to optimize all the weights.
+
+\subsection{The norm obstruction when the tower can vary}
+
+There is a parallel statement for the order of the obstruction
+in~\eqref{eq:tate}. Fix $2\le t\le\dim V$, and write
+$c=\binom{t}{2}$. For a surjection $q\colon\mathcal A\to\Zp^t$ let
+$l(q)$ be the rank of the submodule generated by all wedges of
+two elements of the same local image $q(\mathcal D_v)$,
+$v\in S^*$. Let $l_t$ be the least such rank.
+
+\begin{proposition}\label{prop:normgrowth}
+For extensions $E/K$ with group $D_r^t$ and all sufficiently
+large $r$ one has, for an integer $\beta_t\ge0$,
+\[
+        \max_E\log_p|\mathfrak K(E/K)|=(c-l_t)r+\beta_t .
+\]
+One fixed $\Zp^t$-extension attains these maxima.
+The slope equals $c$ precisely for $t\le\Delta+1$. In that case
+the maximum is $cr$ at every level.
+More precisely if an extension at level $r$ has order of
+obstruction at least $p^{cr-f}$ with $0\le f<r$ integral, then
+$\mathcal L_t(\lceil(r-f)/2\rceil)$ holds.
+\end{proposition}
+\begin{proof}
+Each $q$ gives~\eqref{eq:smith_norm} along its own tower. This
+proves the lower bound. If $l_t=0$, Proposition~\ref{prop:thin_norm}
+also proves the assertion about full order. For the general upper bound choose generators
+of the local images $\mathcal D_v$ in $\mathcal A$ and use the
+matrix of wedges of images from each place. For $l(q)=l_t$
+let $d(q)$ be the minimum valuation of its minors of order $l_t$,
+with $d(q)=0$ for $l_t=0$. This minimum is locally constant on
+the compact set of rank minimizers. Indeed the space of surjections
+is compact, being cut out by closed relations and surjectivity
+modulo $p$, and a rank bound from above is closed. Put
+$\beta_t=\max_{l(q)=l_t} d(q)$. A tower attaining $\beta_t$
+gives the stated value at large levels by~\eqref{eq:smith_norm}.
+
+If a sequence of better finite quotients existed at levels tending
+to infinity, take a subsequence constant modulo each fixed power
+of $p$ successively on generators of $\mathcal A$. It limits to
+a surjection $q$ onto $\Zp^t$. A nonzero minor of order $l_t+1$
+in the limit would give wedge images of order at least
+$p^{(l_t+1)r-O(1)}$ by Smith reduction, contradicting~\eqref{eq:tate}.
+Thus $l(q)=l_t$. The minimum valuation for minors of order $l_t$
+then equals $d(q)$ throughout the tail of the subsequence.
+The first $l_t$ Smith factors alone give wedge images of order
+at least $p^{l_t r-\beta_t}$, another contradiction.
+
+For the last assertion the wedge image has order at most $p^f$.
+Thus each of its elements is divisible by $p^{r-f}$ in
+$D_r^c$. If $a\le b$ are the least two Smith exponents of a
+local image, padding by $r$, then $a+b\ge r-f$. Consequently
+$b\ge\lceil(r-f)/2\rceil$. Reducing to this level gives cyclic
+local images. This also shows why at a single finite level full
+obstruction order need not certify local cyclicity at that same
+level.
+\end{proof}
+
+The loss of a factor two in the last local test is unavoidable
+for abstract subgroups of $D_r^2$: at even $r$ the subgroup
+$p^{r/2}D_r^2$ has zero exterior image but remains noncyclic
+upon reduction to level $r/2+1$. In the opposite direction the
+finite tests in Proposition~\ref{prop:comparelevels} yield
+certificates of upper bounds for $\Delta$. For instance a
+single failure of $\mathcal L_{j+1}(m)$ rules out defect at
+least $j$ at every direction and bounds every $a_j(B(E))$
+by $m+C-1$.

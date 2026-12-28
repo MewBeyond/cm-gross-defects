@@ -1,0 +1,355 @@
+Local incidence tests 50002 strict wedge gaps 17764
+Support tests 8692 strict dropped-row gaps 121 mixed 12569
+Four-place directions 100980 split, nonsplit, repeated, scalar charts 336 218 144 8
+Higher incidences 4624 of dimension at least three 459 strict wedge overestimates 299
+Jacobi 29 233 generators 2 3 root 37 R [145, 110, 208, 14, 135, 162, 64, 199, 181, 217, 64, 128, 24, 108]
+Jacobi 79 1423 generators 3 3 root 201 R [1171, 323, 917, 1168, 835, 314, 283, 842, 1381, 456, 937, 1257, 460]
+Frobenius cycles [((1, 1, 1, 1, 1), 4, 1), ((1, 1, 1, 2), 16, 11), ((1, 1, 3), 41, 23), ((1, 2, 2), 38, 16), ((1, 4), 58, 35), ((2, 3), 41, 22), ((5,), 36, 24)]
+Descent holds on 157 of 234 discs and fails at 598 of 1716 isolated points
+Jacobi 29 233 generators 2 3 root 37 R [145, 110, 208, 14, 135, 162, 64, 199, 181, 217, 64, 128, 24, 108]
+Discriminant 1016 test 83 33
+Discriminant 1000 test 61 81
+common simple branch polynomial 168 [176, 105, 158, 52, 157] [9, 181, 168, 86, 1]
+Frobenius on the three simple points [(11, (1, 2)), (13, (3,)), (27, (1, 2)), (117, (1, 1, 1))]
+q, p, Norm, det V, det R 53 2526299 940327 7942144 2495784
+first row [2119983, 2230758, 1218469, 887448, 386658, 1971695, 1930668, 859140, 1214169, 535902, 783383, 495689, 1166214]
+half-degree 13 directions 1716 hits 1048 flags 1661
+types [16, 152, 245, 217, 418, 299, 369]
+q, p, Norm, det V, det R 29 1282033 5935837 106496 857725
+first row [373537, 477802, 924812, 853251, 688180, 1128923, 335590, 822912, 53123, 285403, 350078, 407120, 79887, 677211]
+half-degree 14 directions 24024 hits 15226 flags 24185
+types [212, 2104, 3903, 3016, 5991, 3943, 4855]
+Discriminant 1016 test 811838 646126
+Discriminant 1000 test 370846 830944
+common simple branch polynomial 168 [426946, 817462, 1020893, 1013664, 353264] [119651, 156683, 136166, 1060130, 1]
+Simple sheets [(3,), (1, 2), (1, 2), (1, 2), (1, 2), (3,)]
+ordinary fibres [10866, 106700, 213201, 160280, 320567, 213571, 256847] switched {276720: 2, 852412: 3, 1157820: 5}
+parameter digest 1d36bf4f3d82c61b1f71c014e458424193ce36a1e5c45e615da346e8ee8c9d2a
+simple rational sheet 811615
+rational points 1281682
+q, p, Norm, det V, det R 53 2526299 940327 7942144 2495784
+first row [2119983, 2230758, 1218469, 887448, 386658, 1971695, 1930668, 859140, 1214169, 535902, 783383, 495689, 1166214]
+checked rational directions [(353, 367), (617, 651)]
+geometric directions and flags 264121 533390
+least vanishing residue degree, maximum difference 1280 67497
+Upper bound for the class number 349
+0 636043 0 0 379771 81356 303059 318610 55175 508688 517500 476162 36617 542581 255473
+p, number of rulings, positive directions modulo p 636043 636825 405045536185
+17 46751 17 0 26076 2411 30073 30084 10537 28333 15147 4479 18517 25194 11397
+p, number of rulings, positive directions modulo p 46751 46520 2174670450
+27 72623 27 0 61352 18627 43514 35444 64475 6180 64180 32173 16289 39803 29592
+p, number of rulings, positive directions modulo p 72623 72500 5264877510
+31 340957 31 0 314003 231541 313587 80321 334162 266052 93109 235001 244667 322761 49401
+p, number of rulings, positive directions modulo p 340957 341320 116374077970
+32 10263133 0 1 6189280 7368381 323150 7636052 6944684 1459485 3188192 921387 1212823 7576101 5502139
+52 63559 20 1 47104 37876 48664 39506 4588 13578 12324 16982 49202 22022 4574
+p, number of rulings, positive directions modulo p 63559 63540 4038284710
+191 64439 31 5 54343 32187 52336 55197 31762 18577 59217 56836 30802 23066 29921
+p, number of rulings, positive directions modulo p 64439 64286 4142268420
+247 19031 23 7 16758 6383 5045 7223 14340 17541 15812 11436 4913 9211 13144
+p, number of rulings, positive directions modulo p 19031 19104 363491818
+279 2663 23 8 2216 1846 256 310 1131 2623 240 1254 2104 1191 1902
+p, number of rulings, positive directions modulo p 2663 2678 7120812
+344 71941 24 10 26820 1953 40160 6554 9089 61955 71643 55727 67368 12581 56894
+p, number of rulings, positive directions modulo p 71941 72159 5190901993
+451 37907 3 14 5522 5815 37305 298 37784 4979 12807 3780 7254 35666 17707
+p, number of rulings, positive directions modulo p 37907 38087 1443611571
+458 36389 10 14 395 2870 3487 14810 6629 17698 13200 28782 23519 19399 23074
+p, number of rulings, positive directions modulo p 36389 36392 1324122930
+482 43517 2 15 29348 6431 6206 12675 35193 32194 5215 27595 33527 31940 16190
+p, number of rulings, positive directions modulo p 43517 43564 1895600342
+486 67189 6 15 20523 19464 19398 48941 48944 58956 56067 6132 43217 55472 26520
+p, number of rulings, positive directions modulo p 67189 66788 4487151790
+533 10847 21 16 6183 3562 9003 4958 4381 54 9040 7069 9870 1468 1038
+p, number of rulings, positive directions modulo p 10847 10834 117473072
+583 29723 7 18 24625 22506 1904 19196 26849 27587 22444 15985 10238 5457 17486
+p, number of rulings, positive directions modulo p 29723 29968 890619002
+608 617 0 19 397 439 492 556 182 254 434 305 435 378 568
+p, number of rulings, positive directions modulo p 617 573 351259
+676 63691 4 21 22676 59370 63493 44263 59371 5229 51958 10501 1163 7340 53626
+p, number of rulings, positive directions modulo p 63691 63673 4055142361
+763 64483 27 23 15614 49433 587 22198 43275 28963 47257 20485 228 7155 20291
+p, number of rulings, positive directions modulo p 64483 64894 4184300236
+857 2707 25 26 1326 1427 1517 1065 1885 1677 1207 2401 2042 762 1906
+p, number of rulings, positive directions modulo p 2707 2766 7476508
+925 79861 29 28 54875 10385 19114 61819 48380 64014 47206 74773 7838 70360 10871
+p, number of rulings, positive directions modulo p 79861 79530 6351027220
+965 31769 5 30 19125 4312 8827 302 3924 15339 18014 8070 7562 23016 7617
+p, number of rulings, positive directions modulo p 31769 31740 1008221110
+992 5954873 0 31 1996556 4174497 2971518 3059455 3707962 5482394 5171879 342610 3902809 2667930 1684819
+p, number of rulings, positive directions modulo p 5954873 5958325 35481044834435
+1023 6118003 31 31 1473009 3040653 295388 1959322 1315856 1183884 3503709 4857262 4311672 798215 980921
+p, number of rulings, positive directions modulo p 6118003 6117176 37424876650834
+All ordered pairs of subsets 1024 smooth plane cubics 5120
+Known and unknown flag dimensions 50000
+Two simultaneous local spans 38
+Rational mass comparisons 728
+Projective space over F17 88741 18 [244, 70, 10] 26 4
+Smith elimination on lifts 3888 [654, 989, 997, 566, 135, 203, 344]
+Symbolic identities for three costs, reservation, threshold and discriminant passed
+Rectangular reconstructions 220
+Signed single-entry isolations 506
+Constructed spaces 204 including all thresholds through 49
+Rectangular designs 200 matrix units 5070 dense evaluations 400
+Even sign character pairings 120 including the failure in degree two
+Two-block reconstructions 6556 distinct strict refinements 12
+Two nullities, feasible triples through dimension 180 98913
+Prescribed right and left kernels 320 coordinate perturbations 2143 cubic interpolation checks 426
+Rational elimination shapes 54 marked completions 107 pivot recoveries 542 Cauchy minors 462
+Analytic charts 13 coordinate derivatives 1023 degree triples and first lifts 128
+Diagonal projection degrees through corank 8 first five [1, 2, 42, 24024, 701149020]
+Square-order vanishing patterns 748
+Exponential presentations: shapes, paired spectra 226 565709
+Linear models and supplied-output rank checks 1568 21168
+Power reductions and local exponential/logarithm round trips 468
+Actual-entry lists, using extra rows or columns, ring reconstructions 1800 1273 5400
+Entry words, sublists, output subsets 1456 37324 224694
+Signed cubic group, unordered pairs 4753
+Subgroup counts for six signed actions [2, 10, 98, 16, 4, 6]
+Rank-one witnesses with zeros allowed in the direction 124
+Nonzero Fourier minors at prime orders 2, 3, 5 and 7 [5, 19, 251, 3431]
+Signed cycles, sparse parameters, output zeros, directions with zeros 2080 926 910 1040
+Matrices, tuples tested, total weight, repeated kernels, noncommuting 85 37235 442 45 20
+Two modes, maximal minor gcds, simple common roots 14802 2127
+Direction and plane pairs, linear factors 3249 24
+Five consecutive coordinates, 5 specializations, 10 smooth cubics
+Jacobi 163 8803 generators 2 2 root 4884 R [8557, 2932, 5361, 1788, 7071, 4920, 4718, 5614, 1720, 344, 338, 8124, 1352, 4898, 1520, 5168, 5132, 2801, 7030, 4044, 5101, 1382, 3358, 609, 5782, 579, 6635, 7043, 8644, 5489, 2072, 2586, 2067, 8706, 6908, 5640, 2605, 7291, 6841, 258, 8666, 4596, 1279, 1704, 7412, 8711, 2891, 4557, 7284, 764, 634, 2963, 685, 2892, 520, 4151, 5205, 7942, 5222, 6651, 6450, 3689, 2430, 3079, 4709, 7666, 6121, 7926, 7355, 7297, 8274, 323, 1234, 1102, 7101, 2306, 1053, 7859, 7655, 298, 1707]
+Degree 162, order-27 root, silent point, split indices 2726 4993 [1, 9, 11, 13, 14, 16, 18, 21, 24]
+Eighteen positive directions, residue parameters [268, 453, 1424, 1427, 1888, 2297, 2481, 2837, 3037, 3427, 4038, 4615, 5664, 6055, 6097, 6691, 6755, 6881]
+Strict multiplicities 689 [((2, 2, 1), 77), ((2, 2, 2), 44), ((3, 2, 1), 74), ((3, 2, 2), 49), ((3, 3, 1), 75), ((3, 3, 2), 63), ((3, 3, 3), 51), ((4, 4, 1), 76), ((4, 4, 2), 60), ((4, 4, 3), 67), ((4, 4, 4), 53)]
+Zero coset sums in the regular action [((1, 1), 93), ((2, 1), 11172), ((2, 2), 360), ((3, 1), 471088), ((3, 2), 5472), ((3, 3), 96)]
+Translation orbits and second order checks 3633 [((1, 1), 5), ((2, 1), 114), ((2, 2), 12), ((3, 1), 3434), ((3, 2), 64), ((3, 3), 4)]
+Fields: 81 hook and determinant comparisons, 32 fold tests
+Six by six: 165 independent quadratic classes, last prime 2203
+Small shapes 11593 indices at square, before threshold and at threshold [(2, 2, 2, 5, 1), (3, 42, 6, 13, 1), (4, 24024, 2, 29, 1), (5, 701149020, 2, 61, 1)]
+Odd witnesses through 32 rows and 63 extra constraints 2048
+All partitions through 28 18459 compression checks 92295
+Full index by corners 11385 square witnesses through 5
+Beta witnesses 3202 threshold comparisons 1694915
+Flag pushforwards 6560
+Square minus one box 58 degrees and 32 odd witnesses
+Order nine, Lean literals and both padded inverses agree
+Order nine, radius 1/20000, minimum scaled margin 559852
+Order nine, positive integer form, diagonal margins 122 167
+Increasing triples 84 linear multipliers 63, Pluecker terms 189, squares 42
+Order nine, scaled center residual, inverse bound and inverse error 19169601346790328357118594 2909863487749344735906522916 240384554181438018373721153062
+Conjugate boxes 42 minimum scaled first-coordinate separation 106584824848752617543411
+Order nine, integer rank-seven witness, pivots -3 and 4
+Trace minors [21, 950, 22021, 644746, 11077285, 257514296, 5786643363, 85811686944, 628391832517]
+Primes congruent to plus or minus one modulo 19 4449 split [237689, 260983, 319541, 354047, 443347, 468463, 479599]
+237689 plus minor and minus determinant 41057 225642
+237689 degrees [1, 1, 3, 7, 10, 10, 10] all 42 simple, both sets of 84 minors invertible
+260983 plus minor and minus determinant 220611 16592
+260983 degrees [5, 11, 26] all 42 simple, both sets of 84 minors invertible
+319541 plus minor and minus determinant 281189 215800
+319541 degrees [1, 3, 15, 23] all 42 simple, both sets of 84 minors invertible
+354047 plus minor and minus determinant 100093 9943
+354047 degrees [1, 2, 3, 5, 13, 18] all 42 simple, both sets of 84 minors invertible
+443347 plus minor and minus determinant 197754 318374
+443347 degrees [1, 4, 6, 11, 20] all 42 simple, both sets of 84 minors invertible
+468463 plus minor and minus determinant 210016 119604
+468463 degrees [1, 8, 9, 10, 14] all 42 simple, both sets of 84 minors invertible
+479599 plus minor and minus determinant 260295 291454
+479599 degrees [1, 1, 1, 2, 2, 2, 7, 9, 17] all 42 simple, both sets of 84 minors invertible
+Three frame blocks, determinant 156050
+Both frame equations modulo p squared 294 digit sum 493490126
+Real norms 19, 37, 113 and upper class bound 123768
+Two full factors at level one 112988318474 0 102103894381 125346445861 196553015661 219453834693 690034092111
+Joint extension counts 1176 comparisons with the octic formula 105
+Column pairs by literal spans 814099 bounded rectangular kernels 26955
+Six-digit local comparisons at 9 rational planes 2786 depth boundaries 1656 factor types 21
+Invariant chain and square 237689 72745 165197 18261 195383 2356 5 81426
+Invariant chain and square 260983 50975 165342 243175 17543 26532 0 50975
+Invariant chain and square 319541 230747 268694 101892 197226 10103 0 230747
+Invariant chain and square 354047 332819 292199 107799 202553 225070 0 332819
+Invariant chain and square 443347 35051 307936 88595 259857 100570 2 263368
+Invariant chain and square 468463 3591 70573 229418 4003 121250 0 3591
+Invariant chain and square 479599 239492 62858 130458 84665 2886 1 372592
+Block sets 1764 squarefree fibres 35 substitution tests 112
+Residue systems 27 tuples 145584 regular planes 158 singular base points excluded 44 base points 138
+Integral Jacobians 288 positive minor valuation 218 marked groups 2238 large 1726
+Extra digit weights 85 offsets 27925 distinct thresholds 10
+Four positions 237689 61 first (1, 2, 3, 4)
+Four positions 260983 56 first (1, 2, 3, 5)
+Four positions 319541 67 first (1, 2, 3, 5)
+Four positions 354047 67 first (1, 2, 3, 4)
+Four positions 443347 62 first (1, 2, 3, 5)
+Four positions 468463 68 first (1, 2, 3, 4)
+Four positions 479599 65 first (1, 2, 3, 5)
+Principal tests 882 rational lines 892 geometric lines 1764 deleted marks 15876
+Small-index cases 81994 cubic interpolation points 343
+All ordered degree bounds 38 states 358 transitions
+Alternating subgroups 59 normal sections 153 subgroups on two factors 8381 minimum indices [1, 5, 25]
+Ordered batch tests 8666 quintic budgets [1048, 15226, 811615]
+Marked conormals 15 entry derivatives, silent sets 13353 17732
+Monic trial divisors modulo three 120 fourth Frobenius is negation on roots
+Primes tested for complete splitting 256 survivors [509, 1619]
+p=509  unit minor=153  det(R)=506  discriminant=212  roots=[]  transversals=0
+  R=[[298, 456, 412, 64], [323, 171, 213, 360], [157, 454, 17, 149], [271, 332, 158, 145]]  T=[[437, 488], [101, 505]]
+p=1619  unit minor=1289  det(R)=901  discriminant=514  roots=[335, 1284]  transversals=2
+  R=[[514, 59, 116, 586], [141, 1113, 658, 1547], [506, 616, 317, 421], [1386, 491, 1469, 365]]  T=[[1492, 319], [707, 242]]
+  w=335  slope=1006  eigenvalue=225  t=1 residues=[152, 67, 2, 1430]
+  w=1284  slope=1548  eigenvalue=1509  t=1 residues=[105, 493, 2, 1258]
+  Scaled slopes and normalized planes [[335, [1123, 1269, 1006, 1168], [[1161, 145], [426, 1278]]], [1284, [1446, 916, 1548, 77], [[478, 1353], [885, 1282]]]]
+Partner 509 plus 107 minus 506
+Minors [228, 442, 93, 249, 167, 160] T [[234, 107], [106, 153]] disc 11
+R [[389, 170, 109, 180], [240, 173, 452, 240], [443, 211, 15, 232], [482, 189, 444, 54]]
+U [[66, 69, 127, 247], [176, 145, 364, 333], [352, 478, 188, 0]]
+detT 28 detI 151
+Square roots [198, 311] cross determinants []
+Partner 1619 plus 332 minus 901
+Minors [523, 1053, 1004, 719, 1257, 1443] T [[1178, 4], [599, 1489]] disc 1070
+R [[104, 551, 644, 130], [469, 1523, 58, 1019], [690, 1202, 1286, 500], [432, 307, 1071, 1015]]
+U [[997, 611, 614, 1016], [712, 907, 909, 710], [433, 628, 1188, 989]]
+detT 1507 detI 460
+Square roots [381, 1238] cross determinants [462, 1284, 823, 1387]
+Quartic discriminant 337657 labelled roots [1, 81, 71, 70] [10, 11, 38, 43] [6, 71, 37, 37]
+Integral intertwiner determinant -27
+Signed permutations and permutation character comparisons 48
+Common plus minor and minus determinant modulo 101 89 95
+R [[33, 52, 18, 45], [65, 64, 61, 11], [73, 50, 3, 84], [41, 66, 43, 0]] normal form [[74, 18], [75, 32]] discriminant 94 square roots []
+R [[25, 40, 21, 57], [85, 29, 6, 15], [52, 88, 92, 41], [61, 46, 69, 55]] normal form [[65, 90], [47, 77]] discriminant 96 square roots [46, 55]
+Common plus minor and minus determinant modulo 10510100501 9215401285 5244507208
+Real field: Minkowski bound < 55, 11 linear factors checked
+Three finite ramified primes, noncube at 31 with tenth power 25
+Euler corrections through 997, linear symbols (0,1,-1) [1, 82, 81]
+Upper enclosure in (1.890, 1.891), relative class number < 1086
+Mellin weights: 6545 nonzero coefficients, sum of absolute values 10217
+Residue sum in (768.000006, 768.000007), contour bounds 3 and 1/10^7
+Both class numbers 96, different 3-parts after quotienting by primes over 101
+Field 1 order at first prime 8 order after removing 101-classes 6
+Field 2 order at first prime 24 order after removing 101-classes 2
+Prime 419: four ideal identities, one orbit of 24 vectors of weight two
+Cubic survival at both, first only, neither for 3888 elements 148/243 23/243 8/27
+Small model: all 488125 directions, 7500 direct lifts, coinvariant counts [485465, 2640, 20]
+Local presentations at 101: 204 residue points and 5380 layer tests through precision 10510100501
+Orders at least 101, 101^2 in layer two [20395919396, 19796]
+Probability of nonzero tower module in split model at 5 12/2201
+Probability of nonzero tower module in split model at 101 2019396/1082855654515
+Eight boundary disks and growth laws through precision 10828567056280801 tests 2200
+Norm kernels at 101 through exponent 8: 4664 presentations, 18 combinations of field, ranks and weak approximation
+Degree counts by five Euler factors and all abelian types: 984 double counts through degree exponent 15
+Unequal exponents, gap one, per plane at 5 (750, 270)
+Unequal exponents, gap one, per plane at 101 (105090702, 100969902)
+Weak approximation and local cyclicity: 312 incidence identities
+Split model, exponents 2 1 per plane: 750 weak, 270 locally cyclic
+Split model, exponents 3 2 per plane: 750 weak, 270 locally cyclic
+Split model, exponents 3 1 per plane: 468750 weak, 166350 locally cyclic
+All planes at 101 (total, minimal, both singular): [(105111206, 105101004, 10202), (105111206, 103020000, 10404)]
+All planes over Z/25 in each pencil type: 503750 and 503750 in 3 and 9 classes
+Ordinary cyclic commutator quotients: 488125 small-model lifts and 7344 at 101 including zero inertia
+Class-three layers and augmentation through exponent 6: 802 pairs of 10- and 50-column Smith computations
+Equivariant class-three group models: 12 with 8 local pairs each and nonzero third layer
+Inertia wedges: 16 surjections, mixed exponents checked: 192
+Inertia profiles: 65536 tested, 3535 distinct with vanishing
+Vanishing counts for equal factors of ranks 1 to 5: [20, 38, 28, 8, 0]
+Ordinary vanishing by degree, index exponents 0 to 20: [1, 20, 58, 156, 330, 612, 1026, 1628, 2410, 3428, 4706, 6276, 8154, 10396, 13002, 16028, 19490, 23420, 27842, 32812, 38322]
+Plane test over F5 780 successes out of 806
+Six rational tests and the quadratic pair checked
+Change of basis, determinant and relation matrix tests 48
+237689 178868 199658 40519
+260983 243499 77466 103128
+319541 291490 280878 218213
+354047 278653 166236 318725
+443347 298011 176760 181842
+468463 219157 461996 374289
+479599 284387 103581 377798
+Coordinate planes 252 graded dimensions [27, 5, 4, 3, 2, 1, 0]
+Noncommutative errors 576 two power subgroups and four boundary examples
+Trace products 616 cyclic factors including torsion 5082
+Prime 5 level 1 lattices 64 flags 375 mixed inertia 112 proper with nonzero image 0 cyclotomic top 115
+Prime 3 level 2 lattices 445 flags 7468 mixed inertia 5100 proper with nonzero image 1560 cyclotomic top 1373
+Prime 5 level 2 lattices 2607 flags 70128 mixed inertia 27280 proper with nonzero image 12958 cyclotomic top 6835
+Jordan transfers 630 and four counterexamples at class p
+Label pairs 66 determinant product 16 cyclic at level one 123574
+Label pairs 66 determinant product 56 cyclic at level one 121150
+Prime 5 relative exponent bound 5 targets 25344 prescribed groups 1584 degree minima 0
+Prime 3 relative exponent bound 9 targets 80100 prescribed groups 1800 degree minima 180
+Negative cycles: actions of orders 128, 48, 4608 and full signs through six pairs
+Joint mismatches 32 of 128, positivity mismatches 24 of 128, factors at 19 and 59
+All projective points in 30432 block tests including 776 with silent rows and 224 minor witnesses
+Index and degree tests: 1788 profiles, 40787 coefficients, 194 finite cases with 104 of degree one
+Block Jacobians 709 linear slices 2682 four-degree profiles 99416
+Frobenius counts for 5, 6 and 9 pairs including densities 1/3 and 1014/4608
+Small split 3 mod 3 positive 32 negative 32
+Small split 4 mod 3 positive 4096 negative 0
+Small split 4 mod 5 positive 464 negative 36
+Transposed bilinear tests 1332
+Dual tests 1174 planes, 35220 pencil points, 38 obstructed types
+Capacities and closure dimensions on 49683 feasible profiles
+Low closure component tests 5432 including 2227 with a silent split pair
+At 59 signs (-,+), (+,-) and two unit minors [2714, 7096992]
+Real septic 1 degree pattern [1, 6] dyadic unit minors [16384, 376832]
+Real septic 2 degree pattern [3, 4] dyadic unit minors [16384, 376832]
+Cubic identity and 35 incidence tests, absolute determinants [3, 24]
+Two blocks 41100 directions 13271 positive 5532 boundary
+Affine elements 5562 wild sizes 1188 order and fixed point tests 702
+Detection and intercepts C=15, L=33, cyclic=21272, down=147, gap=499, higher=16952, literal=627, negative=428, nonlift=5496, parents=20792, positive=5, tower=1728, up=274, wedge=9838
+Order maxima literal=26 primitive=212376 projective=13386 reduced=690 systems=78 twists=48
+Dyadic splitting and norm signs 208
+Ground degree 2 unit rank 1 log sizes [1, 1] torsion exponents [1]
+Ground degree 4 unit rank 3 log sizes [2, 2] torsion exponents [1, 1]
+Ground degree 8 unit rank 7 log sizes [2, 4, 5, 5] torsion exponents [2, 3]
+Degree 2 orders by rank [[4, 3], [10, 2], [6, 2], [6, 2], [6, 2]]
+Degree 4 orders by rank [[9, 15, 7], [68, 40, 4], [36, 24, 4], [36, 24, 4], [36, 24, 4]]
+Degree 8 orders by rank [[393, 111, 7], [1372, 392, 28], [6448, 672, 48], [10784, 1472, 32], [7200, 960, 32]]
+Sign models deep=76 direct=132 layers=56445 top=1093
+Full dyadic classes Hensel=160 Jordan=712 bits=4410 norms=22080 real=70
+Changing quotients Smith=154 characters=300 cocycles=35 dimension=6492 inertia=256 lengths=1078 parities=200
+Two primes: open subgroups 187560 nested pairs 56896 cyclic quotients 1531
+Two primes: series coefficients at integer values 8400 limit checks 32
+Matrix distributions from minors 41547
+Length coefficients 420 joint tail exponents 5940
+Full local charts 4800 including 1576 ties at the largest exponent
+Matrix cosets 13634 marked vectors 11282
+Joint thresholds and weighted gaps 3696
+Both octics: 12 lifted labels, 11 products, 16 inverses, all generators and matrices
+Layer tables: both pencils, modular inverses, lifted charts and exceptional residues
+Quartic table, two bit matrices, eight ideal certificates and Mellin constants
+Four certificates at 419 and all seven Frobenius types
+Partner units, two determinant rows, both chart matrices and cross determinants
+Local binomial limits, series, kernel and product tests 1120
+Power-basis traces 98 principal tests with signed exponents 96
+Small principal units, distances and generator coordinates 2409
+A 72e8d3e50acc1806 locus arbitrary_locus
+B d99f1b463e387f4b generic_support families
+C 46fd06136f1ac332 formula
+D a4557ae9b3acb585 bounds ranks global_bounds spectrum smaller
+E 26faae686b800f3e chart_test arithmetic_checks conclusion509 conclusion1619 field509 field1619 octic509 octic1619 characters509 characters1619 principal509 principal1619 diagonal509 diagonal1619
+F a33162d798ad8327 real_box typical
+G f179683a599d4d3d two_fields different_fields same_character permutation_modules diagonal_first diagonal_second positive_second
+H 2fe060785c79cb42 local_equivalence finite_localization cyclic_first cyclic_second class_first class_second
+I 16baa608d60e0625 norm_descent norm_first norm_second
+J df580689d8050dac good_planes one_commutator local_lifting third_weight model_minimum ordinary_minimum
+Ten claims identical in both TeX uses, Lean documentation and README
+Eight numerical tables and six modular matrices agree
+Sixteen modular inverse witnesses agree in reverse order
+Eight product certificates agree coefficient by coefficient
+Septics, cubic coefficients, twelve units and three ramified minors agree
+Dyadic units, local powers, elementary divisors and field counts agree
+Ordinary vanishing counts match in the paper and README
+Matrix of order six, four thresholds, seven prime rows and class-three ranks agree
+Jacobi 29 233 generators 2 3 root 37 R [145, 110, 208, 14, 135, 162, 64, 199, 181, 217, 64, 128, 24, 108]
+Jacobi 79 1423 generators 3 3 root 201 R [1171, 323, 917, 1168, 835, 314, 283, 842, 1381, 456, 937, 1257, 460]
+Jacobi charts, right inverse, seven quintics, descent counts, branch and two-place data agree
+Jacobi 29 233 generators 2 3 root 37 R [145, 110, 208, 14, 135, 162, 64, 199, 181, 217, 64, 128, 24, 108]
+q, p, Norm, det V, det R 53 2526299 940327 7942144 2495784
+first row [2119983, 2230758, 1218469, 887448, 386658, 1971695, 1930668, 859140, 1214169, 535902, 783383, 495689, 1166214]
+q, p, Norm, det V, det R 29 1282033 5935837 106496 857725
+first row [373537, 477802, 924812, 853251, 688180, 1128923, 335590, 822912, 53123, 285403, 350078, 407120, 79887, 677211]
+Discriminant 1016 test 811838 646126
+Discriminant 1000 test 370846 830944
+common simple branch polynomial 168 [426946, 817462, 1020893, 1013664, 353264] [119651, 156683, 136166, 1060130, 1]
+Regulator arrays, marked counts and branch data agree
+Multiple fibres, all 165 signed counts and extension thresholds agree
+Degree ten, seven arithmetic rows, third curve counts and depth one agree
+Lean type transcript and defining clauses checked for A through J 48 entries
+Block duality and the five-degree decision criterion checked
+Entry lists, class-three operations, third weights and finite actions checked
+Inverse Schanuel, relative parameter bound and both logarithm bases checked
+Supplied columns, open disk, tower equivalence, subfield construction and degree lists checked
+Power maps, exponent, power subgroup intersection and sharp transition checked
+Transfer in arbitrary layers, projected exponents and principalization costs checked
+Two-place criteria, ramification, control, moving layers and norm transitions checked
+Complementary plane criterion, lifting, specialization and nonconstructibility checked
+Full regulator line, independent factors, ordered batches and all quintic roots checked

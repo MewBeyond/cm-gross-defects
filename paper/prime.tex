@@ -1,0 +1,287 @@
+\subsection{Every prime divisor in the square case}
+
+Here we compute when each prime disappears from the index. We
+also determine a range of higher valuations. These give field
+degree obstructions for the regulator, and uniform existence
+results over fields with restricted absolute Galois group.
+
+Take $z=0$ in the first problem. Put
+\[
+ \mathcal I_k(n)=\gcd\{ f^\lambda :
+    \lambda_1\ge\cdots\ge\lambda_k\ge k,\ |\lambda|\le n\},
+      \qquad \mathcal I_k(n)=0\quad(n<k^2).
+\]
+Use $v_q(0)=+\infty$. For a prime $q$ let
+$r=\lfloor\sqrt{q-1}\rfloor$ and define
+\begin{equation}\label{eq:primecost}
+ C_q(k)=
+ \begin{cases}
+  \max\{k^2,r^2+(k-r)q\},&1\le k<q-1,\\
+  (u+1)q^{b+1}-2q+1,&k=b(q-1)+u,\quad b\ge1,\quad 0\le u<q-1 .
+ \end{cases}
+\end{equation}
+In particular $C_2(k)=2^{k+1}-3$. For $k\ge2$ the function
+$C_3(k)$ alternates between two formulas according to parity,
+with $C_3(2b)=3^{b+1}-5$ and $C_3(2b+1)=2\cdot3^{b+1}-5$.
+
+\begin{proposition}\label{prop:primecost}
+For every prime $q$ and $k\ge1$,
+\begin{equation}\label{eq:primeindex}
+                 q\nmid\mathcal I_k(n)\iff n\ge C_q(k).
+\end{equation}
+For $a\ge1$ and $k\ge (2a+1)(q-1)+1+\mathbf 1_{q=2}$,
+\begin{equation}\label{eq:higherindex}
+       v_q(\mathcal I_k(n))\le a
+                     \iff n\ge C_q\big(k-(q-1)a\big).
+\end{equation}
+The same thresholds give the least size of a partition containing
+a $k$ by $k$ square for which $v_q(f^\lambda)$ is at most zero
+or at most $a$, respectively, even allowing any number of rows.
+\end{proposition}
+
+For example, $C_q(8)$ for $q=2,3,5,7$ is $509,238,116,134$,
+respectively. We will see that the index is exactly two for
+$253\le n\le508$.
+
+\subsubsection*{Counting large entries after compression}
+
+We give the counting details, including the valuation formula,
+to make clear which parts of the argument apply at every prime.
+For the related description using core towers at two see
+\cite[Theorem 5]{APSc}. Pad a partition of size $N$ to $L$
+rows and set
+\[
+       B=\{\lambda_i+L-i:1\le i\le L\}.
+\]
+It is a set of distinct nonnegative integers of sum
+$N+\binom L2$. The number of entries at least $L$ is the side
+of the largest square contained in the partition. In particular
+this number is at most $\sqrt N$.
+
+For $P=q^j$ compress $B$ within each residue class by replacing
+its members by the same number of smallest nonnegative integers
+of that class. Write $B_j$ for the result, $N_j$ for its sum
+less $\binom L2$ and $c_j=\lfloor N_j/P\rfloor$. Every such set
+defines a partition. One has $N_j\equiv N\bmod P$, and
+\begin{equation}\label{eq:corenum}
+                       v_q(f^\lambda)=\sum_{j\ge1}c_j .
+\end{equation}
+Indeed, writing $m_s$ for the counts modulo $P$, we have
+\[
+ \frac{N-N_j}{P}=\sum_{x\in B}\lfloor x/P\rfloor
+                              -\sum_{s=0}^{P-1}\binom{m_s}{2}.
+\]
+In the Vandermonde form of~\eqref{eq:tableaux}, namely
+$N!\prod_{x>y\text{ in }B}(x-y)/\prod_{x\in B}x!$, the contribution
+at $P$ to the valuation is therefore
+$\lfloor N/P\rfloor-(N-N_j)/P=c_j$. This proves the formula.
+
+Let $d_j$ denote the digit of $N$ at $q^j$. Compressing
+$B_{j+1}$ modulo $q^j$ gives $B_j$. Passing in reverse from
+$B_j$ to $B_{j+1}$ uses
+\[
+             (N_{j+1}-N_j)/q^j=d_j-c_j+q c_{j+1}
+\]
+upward steps of length $q^j$. For instance move the entries
+of each class from the top down. Each step increases the number
+of entries at least $L$ by at most one. For all large $j$ the
+compressed set is $B$ itself. Starting at level two, put
+$N_0'=N\bmod q^2$. If the partition contains a $k$ by $k$
+square and $v_q(f^\lambda)\le a$, summation gives
+\begin{align}
+ k&\le\left\lfloor\sqrt{N_0'+q^2c_2}\right\rfloor+
+             \sum_{j\ge2}d_j-c_2+(q-1)\sum_{j>2}c_j\notag\\
+  &\le\left\lfloor\sqrt{N_0'}\right\rfloor+
+             \sum_{j\ge2}d_j+(q-1)a . \label{eq:charge}
+\end{align}
+We used $\sqrt{c_2}\le c_2$ for integral $c_2\ge0$.
+
+Set $m=k-(q-1)a$. If $m\ge q-1$, the smallest $N$ allowed by
+\eqref{eq:charge} uses $N_0'=(q-1)^2$, then fills the digits
+starting at $q^2$ with at most $q-1$ units each until $m-(q-1)$
+units have been used. Indeed increasing the floor of the square
+root up to $q-1$ costs less than even one further unit at $q^2$.
+Summing the geometric progression gives $C_q(m)$.
+When $a=0$ and $k<q-1$, start at level one instead. Every
+$c_j$ is zero and
+\[
+         k\le \left\lfloor\sqrt{N\bmod q}\right\rfloor
+                        +\sum_{j\ge1}d_j .
+\]
+For $k>r$ this gives $N\ge r^2+(k-r)q$ by the same argument,
+and always $N\ge k^2$. For $k\le r$, $r^2+(k-r)q\le k^2$.
+These are all the required lower bounds.
+
+\subsubsection*{Building the partitions}
+
+Here is one operation on a set $B$ for a partition of size
+$N$ on $L$ rows containing the $L$ by $L$ square. If
+$P=q^j$ and $\max B+t<P$, replace it by
+\begin{equation}\label{eq:addtop}
+                 (B+t)\ \cup\ \{P,\ldots,P+t-1\}.
+\end{equation}
+The new set contains $L+t$ entries at least $L+t$, and the size
+increases by $tP$. To compute the valuation change, first pad
+the original partition to $L+t$ rows. This gives $B+t$ along
+with $0,\ldots,t-1$. Moving these last entries up by $P$ does
+not change any valuation of a difference, since the old absolute
+differences are less than $P$. Each denominator factorial gains
+$v_q(P!)$ in valuation. Thus the net increase is
+\begin{equation}\label{eq:addcost}
+ v_q\left(\frac{(N+tP)!}{N!}\right)-t v_q(P!)
+       =v_q\left(\prod_{i=1}^t(\lfloor N/P\rfloor+i)\right)
+\end{equation}
+by counting multiples of powers of $q$.
+
+First let $k<q-1$. When $k\le r$ the square itself has size
+below $q$. For $r<k<q-r$ start with the $r$ by $r$ square and
+use~\eqref{eq:addtop} at $P=q$ with $t=k-r$. This works since
+$k+r-1<q$ and costs zero in~\eqref{eq:addcost}. When $k\ge q-r$,
+use the $k$ by $k$ square. Its size is below $q^2$ and its
+hook lengths divisible by $q$ are precisely $2k-q$ hooks of
+length $q$. Also $\lfloor k^2/q\rfloor=2k-q$ since
+$(q-k)^2<q$. The valuation is zero. This calculation also gives
+zero for the $(q-1)$ by $(q-1)$ square, including $q=2$.
+The comparison of the two size expressions follows from
+$k^2-r^2-(k-r)q=(k-r)(k+r-q)$.
+
+For $m=k-(q-1)a\ge q-1$ start with that $(q-1)$ by $(q-1)$
+square. Take $N^*=C_q(m)$, with digits $d_j$ as in the
+minimization above. When $a=0$ use~\eqref{eq:addtop} in
+increasing order at $P=q^j$ for $j\ge2$ with $t=d_j$.
+When $a>0$, put $e=2$ for odd $q$ and $e=3$ for $q=2$. Take
+\[
+ l_j=\begin{cases}1&e<j\le e+a,\\0&\text{otherwise},\end{cases}
+ \qquad
+ t_j=d_j-l_j+q l_{j+1}\qquad(j\ge2)
+\]
+and use $t=t_j$. For $a=0$ read all $l_j$ as zero.
+Stop after the last digit of $N^*$. Under the hypothesis
+on $k$ in~\eqref{eq:higherindex},
+\[
+         m-(q-1)\ge (e+a-2)(q-1)+1.
+\]
+Thus the digits through position $e+a-1$ starting at two are
+full, and $d_{e+a}\ge1$. In particular $0\le t_j\le2q-1$.
+The modified counts still give size $N^*$ by telescoping.
+They add $(q-1)a$ more rows than the original digits and hence
+give exactly $k$ rows.
+
+For the strict inequality required in~\eqref{eq:addtop}, the
+initial maximum is $2q-3$. At $j=2$ the sum with $t_2$ is
+at most $4q-4<q^2$ for odd $q$, and at most two for $q=2$.
+After any stage $j$ the maximum is at most $q^j+2q-2$.
+At the next stage the bound $q^j+4q-3<q^{j+1}$ therefore
+suffices, except for $q=2,j=2$. In this case the maximum
+after the first stage is at most four and $t_3\le3$.
+
+Just before position $j$ the size is
+$(N^*\bmod q^j)+q^jl_j$ by telescoping. Hence in
+\eqref{eq:addcost} the product runs from $l_j+1$ through
+$d_j+q l_{j+1}$. It costs precisely $l_{j+1}$ since
+$0\le d_j<q$ and $2q-1<q^2$. This proves the desired
+valuation, including the case of no modified digits, and
+completes the proof of Proposition~\ref{prop:primecost}.
+
+\subsubsection*{The last two primes}
+
+\begin{corollary}\label{cor:unitindex}
+For every $k$ and odd prime $q$,
+\[
+                       C_q(k)\le C_3(k)\le C_2(k).
+\]
+Thus $\mathcal I_k(n)=1$ precisely for $n\ge2^{k+1}-3$.
+For $k\ge5$ it is exactly two precisely when
+\[
+        \max\big(C_3(k),\,2^k-3\big)\ \le n<2^{k+1}-3 .
+\]
+More generally for $n\ge C_3(k)$ it is a power of two. For
+$1\le a\le (k-3)/2$ this power is $2^a$ exactly when
+$C_2(k-a)\le n<C_2(k-a+1)$ in that range.
+\end{corollary}
+\begin{proof}
+From $i\ge q-1$ onwards the increment from $i$ to $i+1$
+is $q^{1+\lfloor i/(q-1)\rfloor}$. For $q\ge5$ this is at
+most the increment for three. At $i=q-1$ use
+$q^2\le3^{1+(q-1)/2}$, and for successive blocks of $q-1$
+steps use $q\le3^{(q-1)/2}$. Both inequalities follow by
+induction in steps of two from five. Also $C_q(q-1)=(q-1)^2$.
+
+It remains to compare $r^2+(k-r)q$ with $C_3(k)$ for $r<k<q-1$.
+At $k=r+1$ use $q\le r^2+2r$. Then
+$2r^2+2r\le C_3(r+1)$ except at $r=3$, where $q\le13$
+gives the required $9+13=22$. The inequality is direct for
+$r=1,2,4,5$ and follows for higher $r$ by
+$C_3(i+2)=3C_3(i)+10$ for $i\ge2$. The increments for three
+from $r+1$ onwards are at least $r^2+2r$, by checking
+$r=1,2,3,4$ and increasing $r$ by two.
+Finally $C_3(1)=C_2(1)$, $C_3(2)=4<5$ and
+$C_3(3)=C_2(3)=13$. Compare increments from $i=3,4$
+and then in steps of two to conclude. The index assertions
+follow by testing three and two separately.
+\end{proof}
+
+\subsubsection*{Sharp thresholds over restricted fields}
+
+Consider $n$ pairs of linear forms on an $n$-dimensional vector
+space over any field of characteristic zero. For one prime $q$
+and $a\ge0$ let $c$ be the threshold on the right of
+\eqref{eq:primeindex} or~\eqref{eq:higherindex}, in the range
+of the corresponding assertion.
+
+\begin{corollary}\label{cor:proq}
+Every such system has a thin $k$-space after a finite extension
+of degree $D$ with $v_q(D)\le a$ if $n\ge c$. This bound on $n$
+is sharp even among fields whose absolute Galois group is
+pro-$q$. Over those fields one may equivalently require
+$D\le q^a$. In particular the sharp uniform threshold for a
+thin $k$-space over the original field in this class is $C_q(k)$.
+\end{corollary}
+\begin{proof}
+Consider the projective incidence of such spaces and choices
+of an annihilating line of coefficients for each pair. Over
+every extension one can choose these lines once the space
+is given. Conversely, after choosing the lines we need the
+matrix of the $n$ resulting forms to have nullity at least $k$.
+On transposing, this is exactly the projective column problem
+in the proof of Proposition~\ref{prop:index}. One may choose
+a kernel flag over the same field, including at higher nullity.
+Thus the generic index for the pairs is $\mathcal I_k(n)$, and
+for $n<k^2$ the generic incidence is empty.
+
+The specialized index divides the generic one. Indeed specialize
+the entries one at a time. A point over a finite extension
+of the fraction field of the corresponding discrete valuation
+ring extends at each place above it by properness. The resulting
+points with ramification multiplicities give a zero-cycle of
+the original degree by the degree formula for the finite
+normalization. Here one can use the localization of a polynomial
+ring in one variable over a field at a linear factor. Thus if
+the generic index has valuation at most $a$, some point over
+the specialized field has degree with valuation at most $a$.
+
+For sharpness take the generic field and pass to the fixed
+field of a Sylow pro-$q$ subgroup of its absolute Galois group.
+Every finite subextension has degree prime to $q$, by passing
+to a finite Galois quotient. A point over a further extension
+of degree $D$ descends to an extension of the same degree over
+one of these finite subextensions. Use a primitive polynomial
+and the finitely many coefficients of the coordinates in its
+power basis. Irreducibility over the larger field implies
+irreducibility over the smaller one. This cannot reduce the
+minimum $q$-valuation, and cannot create a point if the generic
+incidence is geometrically empty. Over the fixed field all
+finite degrees are powers of $q$.
+\end{proof}
+
+For arbitrary characteristic-zero fields the same argument
+shows that $2^{k+1}-3$ is the sharp uniform threshold for a
+zero-cycle of degree one. Such a cycle permits negative
+multiplicities. It need not be a rational point. For the
+regulator under Log the lower bounds on degrees over $F_*(R)$
+hold whenever the matrix is independent. For instance with
+no silent pair a direction of defect $k-1$ over a finite
+extension of that field has degree divisible by $\mathcal I_k(s)$,
+by taking its support and all $s$ slopes as free. This concerns
+the projective field of definition. The specialization for
+arbitrary pairs above does not require any independence.

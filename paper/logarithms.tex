@@ -1,0 +1,243 @@
+\section{A relative logarithm argument}\label{sec:logs}
+
+Here we specify the only input from the OpenAI manuscripts used in
+Theorem~\ref{thm:D}. We treat it as a hypothesis. The independence
+assertion concerns logarithms of algebraic numbers. Section~\ref{sec:exponentials}
+uses a further hypothesis about exponentials for an additional
+question. It is independent of the proof of Theorem~\ref{thm:D}.
+
+\subsection{The hypothesis and the base field}
+
+Fix the branch of the logarithm on $\Cp^\times$ agreeing with the
+usual series near one and satisfying $\log_p p=0$. Choose an embedding
+of $\overline{\Q}$ into $\Cp$. Theorem 1.1 of \cite{LG} states, in
+particular, that for any finite list of nonzero algebraic numbers,
+rational linear independence of their logarithms implies algebraic
+independence over the embedded $\overline{\Q}$. For the proof we only
+use the following restriction of that statement.
+
+\medskip
+\noindent\textbf{Hypothesis Log.}
+For every finite list of nonzero elements of $\Qp$ algebraic over
+$\Q$, if their normalized logarithms are linearly independent over
+$\Q$, then those logarithms are algebraically independent over $\Q$.
+\medskip
+
+Let $N$ be the normal closure of $K$ over $\Q$. Since $p$ splits
+completely in $K$, it splits completely in $N$. Indeed all conjugate
+copies of $K$ in a fixed algebraic closure of $\Qp$ are contained in
+$\Qp$. Fix $\iota\colon N\to\Qp$. The field of ordinary unit logarithms
+in this paper is the subfield
+\begin{equation}\label{eq:field}
+             F_0=\Q\big(\log_p\iota(u)\mid u\in\OO_N^\times\big)
+                    \ \subset\ \Qp .
+\end{equation}
+It is unchanged by conjugating $\iota$. By the unit theorem one may
+choose a finite list of units $\eta_1,\ldots,\eta_b$ whose logarithms
+are a rational basis of the span of all the indicated logarithms. This
+choice does not require independence over $\Qp$ of any regulator
+columns. Adjoining elements algebraic over $F_0$ does not change the
+transcendence degrees used in the theorem.
+
+\subsection{The ordinary rank from Log}
+
+\begin{lemma}\label{lem:plus}
+Under Log the plus unit rank is $d-1$.
+\end{lemma}
+\begin{proof}
+Take $d-1$ independent units of $K^+$ modulo torsion. Write all of
+their images in $N$ under the $d$ embeddings in the basis given by
+the $\eta_l$, modulo torsion and with rational coefficients. To
+justify this step, the normalized logarithm is injective on
+$\OO_N^\times$ modulo torsion. Indeed a unit has valuation zero and
+a positive power lies in $1+p^2\Zp$ after applying $\iota$. The
+logarithm is injective there by its series. Thus after clearing
+denominators, relations among the unit logarithms are multiplicative
+relations up to torsion.
+
+Form the $(d-1)$ by $d$ matrix of these rational linear forms in
+$b$ indeterminates. Append the row evaluating a vector at the
+first coordinate. The determinant is a nonzero polynomial over
+$\Q$. For a fixed embedding $\rho\colon N\to\mathbb C$, specialize
+the indeterminates to $\log|\rho(\eta_l)|$. The rational expressions
+give the ordinary logarithms of absolute values in all real embeddings
+of $K^+$. Dirichlet's unit theorem says that the first $d-1$ rows
+span the sum-zero hyperplane. The last row completes them to a basis.
+
+Now specialize instead to $\log_p\iota(\eta_l)$. By Log the determinant
+is still nonzero. The first $d-1$ rows annihilate constant vectors by
+the norm identity and have rank $d-1$. The same proof includes $d=1$
+with no unit rows.
+\end{proof}
+
+\subsection{Separating the entries by valuations}
+
+Take a common positive ideal exponent $h$ in~\eqref{eq:R}, raising
+generators to powers as necessary, and put $q_i=\pi_i/\bar\pi_i$.
+Each chosen embedding $\sigma_j$ has the form $\iota\tau_j$ for an
+embedding $\tau_j\colon K\to N$. Define
+\[
+    \alpha_{ij}=\tau_j(q_i),\qquad
+    hR_{ij}=\log_p\iota(\alpha_{ij}).
+\]
+The matrix $hR$ is equally convenient for incidence. It amounts to
+multiplying the second coordinate of every restriction by $h$. Its
+slopes are multiplied by $h$, leaving the generated field unchanged.
+
+\begin{lemma}\label{lem:sign}
+If the action on embeddings contains independent sign changes, the
+$d^2$ logarithms of the $\alpha_{ij}$ together with the $b$ logarithms
+of the $\eta_j$ are linearly independent over $\Q$.
+\end{lemma}
+\begin{proof}
+For $g\in\Gal(N/\Q)$ let $v_g$ be the normalized valuation
+$\ord_p\circ\iota g$. For each column $j$, $g\tau_j$ is some
+$\tau_i$ or $\tau_i c$. Its index $i$ is the image of $j$ under the
+permutation of pairs induced by $g$. It follows that
+\begin{equation}\label{eq:val}
+ v_g(\alpha_{ij})=
+ \begin{cases}
+ h & g\tau_j=\tau_i,\\
+ -h & g\tau_j=\tau_i c,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+In particular the array of valuations is $h$ times a signed permutation
+matrix.
+
+Clear denominators in a relation and form the product
+\[
+      u=\prod_{i,j}\alpha_{ij}^{n_{ij}}\prod_l\eta_l^{m_l},
+               \qquad \log_p\iota(u)=0 .
+\]
+There are integers $a>0,b'$ with $u^a=p^{b'}$. To see this, remove the
+valuation of $\iota(u)$ and raise its unit part to a positive power
+lying in $1+p\Zp$ for odd $p$ or $1+4\Z_2$ for $p=2$. The logarithm
+is injective on the indicated group by the inverse series. The
+resulting identity in $\Qp$ pulls back to $N$ by injectivity of
+$\iota$. Thus $v_g(u)$ is the same for all $g$.
+
+Fix $(i,j)$. By transitivity choose $g$ taking $\tau_j$ to $\tau_i$.
+Postcompose its action by the sign change at pair $i$ alone to obtain
+$g'$. Subtract the evaluations by $v_g$ and $v_{g'}$. Every $\eta_l$
+has zero valuation. Among the entries of~\eqref{eq:val}, only the one
+at $(i,j)$ changes, since the permutation uses that row just once.
+We obtain $2h n_{ij}=0$. This works at every position. The remaining
+coefficients vanish by the choice of the $\eta_l$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D} over the ordinary unit field]
+Apply Log to the list in Lemma~\ref{lem:sign}. Algebraic
+independence of the whole list implies independence of the first
+$d^2$ entries over the field generated by the other $b$ entries, by
+clearing denominators in a polynomial relation. That field is $F_0$.
+The rational factor $h$ does not matter. In particular $R$ is
+invertible. Use Lemma~\ref{lem:plus} for the passage to all
+characters in Proposition~\ref{prop:signed}. Apply Proposition~\ref{prop:both} over $F_0$ for the inequalities
+and Corollary~\ref{cor:maximum} for the maximum. The local coordinate
+changes preserve wedge nullity and fibre dimension. The countable
+field $F_0$ and the independent matrix $R$ now satisfy all the
+hypotheses of Proposition~\ref{prop:spectrum}, proved below using
+only the independent matrix and the degree bounds. It gives the
+exact triples in every nonempty relative open set. This step uses
+no arithmetic conclusion of Theorem~\ref{thm:D}. The enlargement
+of the base is proved in Corollary~\ref{cor:jump}.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+Under the hypotheses of Theorem~\ref{thm:D}, suppose $d\ge7$ and
+put $j=\lfloor(d-1)/2\rfloor$. Some direction of defect zero has
+wedge nullity at least $j$, yet no direction has defect at least $j-1$.
+\end{corollary}
+\begin{proof}
+The first assertion is Theorem~\ref{thm:B}. For the second,
+$j\ge3$ and $d\le2j+2<j^2$, so Corollary~\ref{cor:square} applies.
+\end{proof}
+Thus the failure of the higher wedge test in
+Example~\ref{ex:second} also has an arithmetic form under Log.
+
+\subsection{A larger coefficient field}
+
+A stronger relative version is useful when a proposed direction
+involves logarithms from unrelated number fields. Let $F_*$ be the
+subfield of $\Qp$ generated over $\Q$ by all $\log_p u$ with
+$u\in\Qp^\times$ algebraic over $\Q$ and of valuation zero at
+\emph{every} place of $\Q(u)$ above $p$. In particular $F_*$ contains the logarithms of
+ordinary units in all number fields embedded in $\Qp$, and those
+of all nonzero rational numbers of valuation zero.
+
+\begin{proposition}\label{prop:largefield}
+Under the hypotheses of Theorem~\ref{thm:D}, the entries of $R$
+are algebraically independent over $F_*$. All three degree bounds
+in~\eqref{eq:both} hold over this larger field. In particular every direction defined
+over a field algebraic over $F_*$ has defect zero.
+\end{proposition}
+\begin{proof}
+Take a rational basis from the generating logarithms. For a finite
+sublist, adjoin the corresponding algebraic numbers to $\iota(N)$
+inside $\Qp$. In this number field extend each $v_g$ to a valuation
+normalized by $v_g(p)=1$. Existence follows by extension of places.
+To use integer values, multiply all the extended valuations by a
+common multiple of the ramification indices. Their restrictions still
+give the signed permutation tests with the same nonzero common
+factor. The new elements have valuation zero at every such place.
+The proof of Lemma~\ref{lem:sign} and Log now give joint algebraic
+independence of the regulator entries with that finite sublist.
+Any polynomial relation uses only a finite sublist, even after
+clearing denominators. Apply~\eqref{eq:both} and
+Corollary~\ref{cor:square}.
+\end{proof}
+
+The condition at every place is essential to this argument. An
+element of valuation zero in the chosen embedding alone may have a
+different valuation at a conjugate place. Indeed every entry of $hR$
+is also the logarithm of a local unit after dividing the argument by
+a power of $p$.
+
+\subsection{Scope of the input}
+
+There are three useful distinctions between this application and
+related regulator statements.
+\begin{enumerate}
+ \item Theorem 1.2(i) of \cite{LG}, if accepted, supplies the plus
+ rank for $K^+$ directly. Part (ii) gives the sum-zero image of the
+ local norm logarithms of $p$-units. In the split CM case its projection
+ to the minus part also gives nonsingularity of $R$. The minus $p$-units
+ modulo torsion are spanned rationally by the $q_i$, since ordinary
+ units are plus after tensoring with $\Q$. These two rank conclusions
+ suffice for Theorem~\ref{thm:C}. They are logically weaker than the
+ entrywise independence used for~\eqref{eq:costs}.
+ \item Corollary 14.5 of \cite{LG} computes a rank on selected places
+ via an equivariant generic matrix on an augmentation space. The
+ calculations of \cite{PUR} specialize this type of question to
+ concrete actions. In~\eqref{eq:rect} the selected rows are accompanied
+ by a diagonal depending on the point. Maximal rank of fixed submatrices
+ alone does not give Proposition~\ref{prop:cost}.
+ \item Generic equivariant regulators over a field of unit logarithms
+ already occur in \cite[Theorem 15.1]{LG} for a common rational
+ equivariant section. Theorem 15.6 there treats proper square minors
+ for complete splitting. Lemma~\ref{lem:sign} gives a direct route to
+ the particular independence needed here from Theorem 1.1 alone.
+ The proof also explains why adjoining ordinary unit logarithms does
+ not lower the bounds. Neither the determinant relations from a common
+ section nor any leading-term formula is used.
+\end{enumerate}
+
+\begin{remark}[A weaker group test]\label{rem:weaker}
+The proof of Lemma~\ref{lem:sign} needs only the ability to isolate
+an entry by an integral linear combination of valuations killing $p$.
+For example, let $H$ be the subgroup fixing the pairs individually
+and let $\epsilon_i\colon H\to\{\pm1\}$ give its sign on pair $i$.
+If these characters are pairwise distinct, then for the same $g$
+as in the proof the functional
+\[
+                    \sum_{s\in H}\epsilon_i(s)v_{sg}
+\]
+kills $p$ and all units, and takes the value $h|H|$ at the designated
+entry and zero at the others. Indeed $H$ contains simultaneous
+conjugation, so each sign is nontrivial, and the products of distinct
+signs are nontrivial. The sum of any nontrivial sign over the group
+vanishes by translation. This includes the even sign subgroup in
+even dimension $d\ge4$. Theorem~\ref{thm:D} was stated with the simpler
+sufficient hypothesis.
+\end{remark}

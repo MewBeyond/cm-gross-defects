@@ -1,0 +1,144 @@
+\section{Dimensions of the exceptional levels}\label{sec:dimensions}
+
+Continue with the countable field and independent matrix of
+Section~\ref{sec:spectrum}. All closures in this section use the
+$p$-adic topology. The projective space of signed characters has
+dimension $d$ and its minus hyperplane has dimension $d-1$.
+
+\begin{proposition}\label{prop:dimensions}
+Fix $k\ge2$. If $\Exc_{\ge k-1}$ is nonempty, it has the same
+closure as the minus directions of full support and defect exactly
+$k-1$. Both sets and their common closure have Hausdorff dimension
+\begin{equation}\label{eq:dimension}
+                         d-k^2+k-1 .
+\end{equation}
+This holds locally in every open set meeting the closure. In
+particular for $d\ge5$ the positive locus has codimension three
+in the full projective space.
+\end{proposition}
+
+\begin{proof}
+A thin $k$-space cannot contain a vector with nonzero cyclotomic
+component. Indeed its wedge kernel would have dimension at least
+$k$, contrary to Section~\ref{sec:both}. By~\eqref{eq:levels}
+a point of the closure therefore comes with a minus $k$-space
+$U$ containing the point and a choice of a line $\ell_i$ containing
+the image of $U$ under each minus pair. Allow every line when
+the image is zero. The data to be parametrized are
+\[
+               ((\ell_i)_i,U,[x]),\qquad x\in U\setminus\{0\}.
+\]
+
+Interchange the two coordinates at any places where $\ell_i$
+is vertical. On the graph of $R$ this replaces the first coordinate
+vector by $x'=P x$ and the second by $Q_0 x$. The rows of $P$ are
+the indicated selection from the identity and $R$, and $Q_0$ uses
+the other rows. The matrix $P$ is invertible by the corresponding
+principal minor of $R$. The new graph has matrix $R'=Q_0 P^{-1}$.
+The same interchanges recover $R$ rationally from $R'$, so its
+entries remain independent. Locally all lines can now be written
+as graphs of finite slopes $\mu_i$.
+
+Put $U'=PU$. In a coordinate chart for $U'$ a basis matrix has
+the identity at $k$ pivot rows and a free $(d-k)$ by $k$ matrix
+$T$ at the other rows. Write $M=R'-\diag\mu$. The $k$ pivot
+columns of $M$ must be minus the remaining columns multiplied by
+$T$. Thus a polynomial parametrization uses the free columns of
+$M$, the entries of $T$ and the $d$ slopes. It has
+\[
+                  d(d-k)+(d-k)k+d=d^2+d-k^2
+\]
+entries. Add $k-1$ coordinates to mark the direction in $U'$,
+normalizing one pivot value to one. The map to $R'$ has
+surjective differential at every point over the fixed matrix,
+as in Section~\ref{sec:spectrum}. Its fibre is smooth of
+dimension~\eqref{eq:dimension}. The projection to $[x]$ is locally
+Lipschitz, so this also bounds the dimension of its image. The
+charts have a countable base.
+
+In any neighbourhood in this fibre, take the complementary
+coordinates of the local inverse theorem to be original input
+coordinates, and choose their values independent over $F(R')$.
+The entire input tuple is then independent over $F$, by equality
+of the parameter counts. The free columns of $M$ have full rank,
+so the common kernel is exactly $U'$. Every coordinate of $x'$
+is nonzero, since the marked coordinates and $T$ are independent
+apart from the fixed one. Each $\mu_i$ is also nonzero. On undoing
+the swaps every first coordinate is therefore nonzero. The
+resulting direction has full support and its exact fibre is the
+given $k$-space in the original coordinates at this nearby point.
+This proves density. At full support the wedge nullity is $k$,
+so Proposition~\ref{prop:spectrum} gives the matching local lower
+bound. For $k=2$ use Theorem~\ref{thm:B} or
+Proposition~\ref{prop:rational} for nonemptiness.
+\end{proof}
+
+In particular, under the hypotheses of Theorem~\ref{thm:D}, every
+nonempty exact positive level has a dense part on which every
+prime over $p$ splits finitely. The hypotheses on $R$ are essential
+to this argument. The general closure formula in
+Theorem~\ref{thm:A} has no such hypothesis.
+
+\subsection{The first square order for each nullity}
+
+The preceding count gives more when $d=k^2$. We write
+\[
+           b_k=(k^2)!\prod_{i=0}^{k-1}\frac{i!}{(k+i)!}.
+\]
+
+\begin{proposition}\label{prop:squareplanes}
+Suppose $d=k^2$ and $k\ge2$. Over an algebraic closure there
+are $b_k$ thin minus $k$-spaces. Their projectivizations are
+pairwise disjoint. On each, the $d$ coordinate hyperplanes are
+in general position. At a point on exactly $j$ of these hyperplanes,
+\[
+            0\le j\le k-1,\qquad \delta=k-1-j,\qquad w=k .
+\]
+The closure of the top level over $\Qp$ consists of the projective
+spaces defined over $\Qp$. The level itself omits the hyperplanes.
+\end{proposition}
+
+\begin{proof}
+Use the unmarked chart of the previous proof over an algebraic
+closure. There are exactly $d^2$ inputs recovering $d^2$
+independent entries, so all inputs are independent at \emph{every}
+solution. In particular no interchange could have been necessary
+for a vertical line, since its new slope would be zero. No image
+of a whole $k$-space can be zero either, since then a vertical
+line could be chosen. Thus a thin space has a unique finite slope
+tuple and is exactly the kernel of $M=R-\diag\mu$ of rank $d-k$.
+Conversely each completion of this rank supplies such a space.
+
+The number of geometric completions is a known projection degree.
+For clarity, Aluffi's formula \cite[Example~4.9]{Al} for $k^2$
+diagonal positions in order $n\ge k^2$ is
+\[
+       \sum_{j=0}^{k^2}(-1)^j\binom{k^2}{j}
+       \prod_{i=0}^{k-1}\frac{\binom{n-j+i}{k}}{\binom{k+i}{k}} .
+\]
+This is a backward difference of order $k^2$ of a polynomial of
+that degree, giving $b_k$ by the leading coefficient. The
+square-tableau interpretation of this degree was also reported
+in \cite{Li}. We use $n=d$ and generic off-diagonal entries.
+Characteristic zero gives distinct points on the generic fibre.
+The first values for $k=2,3,4$ are $2,42,24024$.
+
+Independence of $T$ implies every $k$ rows of the basis matrix
+are independent, by expansion along the coordinate rows.
+A nonzero vector therefore has at most $k-1$ zero entries. At
+a zero entry the entire local pair vanishes. The exact fibre
+keeps all equations of $M$ and sets the $j$ coordinates to zero,
+so has dimension $k-j$. The wedge kernel keeps the rows of $M$
+outside those $j$ positions. These rows still have rank $d-k$,
+since any $d-k$ rows of the free columns are independent. Thus
+the wedge kernel recovers the original $k$-space at every point.
+Two different spaces cannot intersect projectively. At a rational
+point the wedge kernel is defined over $\Qp$, proving descent.
+Conversely the full-support points on each rational space are
+dense there. This proves the assertion over $\Qp$.
+\end{proof}
+
+The number $b_k$ is geometric. It gives no count of rational
+components by itself. The distinction is visible in
+Theorem~\ref{thm:E}, where the local calculations make the
+description unconditional for the two specified primes.

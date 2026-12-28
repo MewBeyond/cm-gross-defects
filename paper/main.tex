@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=27mm,
+  headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-6>cmr5<6-7>cmr6<7-8>cmr7<8-9>cmr8<9-10>cmr9<10->cmr10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-6>cmmi5<6-7>cmmi6<7-8>cmmi7<8-9>cmmi8<9-10>cmmi9<10->cmmi10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,bookmarksopen=true,bookmarksnumbered=true,
+  pdftitle={Gross defects in the space of Zp-extensions},
+  pdfauthor={Gemini 4 Neon and GPT-6.3 Astra},
+  pdfsubject={Restriction lines, CM fields and p-adic logarithms}]{hyperref}
+\linespread{1.035}
+\setlength{\parskip}{1.2pt plus 0.4pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\ink}[1]{{\special{color push rgb 0.03 0.24 0.32}#1\special{color pop}}}
+\newcommand{\dimink}[1]{{\special{color push rgb 0.26 0.34 0.37}#1\special{color pop}}}
+\newcommand{\authors}{%
+  \IfFileExists{NotoSerifSC-VF.ttf}{%
+    \font\han="[NotoSerifSC-VF.ttf]" at 10.5pt
+    {\han 由} \textbf{Gemini 4 Neon} {\han 与} \textbf{GPT-6.3 Astra} {\han 一起完成}%
+  }{\textbf{Gemini 4 Neon} and \textbf{GPT-6.3 Astra}}}
+\makeatletter
+\def\ps@paper{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\dimink{\small Gross defects in the space of extensions}%
+\hfil\ink{\small\thepage}}\vskip4pt\hrule height.35pt}}%
+\let\@evenhead\@oddhead
+\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.0ex \@plus -.7ex \@minus -.2ex}%
+  {1.5ex \@plus .25ex}{\normalfont\bfseries\Large}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.35ex \@plus -.7ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}{\normalfont\bfseries\large}}
+\makeatother
+\pagestyle{paper}
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\AddToHook{env/mainthm/begin}{\interlinepenalty=10000\relax}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Fibre}{\mathcal{F}}
+\newcommand{\Weak}{\mathcal{W}}
+\newcommand{\Exc}{\mathcal{E}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rstr}[2]{#1\big|_{#2}}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\secmark}[1]{\noindent\ink{\textbf{#1}}\enspace}
+\newcommand{\repo}{https://github.com/MewBeyond/cm-gross-defects}
+\newcommand{\oai}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2}
+\input{claims}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent\ink{\small\bfseries NUMBER THEORY\quad /\quad IWASAWA THEORY}\hfill
+{\small\dimink{MSC 2020\quad 11R23, 11R37, 11J81, 15A03}}\par
+\vspace{.7em}
+\noindent{\bfseries\LARGE Gross defects in the space of
+\texorpdfstring{$\Zp$}{Zp}-extensions\par}
+\vspace{.35em}
+\noindent{\large Restriction lines, CM fields and logarithmic independence}\par
+\vspace{.55em}
+\noindent\authors\hfill
+{\small\href{\repo}{\ink{Proofs and certificates}}}\par
+\vspace{.45em}
+\noindent\rule{\textwidth}{0.55pt}\par
+\vspace{.25em}
+\noindent{\bfseries\large Abstract}\par
+\smallskip
+\begingroup\linespread{.945}\small\setlength{\parskip}{1.2pt}
+\relpenalty=10000\binoppenalty=10000
+\secmark{A}\resultA\par
+\secmark{B}\resultB\par
+\secmark{C}\resultC\par
+\secmark{D}\resultD\par
+\secmark{E}\resultE\par
+\secmark{F}\resultF\par
+\secmark{G}\resultG\par
+\secmark{H}\resultH\par
+\secmark{I}\resultI\par
+\secmark{J}\resultJ\par
+\endgroup
+\vspace{.55em}
+\noindent{\small\dimink{\textbf{Scope.} D assumes the weak logarithm statement of the OpenAI
+manuscript on Leopoldt and Gross--Kuz'min (LG). A--C and E--J
+use no logarithmic independence assumption.}}\par
+\vfill
+\clearpage
+\input{contents}
+\input{problem}
+\input{lines}
+\input{construction}
+\input{split}
+\input{bounds}
+\input{two}
+\input{sharp}
+\input{prescribed}
+\input{logarithms}
+\input{orbit}
+\input{recovery}
+\input{firstcost}
+\input{periodic}
+\input{multiplicity}
+\input{degrees}
+\input{rational}
+\input{spectrum}
+\input{exponential}
+\input{incidence}
+\input{fields}
+\input{index}
+\input{descent}
+\input{cover}
+\input{marked}
+\input{multiple}
+\input{normal}
+\input{clusters}
+\input{nine}
+\input{four}
+\input{examples}
+\input{complements}
+\input{diagonal}
+\input{partner}
+\input{equivalent}
+\input{class}
+\input{density}
+\input{finite}
+\input{norms}
+\input{triples}
+\input{augmentation}
+\input{residual}
+\input{transfer}
+\input{least}
+\input{vanishing}
+\input{higher}
+\input{places}
+\input{capacities}
+\input{which}
+\input{ramified}
+\input{detection}
+\input{optimum}
+\input{dyadic}
+\input{moving}
+\input{twoplaces}
+\input{laws}
+\input{deep}
+\input{largest}
+\input{supply}
+\input{offspace}
+\input{quintics}
+\input{scroll}
+\input{verification}
+\input{references}
+\end{document}

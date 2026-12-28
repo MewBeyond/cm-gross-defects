@@ -1,0 +1,601 @@
+\section{Distributions in a fixed CM field}\label{sec:laws}
+
+Instead of maximizing at each level, choose an extension at
+random. Throughout this section $K$ and $p$ are fixed. We will
+describe the large elementary divisors jointly. A random matrix
+appears even though the regulator is fixed. Its entries come from
+varying the character. In particular, we do not assume any
+distribution of logarithms as $p$ varies.
+
+\subsection{Hypotheses, measures and conclusions}
+
+Suppose $K$ is CM of degree $2d$. Assume~\eqref{eq:rankpartial}
+and that the $gd$ entries of~\eqref{eq:blocks} are algebraically
+independent over $F$ in the indicated bases. This holds under
+$\mathrm{Log}_{\Cp}$ if the signed representation is absolutely
+irreducible, by Proposition~\ref{prop:partialind}. In the completely
+split case the hypotheses of Theorem~\ref{thm:D} suffice.
+Recall $H=|J|-g$ and put
+\[
+ u=\max(0,H-1),\qquad b=|H-1|,\qquad
+ \Delta=\max_{[x]\in\PP(V)}\delta(x).
+\]
+By Lemma~\ref{lem:partial} and Proposition~\ref{prop:generic},
+$\Delta$ is attained in the minus space and is at least $u$.
+It is the \emph{rational} maximum, which can be smaller than
+the geometric one.
+
+Use the lattice $\mathcal V=\Hom_{\rm cont}(\mathcal A,\Zp)$
+and its saturated sublattice $\mathcal V^-=\mathcal V\cap V^-$.
+Take normalized Haar measure on primitive vectors in
+$\mathcal V^-$ for $\eta=0$ and in $\mathcal V$ for $\eta=1$.
+Passing to directions gives the usual probability measure on the
+respective projective spaces. Compare the measure on towers in
+\cite[\S2]{Kat}. We use the following groups $B$.
+\begin{enumerate}
+\item At infinite level, for the sampled vector $\xi$ take
+$B=A_\xi=X'(K_\xi)_{\Gamma_\xi}$. We use $a_i$ as in
+Section~\ref{sec:detection}, counting each free $\Zp$ summand
+first with exponent index $+\infty$.
+\item At finite level $r$, take $B=B(E)$ for the layer cut out
+by $\xi\bmod p^r$.
+\item For $\eta=1$ there is a second finite experiment. Take
+$B=B(E)$ for a uniformly chosen cyclic extension of degree $p^r$
+unramified away from $p$. This includes extensions that do not
+lift to towers. Equivalently choose a uniform surjection
+$\mathcal A\to D_r$, since the number giving any one field is
+$|D_r^\times|$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:laws}
+For $1\le j\le\Delta$ and integers
+$m_1\ge\cdots\ge m_j\ge1$ the joint tails satisfy
+\begin{equation}\label{eq:tails}
+ \Pr\bigl(a_i(B)\ge m_i\ \text{for all }1\le i\le j\bigr)
+ \ \asymp\
+ p^{-\eta m_1-\sum_{i=u+1}^{j}(2(i-u)-1+b)m_i}.
+\end{equation}
+The sum is zero for $j\le u$. At finite level the lower estimate
+requires $r\ge m_1+C_0$, with $C_0$ depending only on $K,p$.
+The upper estimate holds for all $r$. Both comparison constants
+depend only on $K,p$. For $j>\Delta$ the exponent indices are
+uniformly bounded, even at infinite level.
+
+In the infinite minus experiment the group has an exact
+distribution given by a finite mixture. Each component has the form
+\begin{equation}\label{eq:mixture}
+ \Zp^u\oplus B_0\oplus\bigoplus_{i=1}^t \Zp/p^{a+s_i}\Zp ,
+ \qquad 0\le t\le\Delta-u .
+\end{equation}
+Here $B_0$ is a fixed finite abelian $p$-group, $a\ge0$ is
+fixed, and $s_i$ are the Smith valuations of a Haar matrix over
+$\Zp$ with $t$ rows and $t+b$ columns. Some component with
+$t=\Delta-u$ has positive weight.
+\end{proposition}
+
+Thus the marginal exponent for $a_j$ is
+\begin{equation}\label{eq:marginals}
+ c_0=0,\qquad c_j=\eta+v_j(v_j+b),\quad
+ v_j=\max(0,j-u)\qquad(1\le j\le\Delta).
+\end{equation}
+For $j\ge u$ and $j\ge1$, $v_j(v_j+b)=j(j+1-H)$, the
+codimension from~\eqref{eq:highclosure}. The joint estimate
+involves the \emph{differences} $c_i-c_{i-1}$. Knowing the
+dimensions alone would not give this assertion about integral
+groups.
+
+\begin{corollary}\label{cor:moments}
+For a real $\lambda>0$ put
+\[
+ P=\max_{0\le j\le\Delta}(\lambda j-c_j),\qquad
+ q=\#\{0\le j\le\Delta:\lambda j-c_j=P\}-1 .
+\]
+For either choice of directions and every corresponding finite
+experiment,
+\begin{equation}\label{eq:moments}
+                 \mathbb E |B|^\lambda\asymp (r+1)^q p^{rP}.
+\end{equation}
+Here the constants can depend on $\lambda$. At infinite level,
+with size $+\infty$ allowed, the moment is finite exactly when
+$\lambda j<c_j$ for all $1\le j\le\Delta$. In the infinite minus
+experiment the moment of the order of the torsion subgroup is
+finite exactly when $\Delta=u$ or $\lambda<b+1$.
+\end{corollary}
+
+For example, suppose $p$ splits completely and $d\ge5$. Then
+$\Delta\ge1$ unconditionally. Under the hypotheses of this section
+the infinite minus experiment has finite mean and infinite second
+moment. With all directions the second moment is finite and the
+third infinite. For the finite experiments the respective critical
+moments grow linearly in $r$. In contrast, when $H\ge2$, the
+critical exponent with all directions is $1/(H-1)$. Indeed
+$c_j=1$ up to $j=u$, and thereafter $c_j/j>1/u$.
+
+\subsection{Local coordinates, including vanishing restrictions}
+
+We first work on the minus space, written as the kernel of
+$\pi=[R,-I_g]:W\to G$ in Lemma~\ref{lem:dualtest}, with the
+valuation coordinates grouped last. Put $n=|J|$. Consider the
+compact incidence space $Y$ over $\Qp$ of data
+\[
+      (\ell,[X]),\qquad
+      \ell=(\ell_j)_{j\in J},\quad \ell_j\in\PP(W_j),\qquad
+      0\ne X\in\bigoplus_{j\in J}\ell_j,\quad \pi X=0 .
+\]
+The projection $f:Y\to\PP(V^-)$ is an isomorphism wherever
+all the blocks $X_j$ are nonzero. This open set has full measure
+in $\PP(V^-)$. Choose local frames $v_j$ of $\ell_j$ by setting
+one coordinate to one, and write $X_j=z_jv_j$. Set
+\[
+          P_\ell=(\pi_j v_j)_{j\in J},\qquad
+          P_\ell z=0,\qquad z_e=1
+\]
+in a projective chart. At a chosen point let
+$k=n-\rk P_\ell\ge\max(1,H)$. Omit column $e$, which is
+determined by the others. Around a nonzero pivot minor of order
+$n-k$ of the remaining matrix take its Schur complement $T$,
+of size $(k-H)\times(k-1)$. It is zero at the point. Empty
+matrices are allowed throughout.
+
+\begin{lemma}\label{lem:lawchart}
+The $g$ equations $P_\ell z=0$ have independent differentials.
+On $Y$ the entries of $T$ together with the $z_j$ vanishing at
+the chosen point form part of a system of analytic coordinates.
+In particular $Y$ has dimension $d-1$, and the largest $k$ on
+$Y$ equals $\Delta+1$. In these coordinates the measure pulled
+back from $\PP(V^-)$ off the zero blocks is, on a sufficiently
+small box, a constant times
+\begin{equation}\label{eq:jac}
+                         \prod_{j\in J}|z_j|_p^{b_j-1}
+\end{equation}
+times coordinate Haar measure, where $b_j=\dim W_j$.
+\end{lemma}
+
+\begin{proof}
+A change of basis on $G$ makes all entries of $\pi$ independent
+over $F$. Indeed take a $g$ by $g$ matrix with entries independent
+over the countable $F(R)$, multiply on the left, and recover
+both matrices from the result. We may make this change before
+choosing pivots.
+
+First allow the entire map $\pi$ to vary. With the local frames
+chosen, its values on the $v_j$ are free columns, completed by
+its values on the other basis vectors of each block. Prescribe
+the equations $P_\ell z=0$, the entries of $T$ equal to zero,
+and the vanishing of the marked $z_j$. These form independent
+coordinate conditions on the total chart. Indeed one eliminates
+the column $e$, replaces the corner complementary to the pivot
+by its Schur complement and sets the marked coordinates to zero.
+On this smooth stratum the differential of projection to $\pi$
+is surjective at the point in question. To see this in the
+rational coordinates just described, take differentials over
+$F$ of the expressions for the entries of $\pi$. Their values
+in the space of K\"ahler differentials of $\Qp/F$ are independent
+by algebraic independence in characteristic zero. The Jacobian
+in the free coordinates therefore has full row rank. It follows
+by linear algebra that all the indicated equations still have
+independent differentials with $\pi$ fixed. The inverse function
+theorem gives the coordinates. Their total number on $Y$ is
+$\sum_j(b_j-1)+n-1-g=d-1$.
+
+Keeping $T=0$, one can move every zero $z_j$ off zero. With
+all $z_j\ne0$, $k=1+\delta(X)$ by Lemma~\ref{lem:partial}.
+Conversely a direction attaining $\Delta$ gives some point of
+$Y$ with $k\ge1+\Delta$, since at a zero block one may choose
+any line. This proves the assertion on the maximum.
+
+For the Jacobian, before imposing the $g$ equations, the map
+to $\PP(W)$ sends each block to $z_jv_j$. In these normalized
+charts its determinant up to sign is $\prod_j z_j^{b_j-1}$.
+On target and source take the same $g$ equation values
+$\pi X=P_\ell z$ as the first $g$ coordinates, possible on
+both sides by the submersion just proved. Restricting to their
+common zero fibre removes an identity block from the derivative.
+All invertible coordinate changes have locally constant absolute
+Jacobian on a small box. The projective probability measure has
+the same property relative to coordinate Haar measure. This gives
+\eqref{eq:jac}.
+\end{proof}
+
+\subsection{Integral elementary divisors on the incidence space}
+
+For each $v\mid p$ let $\mathcal C_v$ be the pro-$p$ completion
+of $K_v^\times$. A local line $\ell_j$ gives a rational character
+line $\ell_v$ on $\mathcal C_v$, using the same line at both
+members of a split pair and the minus subspace otherwise. Write
+$\ell_v^\perp$ for its \emph{integral} annihilator in $\mathcal C_v$.
+It contains the torsion. Form
+\[
+ Q_\ell=\mathcal A\Big/\sum_{v\mid p}
+         \im\bigl(\ell_v^\perp\longrightarrow\mathcal A\bigr).
+\]
+At all nonzero blocks this is $\Zp\oplus A_X$ by the central
+extension argument in Section~\ref{sec:problem}. At zero blocks
+it retains the auxiliary choice of lines. We keep the lattices
+given by class field theory, allowing arbitrary torsion and
+indices.
+
+\begin{lemma}\label{lem:matrixbox}
+Near the point in Lemma~\ref{lem:lawchart}, $Q_\ell$ is isomorphic
+pointwise to a fixed finite group, a free summand of rank $1+u$
+and the cyclic factors given by the Smith valuations of a matrix
+$D$ of size $(k-H)\times(k-1)$. A zero Smith entry contributes
+a free summand. The entries of $D$ replace those of $T$ as
+analytic coordinates and vanish at the centre.
+\end{lemma}
+
+\begin{proof}
+Take a fixed finite free presentation of $\mathcal A$. Append
+to the relation columns lifts of the generators of the local
+annihilators. These may be taken analytic and integral on a small
+box. In fact take fixed lifts of the images of generators of
+$\mathcal C_v$, including torsion generators. On its free part
+normalize a local line by a coefficient of maximal absolute
+value, and eliminate this coordinate. Write $M$ for the transpose
+of the resulting presentation matrix. Its columns are indexed
+by the generators in the original presentation.
+
+First work over the local ring of rational $p$-adic analytic
+germs, with $p$ invertible. Up to invertible row and column
+operations, adjoining identity matrices and padding by zero
+rows, $M$ is equivalent to
+\begin{equation}\label{eq:lawstable}
+                       [\,T\ \ 0\,]
+\end{equation}
+with one zero column. Here are the eliminations. The fixed
+relations first leave the domain $V$, mapping by restriction to
+the local character spaces modulo the given lines. At a split
+pair take the sum and difference. At nonsplit places separate
+the signs. This separates the cyclotomic column from the minus
+columns, also at $p=2$ over this ring. The cyclotomic column
+is nonzero at the centre. This is immediate at any nonsplit
+place. Otherwise if every line contained the trace character,
+the nonzero marked vector $X$ in the graph would contradict
+invertibility of $RT_0$. Eliminate that column.
+
+The minus map is $V^-\to W/\bigoplus\ell_j$. To see its
+equivalence with $P_\ell$, take the difference map
+\[
+                V^-\oplus\bigoplus_j\ell_j\longrightarrow W .
+\]
+Eliminating the second summand gives the minus map. Eliminating
+the first gives $P_\ell$ up to sign. The relation $P_\ell z=0$
+with $z_e=1$ gives one zero column. Eliminating the pivot gives
+\eqref{eq:lawstable}.
+
+Return to integral operations on $M$. Put the centre matrix
+in Smith form. On a small box one can eliminate all pivots that
+are nonzero at the centre, with fixed valuations, by integral
+row and column operations varying analytically. Indeed the first
+pivot still divides every entry, by shrinking the box, and
+the same argument applies at each subsequent step. This leaves
+a matrix $M_0$ with $k$ columns vanishing at the centre. The
+removed pivots contribute a fixed finite group.
+
+After padding rows, $M_0$ is left-right equivalent as an analytic
+germ over $\Qp$ to~\eqref{eq:lawstable}. To justify cancellation,
+suppose $U\diag(I,A)=\diag(I,B)V'$ with $A,B$ zero at the centre
+and $U,V'$ invertible. Evaluating there shows that $U_{21}$ and
+$V'_{12}$ vanish there, so both bottom diagonal blocks are
+invertible as germs. Now $U_{22}A=BV'_{22}$. The identity sizes
+agree by the rank at the centre.
+
+On shrinking again, in this last equivalence we may replace
+each outer invertible matrix by its value at the centre without
+changing the Smith factors. For a left factor $U(y)$ the matrix
+$U(y)U(0)^{-1}$ is an integral unit, and on the right use the
+opposite order. We are left with constant full column and full
+row factors on the two sides of $T$. Integral basis changes on
+the outside put these into rectangular form with square invertible
+blocks $U_0,V_0$ over $\Qp$ and otherwise zeros. This follows by
+clearing denominators and taking Smith form. Thus $D=U_0 T V_0$
+is integral on a small box, and its entries still give independent
+coordinates together with the marked zeros. The excess of the
+number $k$ of remaining columns over the smaller dimension of
+$D$ is $1+u$. This proves the lemma.
+\end{proof}
+
+We now obtain~\eqref{eq:mixture}. Partition the compact $Y$
+into finitely many disjoint coordinate boxes as above. One can
+first reserve a small box at a point with $k=1+\Delta$ and no
+zero blocks, by Lemma~\ref{lem:lawchart}. Then cover its clopen
+complement and refine differences of boxes into disjoint boxes
+in their respective charts. The factors in~\eqref{eq:jac} for
+unmarked coordinates are constant in absolute value and the
+other factors are independent of the $D$ coordinates. Conditional
+on each box, $D$ is uniform on a coset
+$D_0+p^a\operatorname{Mat}(\Zp)$, refining to a common precision
+within the box if necessary.
+
+In Smith bases for $D_0$, the pivots of valuation less than $a$
+remain fixed in valuation. Eliminate their block. Conditional
+on the other blocks, the lower corner is uniform in
+$p^a\operatorname{Mat}(\Zp)$ and taking the Schur complement
+translates it inside that same group. Indeed the two off-diagonal
+blocks are divisible by $p^a$ and the inverse pivot block has
+denominators dividing $p^{a-1}$ if it is present. Thus the
+remaining matrix divided by $p^a$ is Haar, with the difference
+of dimensions unchanged. It has full possible rank almost surely.
+Transposing if necessary and removing one free summand proves
+the mixture, including positive weight at the largest size by
+taking $D_0=0$ on the reserved box. The same description of
+$Q_\ell$ with one extra free summand holds if on the chosen
+partition we use ordinary coordinate volume with no Jacobian
+weight. We will use this observation for an upper bound.
+
+\subsection{The matrix probabilities}
+
+We give the short calculation needed for the joint tails.
+For more general formulae for Smith distributions see \cite{WS}.
+Take $s_1\ge\cdots\ge s_t\ge0$ in~\eqref{eq:mixture}, ordered
+by decreasing valuation. For integers $n_1\ge\cdots\ge n_t\ge0$,
+\begin{equation}\label{eq:matrixlaw}
+      \Pr(s_i\ge n_i\ \text{for all }i)\asymp
+      p^{-\sum_{i=1}^t(2i-1+b)n_i}.
+\end{equation}
+Indeed start at state $t$, with a Haar matrix of size
+$t\times(t+b)$. In state $h$ reduce modulo $p$ and let $h'$
+be $h$ minus the rank. Eliminate all unit pivots and divide
+the remaining block by $p$. The resulting matrix of size
+$h'\times(h'+b)$ is again Haar by the conditional translation
+argument just used. The next state is $h'$. The state at step
+$l\ge1$ is the number of $s_i\ge l$. All transitions downwards
+are possible. Staying at $h$ has probability $p^{-h(h+b)}$.
+
+The event asks to stay at or above $h_l=\#\{i:n_i\ge l\}$ at
+step $l$. Following these minimum states gives the lower bound,
+since at most $t$ strict drops are needed and
+\[
+          \sum_{l\ge1} h_l(h_l+b)=\sum_{i=1}^t(2i-1+b)n_i .
+\]
+For the upper bound split the steps into the at most $t$ runs
+with constant positive minimum $h$. The transition matrix
+restricted to states $h,\ldots,t$ is triangular with distinct
+diagonal entries and spectral radius $p^{-h(h+b)}$. Its powers
+are bounded in norm by a fixed constant times the corresponding
+powers of the radius. This proves~\eqref{eq:matrixlaw}.
+
+For the sum of the valuations there is even the identity of
+probability generating functions
+\begin{equation}\label{eq:matrixpgf}
+       \mathbb E Z^{\,\sum_i s_i}
+         =\prod_{i=1}^t\frac{1-p^{-b-i}}{1-p^{-b-i}Z}.
+\end{equation}
+Take the tall transpose. The minimum valuation in its first
+column is geometric with ratio $p^{-t-b}$. By row operations
+depending only on that column, concentrate it in the first
+position. The remaining lower block is still Haar. Each nonzero
+maximal minor uses the first row, so the minimum valuation of
+maximal minors is additive in this step. Induction gives the
+formula. In particular, after removing the free part, the
+infinite minus experiment has a rational generating function for
+the logarithmic order, with denominator dividing
+$\prod_{i=1}^{\Delta-u}(1-p^{-b-i}Z)$.
+
+Combining~\eqref{eq:mixture} and~\eqref{eq:matrixlaw} proves
+\eqref{eq:tails} for infinite minus directions. Fixed finite
+factors and bounded shifts affect the constants only. Indeed,
+beyond their bounded exponents the finite factors do not count
+toward any threshold, and bounded thresholds can be dropped for
+the upper bound. For the lower bound use the component of largest
+size, imposing the full thresholds on the unshifted valuations.
+This lower bound already holds on the reserved box with no zero
+blocks.
+
+\subsection{Uniform estimates for all the experiments}
+
+\begin{proof}[Proof of the remaining assertions of Proposition~\ref{prop:laws}]
+For $j>\Delta$, Proposition~\ref{prop:growthlevels} gives
+boundedness at finite levels. The same follows at infinite
+level by reduction along a tower. More precisely, let
+$J_\xi=\ker\xi$ and
+\[
+ N_r=\sum_v\bigl(\mathcal D_v\cap \xi^{-1}(p^r\Zp)\bigr),
+ \qquad N_\infty=\sum_v(\mathcal D_v\cap J_\xi)
+\]
+with $v\in S^*$. Let $e$ bound the indices of divisibility
+of the nonzero restrictions of $\xi$, so their images contain
+$p^e\Zp$. For $r\ge e$,
+\begin{equation}\label{eq:lawreduce}
+  N_r\subset N_\infty+p^{r-e}\mathcal A,\qquad
+  A_\xi/p^{r-e}A_\xi\text{ is a subquotient of } B(E_r),
+\end{equation}
+where $E_r$ is the corresponding layer. Indeed subtract an
+element of $p^{r-e}\mathcal D_v$ with the prescribed value at
+each nonzero restriction. Now $J_\xi$ is a direct summand
+of $\mathcal A$ and $J_\xi/(J_\xi\cap N_r)$ is a subgroup of
+$B(E_r)$. This proves~\eqref{eq:lawreduce}. For boundedness one
+may let $e$ depend on the tower.
+
+\medskip
+\noindent\emph{Lower bound.}
+On the reserved box in the minus space the depths $e$ are
+uniformly bounded. All local lines depend analytically on the
+global direction there, also under small perturbations in the
+full space where the lines of the two members of a split pair
+may separate. Using local annihilator generators as above, the
+presentation matrices for $\Zp\oplus A_\xi$ vary with bounded
+Lipschitz constants on a finite cover. A perturbation by
+$p^{m_1+c}\mathcal V$ therefore preserves the matrices modulo
+$p^{m_1}$ in these charts, for a fixed sufficiently large $c$.
+This preserves all the tests in~\eqref{eq:tails} by reduction
+of the presented groups. The depths stay uniformly bounded.
+
+For $\eta=1$ vary the cyclotomic coefficient in a ball of
+radius $p^{-m_1-c}$ in addition to the sampled minus vector.
+The sum of a fixed lattice in the cyclotomic line and
+$\mathcal V^-$ has finite index in $\mathcal V$. Thus this
+costs a factor comparable to $p^{-m_1}$ in probability. For
+the finite experiments use~\eqref{eq:lawreduce}, increasing
+$C_0$ by a constant. For the uniform choice of all cyclic
+layers we may restrict to the reductions of liftable characters
+at a cost bounded independently of $r$. Indeed write
+\[
+           \mathcal A\simeq \Zp^{d+1}\oplus \mathcal T,
+            \qquad p^\nu\mathcal T=0
+\]
+with $\mathcal T$ finite. For $r>\nu$ primitivity is determined
+by the free part and at most $|\mathcal T|$ choices are possible
+on the torsion subgroup. This proves the lower estimates.
+
+\medskip
+\noindent\emph{Upper bound, lifting several tests.}
+We can discard bounded $m_i$ at the end of the list, changing
+the desired bound by at most a constant. If all are discarded
+there is nothing to prove. All bounded losses of precision below
+depend only on the fixed field and prime. Use any fixed lattice
+norms, writing $O(p^{-m})$ for a vector of norm at most a
+fixed constant times $p^{-m}$.
+
+At finite level write $\chi:\mathcal A\to D_r$ for the sampled
+surjection. If the tests hold, there are maps
+\[
+                 y_i:\mathcal A\longrightarrow D_{m_i-C}
+\]
+such that together with $\chi$ they are independent modulo $p$
+and on each $\mathcal D_v$ they factor through $\chi|_{\mathcal D_v}$.
+Indeed apply the argument of~\eqref{eq:upcompare} simultaneously,
+starting with a surjection from $B(E)$ onto $\bigoplus_iD_{m_i}$.
+Reduction by $C$ kills the relation coming from the lift of
+$1\in D_r$, and $m_1-C\le r$. At infinite level use the same
+argument with $\chi=\xi$ and a section of $\xi$.
+
+Reduce the precisions once more by $\nu$, so the characters
+on $\mathcal T$ are zero, and take integral lifts of the free
+coordinates. Denote the resulting forms in $\mathcal V$ by
+$x,y_i$ with $x$ lifting $\chi$ to the retained precision. In
+the tower experiments take $x=\xi$. In the uniform finite
+experiment the free lift $x$ may be taken Haar on primitive
+vectors, by choosing all further digits uniformly. Here we can
+assume $r>\nu$ by the bound $m_1\le r+C$. In every case the
+forms still constitute a primitive frame, meaning linearly
+independent reductions in $\mathcal V/p\mathcal V$.
+
+At each $v\mid p$ there is a single rational line in $W_v$
+within $O(p^{-m_1})$ of $L_v x$ and within $O(p^{-m_i})$ of
+each $L_v y_i$. To see this before lifting, identify the image
+of $\chi|_{\mathcal D_v}$ with a cyclic group $D_h$ or with
+$\Zp$. The restrictions all come from scalar multiples of the
+map to this group, taking the multiples at their respective
+precisions. For $D_h\to D_l$ the scalar is divisible by
+$p^{\max(l-h,0)}$, so any lift of the generator character works.
+Pull back to $\mathcal C_v$ and lift its free coordinates once.
+The span of that vector works, with any line allowed for a zero
+vector. The precision losses in passing to the free lifts on
+$\mathcal A$ are bounded as above. This argument gives common
+local lines even when $\chi$ is very small locally.
+
+\medskip
+\noindent\emph{The cyclotomic coordinate.}
+Write $x=(a,X)$, $y_i=(d_i,Y_i)$ in the rational sign splitting,
+with the first coordinate cyclotomic. The local exterior products
+of $x,y_i$ are $O(p^{-m_i})$ since the vectors are bounded
+and close to common lines. It follows that
+\begin{equation}\label{eq:lawplus}
+         aY_i-d_i X=O(p^{-m_i}),\qquad
+         a=O(p^{-m_1}),\qquad d_i=O(p^{-m_i}).
+\end{equation}
+Indeed take the odd component of the exterior products at
+nonsplit places and the difference at each split pair. These
+give the exterior products of the trace character with the
+restrictions of $aY_i-d_iX$, up to fixed nonzero factors.
+This linear map on $V^-$ is injective by the proof of
+Lemma~\ref{lem:partial} and has a bounded left inverse. This
+proves the first estimate, which also estimates $ay_i-d_i x$
+in the full space. Since the frame is primitive, the coefficients
+are bounded by a constant times the norm of that combination,
+giving the other two estimates. No integral sign splitting is
+required. For sufficiently large retained thresholds $X,Y_i$
+are now a primitive frame in $\mathcal V^-$.
+
+\medskip
+\noindent\emph{Returning to the incidence space.}
+At each split pair keep the line at the selected member. At a
+nonsplit place project the line to the minus space, choosing any
+minus line for zero projection. In view of~\eqref{eq:lawplus}
+we obtain $\ell_j\subset W_j$ approximating the blocks of $X$
+to $O(p^{-m_1})$ and of $Y_i$ to $O(p^{-m_i})$. We claim that
+for some $y\in Y$,
+\begin{equation}\label{eq:tube}
+      \operatorname{dist}([X],f(y))=O(p^{-m_1}),\qquad
+      a_{i+1}(Q_{\ell(y)})\ge m_i-c' \quad(1\le i\le j)
+\end{equation}
+with fixed $c'$. Use the usual projective distance from a
+lattice, for which balls at an integral precision correspond
+to directions modulo that power of $p$.
+
+In fact take points on the chosen lines approximating the blocks
+of $X$ and collect them into a marked vector. It has norm bounded
+above and away from zero. In normalized charts the equations
+$P_\ell z=0$ hold to $O(p^{-m_1})$. They are a submersion along
+their zero set by Lemma~\ref{lem:lawchart}. The ambient bundle
+of projective marked vectors is compact. Thus all sufficiently
+good approximations are in finitely many such coordinate
+neighbourhoods, and setting the equation coordinates to zero
+moves both the lines and the direction by $O(p^{-m_1})$.
+This gives $y$ and the first assertion.
+
+For the second, apply the integral transposed presentation $M$
+at $y$ to the frame $X,Y_1,\ldots,Y_j$. Its columns of values
+are respectively $O(p^{-m_1}),O(p^{-m_1}),\ldots,O(p^{-m_j})$.
+Indeed the fixed relations vanish and the other evaluations
+use bounded generators killing the adjusted lines. The frame
+is still primitive in the dual of the free presentation since
+$\Hom(\mathcal A,\Zp)$ is saturated there. For threshold $m_i-c'$
+the first $i+1$ vectors thus give a surjection of $Q_{\ell(y)}$
+onto $D_{m_i-c'}^{\,i+1}$. This proves~\eqref{eq:tube}.
+
+Finally, in the coordinate boxes of $Y$ used above cover the set
+of witnesses by the balls of radius $p^{-m_1}$ that meet it.
+These balls can be taken disjoint within each box. All of their
+points satisfy the Smith tests in~\eqref{eq:tube} with an
+additional constant loss, since $M$ is Lipschitz. Their total
+unweighted volume is bounded above by a constant times
+\[
+                  p^{-\sum_{i=u+1}^j(2(i-u)-1+b)m_i}
+\]
+by the unweighted version of the mixture and~\eqref{eq:matrixlaw}.
+The same bound applies to the possible directions $[X]$.
+Indeed each such ball maps under the Lipschitz $f$ into a ball
+of radius $O(p^{-m_1})$, and enlarging this by the error in
+\eqref{eq:tube} costs only a constant in volume since both spaces
+have dimension $d-1$. For $\eta=1$ the first scalar in
+\eqref{eq:lawplus} costs a further factor $O(p^{-m_1})$.
+This follows by comparing Haar measure in the two coordinates
+with that of the full lattice, as in the lower bound. The proof
+of~\eqref{eq:tails} is complete.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:moments}]
+Up to constants the moment is obtained by summing
+\[
+      p^{\lambda\sum_i m_i}
+         \Pr(a_i(B)\ge m_i\text{ for }1\le i\le\Delta)
+      \quad\text{over } m_1\ge\cdots\ge m_\Delta\ge0 .
+\]
+Indeed the group has bounded generator number and only the
+first $\Delta$ indices can be unbounded. For fixed indices
+the largest term in the corresponding sum of weights gives
+the desired power of their product of orders, and dropping
+the ordering gives a product of geometric sums bounding it
+from above. At infinity use truncation and monotone convergence.
+The case $\Delta=0$ gives bounded groups throughout.
+
+At level $r$ use the bound $m_1\le r+C$ for the upper estimate
+and take $m_1\le r-C_0$ for the lower. For either cutoff $R$
+put $l_i=m_i-m_{i+1}$ with $m_{\Delta+1}=0$, and $l_0=R-m_1$.
+Formula~\eqref{eq:tails} gives a sum comparable to
+\[
+               \sum_{\substack{l_i\ge0\\\sum_{i=0}^\Delta l_i=R}}
+                   p^{\,\sum_{i=0}^\Delta(\lambda i-c_i)l_i}.
+\]
+Factor out $p^{RP}$. The indices strictly below the maximum
+give convergent geometric sums. Distributing the rest among
+the $q+1$ maximizing indices costs at most $\binom{R+q}{q}$,
+and setting all nonmaximizing coordinates to zero attains
+that count. This proves~\eqref{eq:moments}. Without a cutoff
+the positive-index gap variables are independent summation
+indices, yielding the stated strict inequalities. For minus
+torsion use~\eqref{eq:matrixpgf} at $Z=p^\lambda$ in the
+mixture, recalling the positive weight of the largest size.
+\end{proof}

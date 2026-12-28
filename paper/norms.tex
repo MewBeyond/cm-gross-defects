@@ -1,0 +1,361 @@
+\section{Norms and locally cyclic extensions}\label{sec:norms}
+
+The same exterior equations distinguish the two fields in a
+second local-to-global problem. They now apply to arbitrary
+alternating forms. Restricting to decomposable forms would miss
+the first failure over $K_1$.
+
+\subsection{An interpretation of the closure}
+
+For any finite Galois extension $E/K$ of number fields put
+\[
+ \mathfrak K(E/K)=
+ (K^\times\cap N_{E/K}\mathbb A_E^\times)/N_{E/K}E^\times .
+\]
+The intersection is in the ideles of $K$. The Hasse norm
+principle holds exactly when this group vanishes. If
+$\Gamma=\Gal(E/K)$ is abelian with decomposition groups
+$\Gamma_v$, Tate's theorem gives
+\begin{equation}\label{eq:tate}
+ \mathfrak K(E/K)^\vee =
+ \{\,b\in\Hom(\textstyle\bigwedge^2\Gamma,\Q/\Z)
+             \mid b(\Gamma_v,\Gamma_v)=0\ \text{for all }v\,\}.
+\end{equation}
+Here $\vee$ is the character dual. Indeed the obstruction is the
+Tate--Shafarevich group of the norm one torus and its dual is the
+kernel on third cohomology with integral coefficients.
+The identification with alternating forms is natural by the
+universal coefficient theorem and the second homology formula
+for abelian groups \cite[Theorem 6.1 and Lemma 6.4]{FLN}.
+All unramified places have cyclic image, as do the infinite places.
+Write $C_j=\Z/p^j\Z$, with $C_0$ trivial, in this section.
+
+\begin{proposition}\label{prop:thin_norm}
+Let $K$ be any number field and $p$ any prime. Let $U\subset V$
+be a $t$-dimensional subspace, $t\ge2$, and $E_\infty/K$
+the corresponding $\Zp^t$-extension. Put $\Gamma_\infty=
+\Gal(E_\infty/K)$ and let $E_j$ correspond to $p^j\Gamma_\infty$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $U$ is thin.
+\item All finite subextensions are locally cyclic, meaning that
+every decomposition group is cyclic.
+\item For arbitrarily large $j$ the group $\mathfrak K(E_j/K)$
+has order $p^{j\binom{t}{2}}$.
+\end{enumerate}
+When they hold, $\mathfrak K(E_j/K)\simeq C_j^{\binom{t}{2}}$
+for every $j$. Consequently the closure in Theorem~\ref{thm:A}
+is exactly the set of directions contained in extensions as in
+(2) with $t=r+1$.
+\end{proposition}
+\begin{proof}
+Quotient the maximal abelian pro-$p$ group unramified outside
+$p$ by the common kernel of $U$. Its image is a compact
+$\Zp$-lattice of rank $t$ in $U^\vee$ (here the linear dual).
+Every local image $\Delta_v$ has rank $\dim L_vU$ at $v\mid p$.
+This proves the equivalence of (1) and (2), since independent
+vectors remain nonproportional in all sufficiently deep quotients,
+as seen from a nonzero minor.
+
+In fact write $c=\binom t2$ and let
+$p^{d_1},\ldots,p^{d_l}$ be the nonzero elementary divisors of
+\[
+ \bigoplus_{v\mid p}\textstyle\bigwedge^2_{\Zp}\Delta_v
+          \longrightarrow \textstyle\bigwedge^2_{\Zp}\Gamma_\infty .
+\]
+By~\eqref{eq:tate},
+\begin{equation}\label{eq:smith_norm}
+ \mathfrak K(E_j/K)\simeq
+     C_j^{c-l}\oplus\bigoplus_{i=1}^l C_{\min(j,d_i)} .
+\end{equation}
+Indeed the dual annihilates the image modulo $p^j$ and duality
+preserves elementary divisors. Thus (3) is equivalent to $l=0$,
+which is (1). Apply Theorem~\ref{thm:A} for the last assertion.
+\end{proof}
+
+In particular the largest rank of a locally cyclic tower is one
+plus the largest defect, by Lemma~\ref{lem:realize}. This gives
+unconditional lower bounds from Theorem~\ref{thm:B}. Under the
+assumptions of Theorem~\ref{thm:D} that rank is at most
+$\lfloor\sqrt d\rfloor$, since $Q\ge k^2$. In degree eight
+the two punctured lines in Theorem~\ref{thm:G} give exactly
+two locally cyclic towers of rank two on the second side. The
+deleted directions still belong to those towers. On the first
+side there are none.
+
+\subsection{The obstruction in every abelian quotient}
+
+Return to $K_1,K_2$ and $p=101$. Let $T^-$ be the
+$\Zp^4$-extension of $K_1$ cut out by the minus characters.
+On $K_2$, write $T_1,T_2$ for the two rank two towers above,
+ordered by the roots $66,71$ of~\eqref{eq:pf} modulo $p$.
+Write $T[j]$ for the field at level $j$ in any of these towers,
+with $T[0]=K$. In each case the characters giving the indicated
+tower span a direct summand of the integral character lattice.
+
+\begin{proposition}\label{prop:knots}
+Let $E/K$ be any finite abelian $p$-extension unramified away
+from $p$. Put $m(T)=\max\{j\mid T[j]\subset E\}$.
+Then
+\begin{equation}\label{eq:knots}
+ \mathfrak K(E/K)\simeq
+ \begin{cases}
+      C_{m(T^-)}^2, & K=K_1,\\
+      C_{m(T_1)}\oplus C_{m(T_2)}, & K=K_2 .
+ \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use any $r\ge1$ with $p^r\Gamma=0$, and write $N$ for the
+kernel of the map $\mathcal A/p^r\mathcal A\to\Gamma$ in
+Section~\ref{sec:finite}. Identify the source with $D_r^5$
+using coordinates dual to~\eqref{eq:intsign}. At the eight
+places the local generators are
+\[
+       (1,\pm e_i),\qquad(0,\pm M_{i,*}) \qquad (0\le i\le3),
+\]
+with rows regarded as column vectors. Pull back the alternating
+forms in~\eqref{eq:tate}, taking values in $p^{-r}\Z/\Z\simeq D_r$.
+A form on $D_r^5$ descends precisely when $N$ lies in its radical.
+Write its matrix as
+\[
+           \begin{pmatrix}0&c^{\top}\\-c&H\end{pmatrix}.
+\]
+The two signs yield $\pm(Mc)_i+e_i^{\top}H M_{i,*}=0$.
+Thus $c=0$ since $2$ and $\det M$ are units. The four equations
+left for the six upper entries of $H$ are exactly the equations
+preceding~\eqref{eq:pf}. They have solution $H=XA+YD$, where
+we use the same letters for the alternating matrices. This solves
+all local tests before imposing the radical condition.
+
+For $K_1$, every primitive combination of $A,D$ has unit
+Pfaffian. Indeed the affine polynomial has no root modulo $p$
+and the leading coefficient is a unit. Hence for $w\in D_r^4$
+\[
+            Hw=0\quad\Longleftrightarrow\quad Xw=Yw=0 .
+\]
+To see this, factor out whichever of $X,Y$ divides the other and
+apply the inverse of the remaining matrix. This works also when
+both vanish. The largest $j\le r$ such that the minus projection
+of $N$ lies in $p^jD_r^4$ is $m(T^-)$. Thus both coefficients
+range independently over $p^{r-m(T^-)}D_r$.
+
+For $K_2$ the difference of the lifted roots is a unit. We can
+therefore write $H$ uniquely as a linear combination of
+$A+zD$ at the two roots. By~\eqref{eq:bases} each such matrix is
+$uv^{\top}-vu^{\top}$ for the two columns $u,v$ of
+$P_z$. The four columns together form a basis. Thus $Hw=0$
+if and only if each coefficient kills both components of
+$P_z^{\top}w$ for its own root. For all $(a,w)\in N$ this
+requires the coefficient for $T_i$ to lie in $p^{r-m(T_i)}D_r$.
+Both assertions now follow by duality.
+\end{proof}
+
+It follows that the minimal failing extensions under inclusion are
+$T^-[1]$ on the first side and $T_1[1],T_2[1]$ on the second.
+Their groups are $C_1^4$ and $C_1^2,C_1^2$, respectively. This
+proves Theorem~\ref{thm:I}. In particular failure need not be
+witnessed on a bicyclic subextension. Over $K_1$, all proper
+subextensions of $T^-[1]$ satisfy the principle, whereas the
+obstruction for $T^-[1]$ has rank two.
+
+\subsection{Counts by degree and by group}
+
+All the following counts keep the allowed ramification fixed and
+count fields over the indicated base. Set
+\[
+ L_n=\prod_{j=1}^4\frac{p^{n+j}-1}{p^j-1}\quad(n\ge0),\qquad
+ L_n=0\quad(n<0).
+\]
+
+\begin{corollary}\label{cor:knotcount}
+Among the $L_n$ extensions of degree $p^n$ in
+Proposition~\ref{prop:knots}, the number with $m(T^-)\ge a$ is
+$L_{n-4a}$ over the first field. On the second the number with
+$m(T_1)\ge a,\ m(T_2)\ge b$ is $L_{n-2a-2b}$, for all
+$a,b\ge0$. Consequently the limiting proportions failing the
+Hasse norm principle as $n\to\infty$ are
+\[
+            p^{-16}\qquad\text{and}\qquad 2p^{-8}-p^{-16}.
+\]
+The two depths over the second field are asymptotically
+independent.
+\end{corollary}
+\begin{proof}
+By reciprocity we count sublattices of $\Zp^5$. For rank $t$,
+project to the last coordinate. If the intersection with the
+first $t-1$ coordinates has index $p^u$ there and the image has
+index $p^v$, then the total index is $p^{u+v}$ and a lift of
+$p^v$ can be chosen in $p^u$ ways modulo the intersection.
+Thus the generating function in rank five is
+$\prod_{i=0}^4(1-p^i X)^{-1}$. Its coefficient $l_n$ satisfies
+$(p^n-1)l_n=(p^{n+4}-1)l_{n-1}$ for $n\ge1$ by comparing
+the series at $X$ and $pX$, so $l_n=L_n$.
+
+Containing a fixed extension of degree $p^h$ means choosing a
+sublattice of relative index $p^{n-h}$ in another rank five
+lattice. For the compositum $T_1[a]T_2[b]$ use $h=2a+2b$
+by complementarity. Finally $L_{n-h}/L_n\to p^{-4h}$.
+Apply inclusion-exclusion to the two first layers.
+\end{proof}
+
+There is also a formula conditional on the isomorphism type
+$G$ of $\Gamma$. Let $q(H,D)$ count subgroups of $H$ with
+quotient isomorphic to $D$. Take $D=C_a^4$ on the first side,
+$D=C_a^2\oplus C_b^2$ on the second. The two tail probabilities
+in the corollary, now for a uniform choice among fields of type
+$G$, become
+\begin{equation}\label{eq:group_tail}
+             \frac{q(G,D)}{q(\Zp^5,D)} .
+\end{equation}
+Indeed count pairs of nested kernels giving the two quotients.
+Each kernel giving $G$ has $q(G,D)$ choices for the larger
+kernel. The group $\mathrm{GL}_5(\Zp)$ acts transitively on the
+kernels giving $D$ by Smith normal form. This proves the formula
+for every $G$ generated by at most five elements, including when
+the numerator vanishes. The counts $q(H,D)$ can be evaluated by
+dividing the number of surjections by $|\operatorname{Aut}D|$.
+
+\subsection{When a cyclic subfield detects local cyclicity}
+
+For a finite abelian $p$-extension $E/K$ of exponent $p^a$ with
+$a\ge1$ and unramified away from $p$, let $F/K$ be a cyclic
+subextension of degree $p^a$. In this subsection we require all
+real places to stay real, also when $p=2$. Say that $F$ detects $E$ if all
+primes above $p$ split completely in $E/F$.
+
+\begin{lemma}\label{lem:detected}
+Suppose $C(K)=0$ and there are at most $p$ places above $p$.
+Then $E/K$ is locally cyclic if and only if some $F$ detects $E$.
+For a fixed $F$, detected extensions $E$ correspond exactly to
+quotients of $C'(F)_{\Gal(F/K)}$ counted by kernel, with
+$\Gal(E/F)$ the indicated quotient.
+\end{lemma}
+\begin{proof}
+If $F$ detects $E$, each local group at $p$ embeds in the
+cyclic quotient. Conversely suppose these groups are cyclic.
+Write $\Gamma=\Gal(E/K)$ and
+$H=\Hom(\Gamma,C_a)$. For each nontrivial local group select
+a generator of its subgroup of order $p$. Nonvanishing on this
+element excludes a hyperplane in $H/pH$. Indeed some character
+is nonzero there by finite abelian duality. At most $p$
+hyperplanes do not cover this vector space, since all contain
+zero. The local groups generate $\Gamma$ by $C(K)=0$, so at
+least one has order $p^a$. A character outside the union is
+then surjective and injective on every local group. It gives $F$.
+
+For the last assertion take the maximal abelian unramified
+$p$-extension of $F$ split at $p$, then pass to coinvariants.
+The resulting extension of $K$ is abelian by the central
+extension argument of Lemma~\ref{lem:finite}. Its exponent divides
+$p^a$ since it is generated by the local groups at $p$ and they
+embed in $\Gal(F/K)$. This proves both directions and keeps
+the exponent fixed.
+\end{proof}
+
+\subsection{Weak approximation and two unequal exponents}
+
+For a torus, weak approximation means density of rational points
+in the product of the local points. Consider the norm one torus
+of $E/K$ and write $A(E/K)$ for the quotient of that product
+by the closure. Voskresenski\u{\i}'s sequence
+\cite[Theorem 6.2]{FLN} gives
+\begin{equation}\label{eq:weak_orders}
+      |A(E/K)|\cdot|\mathfrak K(E/K)|=
+                |\textstyle\bigwedge^2\Gamma| .
+\end{equation}
+In particular local cyclicity implies weak approximation by
+\eqref{eq:tate}. The converse can fail even in the present
+restricted family.
+
+\begin{proposition}\label{prop:weak}
+In Proposition~\ref{prop:knots}, suppose $\Gamma$ is noncyclic.
+Weak approximation holds precisely over $K_2$ for
+$\Gamma\simeq C_a\oplus C_b$ with $a\ge b\ge1$ and
+$E\supset T_i[b]$ for one of $i=1,2$. For each $i$ count these
+extensions, and among them those which are locally cyclic.
+If $a=b$ both counts are one. For $l=a-b>0$ the counts are
+\begin{align}
+   W_l&=(p+1)p^{4l-1},\nonumber\\
+   J_l&=p^{4l-1}\left(p-3+4\left((p-1)
+          \sum_{j=1}^{l-1}p^{-3j}+p^{1-3l}\right)\right).
+   \label{eq:localcount}
+\end{align}
+For $l=1$ the difference is $4(p^3-p)$.
+\end{proposition}
+\begin{proof}
+Equality of the two orders on the right and left of
+\eqref{eq:weak_orders} with $|A(E/K)|=1$ says that all
+alternating forms are locally trivial. For $g$ generators in a
+minimal generating set of $\Gamma$, its exterior square requires
+$\binom g2$ generators, by reduction modulo $p$.
+Proposition~\ref{prop:knots} forces $g\le2$, so $g=2$.
+This rules out containment of $T^-[1]$ or of $T_1[1]T_2[1]$.
+For $\Gamma=C_a\oplus C_b$ the exterior square is $C_b$.
+The condition in the proposition follows. Conversely this
+condition suffices, again by~\eqref{eq:knots}. The case $a=b$
+follows at once.
+
+Let $l>0$. Use characters written at level $a$ and the
+decomposition $P\oplus P'$ of Section~\ref{sec:finite}, with
+$P$ giving $T_i$. The character group for $E$ is generated by
+$p^l P$ and one character
+\begin{equation}\label{eq:lift_pair}
+     \xi=(p^b A,u+p^b v),\qquad
+     u\in P\bmod p^a\ \text{primitive},\qquad
+     (A,v)\in(\Zp\oplus P')\bmod p^l .
+\end{equation}
+Indeed the $p^b$-torsion in the group must equal $p^lP$
+and $p^l\xi$ must be primitive therein. Conversely the group
+so generated has the required type, since completing $u$ to a
+basis supplies an independent generator of order $p^b$.
+There are $(p^{2a}-p^{2a-2})p^{3l}$ choices in~\eqref{eq:lift_pair}.
+Each field occurs $(p^a-p^{a-1})p^b$ times, once per character
+of order $p^a$. Division gives $W_l$.
+
+Let $j=\max_s\min(l,\nu(u_s))$, with $s$ ranging over the four
+rows. If $j>0$ there is only one row attaining it. We claim
+that $E$ is locally cyclic precisely when
+\begin{equation}\label{eq:both_lift}
+       \nu(A),\nu(v_s)\ \ge\ \min(l,\nu(u_s))
+                         \qquad\text{for each }s .
+\end{equation}
+Here valuations on $D_l$ are truncated at $l$.
+Every other generator of order $p^a$ is a unit multiple of
+$\xi$ plus an element of $p^lP$. Thus the right hand side and
+both divisibility tests are invariant. If $E$ is locally cyclic,
+Lemma~\ref{lem:detected} gives a detecting $F$. The corresponding
+generator has $|B_a|\ge p^b$, so Proposition~\ref{prop:depth}
+implies~\eqref{eq:both_lift}. The plane there must be $P$ by
+reduction modulo $p$.
+
+Conversely, if some $u_s$ vanishes modulo $p^l$, change $u$ by
+an element of $p^l P$ so that $\nu(u_s)=l$. This is possible
+because that row has a unit and $a>l$. Then every row has
+valuation at most $l$, so the new generator defines $F$ with
+$|B_a|\ge p^b$ by Proposition~\ref{prop:depth}.
+Since $B_a$ is cyclic, $F$ detects a unique extension $E'$ with
+$[E':F]=p^b$. The group over $K$ has type $C_a\oplus C_b$
+because a lift of a cyclic generator of order $p^a$ still has
+order $p^a$. By local cyclicity this extension satisfies weak
+approximation. Therefore it contains $T_h[b]$ for some $h$,
+necessarily $i$ by the nonzero reduction of the generator of
+$F$. The compositum $FT_i[b]$ is $E$ by~\eqref{eq:lift_pair},
+so equality of degrees gives $E'=E$. This proves the claim.
+
+Among primitive $u$ there are $p-3$ projective residues avoiding
+the four rows, with no extra condition. Given one of the other
+four residues, $j$ has probabilities $(p-1)p^{-j}$ for
+$1\le j<l$, and $p^{1-l}$ for $j=l$, by lifting in two
+independent row coordinates. At that row the two independent
+conditions on $A,v_s$ have probability $p^{-2j}$. Weighting
+$W_l$ by these fractions proves~\eqref{eq:localcount}.
+\end{proof}
+
+For a further check count incidences $(F,E)$ with $F$ detecting
+$E$ in this proof. If $j<l$, all $p^b$ cyclic subfields of degree
+$p^a$ detect $E$. At $j=l$, exactly $(p-1)p^{b-1}$ do, since the
+row of a generator must have valuation exactly $l$. At $a=b$
+there are $(p-3)p^{a-1}$ detecting subfields on each side of
+the pair of planes. With both planes included these counts give
+exactly~\eqref{eq:law} with $r=a,m=b$.

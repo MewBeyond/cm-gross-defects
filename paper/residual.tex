@@ -1,0 +1,434 @@
+\subsection{A residual line test for global support}\label{sec:residual}
+
+A reduction at $p$ gives more information than a calculation at
+the augmentation prime. We give a test which also bounds the
+ordinary class groups in a whole three-variable tower. The
+arithmetic examples below require no logarithm hypothesis.
+
+Let $K$ be CM of degree $2d$, $d\ge4$, let $p\ge5$ split
+completely, and make two assumptions.
+\begin{enumerate}
+\item The maximal abelian pro-$p$ extension unramified away from
+$p$ has group $\mathcal A=\Zp e_+\oplus L$, with $L=\Zp^d$.
+The local vectors are $u_{i,\pm}=(1,\pm e_i)$ in inertia and
+$v_{i,\pm}=(0,\pm M_{i,*})$ as in Section~\ref{sec:three}, where
+$M\in\mathrm{GL}_d(\Zp)$. We use the same actions of complex
+conjugation and the same cyclotomic coordinate.
+\item For a chosen direct summand $H\subset L$ of rank $b=d-2$,
+let $x,y$ be a basis of its annihilator modulo $p$ in
+$(L/pL)^\vee$. With $M$ reduced modulo $p$, put
+\[
+        D(z)=\operatorname{diag}(z)M-\operatorname{diag}(Mz).
+\]
+On the entire line over $\overline{\Fp}$ require
+\begin{equation}\label{eq:avoid}
+    \operatorname{rank}D(sx+ty)=d-1\qquad ([s:t]\in\mathbf P^1).
+\end{equation}
+\end{enumerate}
+In the second assumption we use the coordinate identification
+of a character with a column. The maximum possible rank is
+$d-1$ since $D(z)z=0$. The test excludes every thin two-space
+through a point of the line, even at points with silent pairs.
+In the first assumption the group is already torsion free, so
+$\mathcal B=\mathcal A$. The rank and absence of torsion also
+give freeness of the maximal pro-$p$ group as in
+Section~\ref{sec:three}.
+
+\begin{proposition}\label{prop:sections}
+Let $N=d(d-3)/2$. The minimum number of generators of $X$ over
+$\Zp[[H]]$ lies between $N+d-4$ and $(d-2)(d-3)$. The support
+over $\Lambda$ has codimension at least three. More precisely
+\begin{align}
+ X_H/JX_H&\simeq\Zp^N,\qquad JX_H/J^2X_H\simeq\Zp^{d-4},
+       \qquad J^{d-3}X_H=0, \label{eq:twoquot}\\
+ \dim_{\Fp} J^iX_H/(pJ^iX_H+J^{i+1}X_H)
+       &\le \max(0,d-3-i)\qquad (i\ge1). \label{eq:piece}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Write $k=\Fp$ and $V=L/pL$. First form the universal graded
+presentation over $k$ given by~\eqref{eq:koszul} after killing
+the variables from $H$. As in the preceding proof it surjects
+onto $\bigoplus_{i\ge0}J^iX_H/(pJ^iX_H+J^{i+1}X_H)$. This time
+$\Pi'=X$ integrally. There is no need to invert $p$. In particular
+the local relations come from commuting local generators, and
+$J^iX_H/J^{i+1}X_H$ is generated over $\Zp$ by monomials of
+degree $i$ applied to degree zero. The two signs give
+$e_+\wedge V=0$ because $2M$ is invertible. Jacobi then kills
+the variable $e_+$ on the generators. Thus we can work over
+$S=k[s,t]$ with generator space
+\[
+      W=\bigwedge\nolimits^2 V\ \big/
+        \langle e_i\wedge M_{i,*}:1\le i\le d\rangle.
+\]
+The variable of $u\in V$ acts as $s x(u)+t y(u)$.
+
+Let $W_H$ be the image of $\bigwedge^2(H/pH)$ in $W$.
+Both variables kill $W_H$ by the relations with two arguments
+from $H/pH$. Choose a pair of lifts of the dual basis to
+complement $H/pH$ in $V$. After quotient by $W_H$, the only
+remaining relations are those with that pair and one member
+of a basis of $H/pH$. This gives a matrix of linear forms
+of size $q$ by $b$, with
+\[
+             q=\dim W/W_H\ge N-\binom b2=b-1 .
+\]
+It has rank $q$ at every geometric point of the line. Indeed a
+functional on the fibre before removing $W_H$ is exactly a form
+$z\wedge u$ with $z=sx+ty$ and $D(z)u=0$, by the same calculation
+as for~\eqref{eq:koszul}. Removing $W_H$ does not change the
+fibre there. By~\eqref{eq:avoid} all these forms are zero.
+
+In particular $q\le b$. Equality is impossible since a homogeneous
+determinant of positive degree has a projective zero over the
+algebraic closure. Thus $q=b-1$, $\dim W=N$ and
+$\dim W_H=\binom b2$. The signed maximal minors of the matrix
+have no common factor. They generate the kernel over $S$, since
+they span it over the fraction field and a denominator in lowest
+terms must divide every minor. This gives the resolution
+\[
+    0\longrightarrow S(-b)\longrightarrow S(-1)^b
+       \longrightarrow S^{b-1}\longrightarrow \mathcal M
+       \longrightarrow 0
+\]
+for the presentation after removing $W_H$. Its Hilbert function
+is $\max(0,b-1-i)$ in degree $i\ge0$. Adding back $W_H$ only
+changes degree zero. This proves~\eqref{eq:piece}.
+Compact Nakayama applied to $J^{d-3}X_H$ now gives its vanishing.
+The argument is the same as in Proposition~\ref{prop:iw}.
+
+The dimensions in degrees zero and one also give the integral
+ranks. Indeed the $d$ rows giving the relations on the minus
+wedges are independent modulo $p$, as are the $\binom b2$
+images from $H$. After killing the latter, the $b$ linear
+relations are independent in degree one by the resolution
+($b\ge2$). Thus the integral presentations in these two degrees
+are free of ranks $N,d-4$ by unit pivots. These are precisely
+$W_\infty$ and $T_\infty(H)$ in the notation of~\eqref{eq:iw}
+with $d$ in place of four. In the second presentation the
+relations with two entries from $H$ kill both variables times
+the image from $H$, even before imposing any wedge relation
+on the generator space.
+
+The realization in the proof of Proposition~\ref{prop:iw}
+works in this dimension as well. At each exponent keep all
+of $W_\infty$ modulo $p^r$ and impose $H$ only on the first
+tensor argument. The two signs have the same middle components
+after averaging. The $d$ choices of $\tau(e_+,M_{i,*})$ can be
+made independently since $M$ is invertible. Thus the model
+realizes both reductions at once, and intersection over $r$
+proves~\eqref{eq:twoquot}.
+
+The number of generators sought is $\dim_k X_H/pX_H$ by
+compact Nakayama. The first two free quotients give the lower
+bound since the degree zero quotient is free and the extension
+splits over $\Zp$. Summation in~\eqref{eq:piece} gives the
+upper bound $N+\binom{d-3}2=(d-2)(d-3)$. As before, the
+annihilator quotient is finite over $\Zp[[H]]$, of dimension
+at most $d-1$, whereas $\dim\Lambda=d+2$.
+\end{proof}
+
+\subsection{Recognizing and counting suitable lines}\label{sec:linecount}
+
+There is a single determinant test for~\eqref{eq:avoid}. We
+include it to account for geometric points of the line that need
+not be defined over $k$. With $z=sx+ty$ use the complex
+\begin{equation}\label{eq:linecomplex}
+   S_{d-3}^d \xrightarrow{D(z)^\top} S_{d-2}^d
+              \xrightarrow{z^\top} S_{d-1}
+\end{equation}
+on homogeneous polynomials in $s,t$. The last map is onto for
+independent $x,y$, and the dimensions are $d(d-2),d(d-1),d$.
+
+\begin{lemma}\label{lem:linecomplex}
+For independent $x,y$, condition~\eqref{eq:avoid} holds exactly
+when the first map of~\eqref{eq:linecomplex} is injective. It is
+the nonvanishing of a polynomial $\Delta(x,y)$ homogeneous of
+degree $N$ separately in $x$ and $y$, unless the test always
+fails. If there is one successful line, the proportion of
+two-spaces over $k$ passing the test is at least $(1-N/p)^2$
+for $p>N$.
+\end{lemma}
+\begin{proof}
+First suppose~\eqref{eq:avoid} holds. The adjugate of $D(z)$
+has the form $z\eta^\top$ since $z$ generates the right kernel
+over $k(s,t)$ and its entries are coprime. The polynomial
+entries of $\eta$ are homogeneous of degree $d-2$ and have no
+common zero on the projective line. Thus they have no common
+factor and every polynomial left relation is a multiple of
+$\eta^\top$. There is no such nonzero relation of degree $d-3$.
+
+Conversely injectivity gives exactness by dimensions. At any
+geometric point of the line, the forms in the kernel of the
+second map evaluate onto the whole hyperplane perpendicular to
+$z$. Indeed in coordinates where $z=(s,t,0,\ldots,0)$ use
+$(-t,s,0,\ldots,0)$ and the remaining coordinate vectors,
+multiplied by suitable monomials. Exactness therefore forces
+rank $d-1$ there.
+
+To see the degrees, work with independent indeterminates for
+$x,y$. Denote the two matrices of~\eqref{eq:linecomplex} by
+$P,Q$. The maximal minors of $P$ are a common scalar $\Delta$
+times the signed complementary minors of $Q$ by exterior
+duality. This includes the zero scalar if $P$ has deficient
+rank. The maximal minors of $Q$ have no common factor since
+their common zero set is the locus of dependent pairs, of
+codimension $d-1$. Thus $\Delta$ is polynomial. Its total degree
+is $d(d-2)-d$. Under substitution $s\mapsto a s$ the determinant
+of the substitution on $S_j$ is $a^{j(j+1)/2}$. Using this
+change of basis at all three terms, $\Delta$ scales with the
+determinant in the middle divided by those at the two ends.
+The exponent is
+\[
+         d(d-2)-d(d-1)/2=N .
+\]
+This scales $x$ alone, and the same holds for $y$. A substitution
+$s\mapsto s+c t$ preserves $\Delta$ by the same rule. Together
+with homogeneity it shows that $\Delta$ vanishes on dependent
+pairs. On independent pairs $Q$ has full rank, so the test has
+the desired interpretation everywhere.
+
+Apply the polynomial zero bound first to a nonzero coefficient
+in the expansion in $y$, then to the polynomial in $y$ for
+each successful $x$. The proportion of all ordered pairs giving
+a nonzero value is at least $(1-N/p)^2$. Conditioning on
+independence can only increase this, and every two-space has
+the same number of ordered bases.
+\end{proof}
+
+\begin{example}\label{ex:missing}
+One cannot replace the geometric test by a check at all $k$-points.
+For example take $k=\mathbb F_5$ and
+\[
+ M=\begin{pmatrix}
+  2&1&2&3\\2&3&3&3\\1&4&4&3\\1&1&1&1
+ \end{pmatrix},\qquad
+ x=(1,4,2,0)^\top,\quad y=(3,3,0,1)^\top.
+\]
+Then $M$ is invertible and the six rational values of
+$[s:t]$ all give rank three. At $z=x+w y$ with $w^2=2$ the
+rank is two. This can be checked by replacing each entry $a+bw$
+by the two rows $(a,2b),(b,a)$ over $k$, obtaining rank four.
+The first map of~\eqref{eq:linecomplex} has rank six instead
+of eight. This is a matrix example.
+\end{example}
+
+For coordinate pairs there is a simpler test. Suppose all
+off-diagonal entries of $M$ are nonzero and take $x=e_1^*$,
+$y=e_2^*$. Suppose the forms
+$M_{j1}s+M_{j2}t$ for $3\le j\le d$ are pairwise nonproportional
+and
+\begin{equation}\label{eq:tridiff}
+       M_{12}M_{2j}M_{j1}-M_{21}M_{1j}M_{j2}\ne0
+                           \qquad(3\le j\le d).
+\end{equation}
+For $D(z)w=0$ the rows numbered at least three kill all
+corresponding $w_j$, except possibly one whose form vanishes.
+The first two rows normally give $s w_2-t w_1=0$. At the
+exceptional point they are two equations in this unknown and
+$w_j$, with determinant, up to sign,~\eqref{eq:tridiff} when
+$(s,t)=(-M_{j2},M_{j1})$. This proves~\eqref{eq:avoid}.
+
+\begin{corollary}\label{cor:sevenH}
+For the field and all seven primes of Proposition~\ref{prop:seven}
+the support of $X$ has codimension at least three. All $36$
+coordinate two-spaces pass~\eqref{eq:avoid}, as do at least a
+proportion $(1-27/p)^2$ of all two-spaces over $\Fp$. For every
+lift of any such choice the number of generators over the
+corresponding seven-variable subalgebra lies between $32$ and $42$.
+\end{corollary}
+\begin{proof}
+The integral hypotheses follow from Sections~\ref{sec:higher}
+and~\ref{sec:deep}, including the class number bound. Take the
+same $M$ as there. The following products in $\Fp$ are over all
+off-diagonal entries, all minors of size two with disjoint row
+and column sets, and all differences~\eqref{eq:tridiff} with
+$1,2,j$ replaced by an increasing triple, respectively. Use
+increasing order within each index set of a minor.
+\begin{equation}\label{eq:linevalues}
+ \begin{array}{r|rrr}
+ p& \text{entries}&\text{minors}&\text{differences}\\ \hline
+ 237689&178868&199658&40519\\
+ 260983&243499&77466&103128\\
+ 319541&291490&280878&218213\\
+ 354047&278653&166236&318725\\
+ 443347&298011&176760&181842\\
+ 468463&219157&461996&374289\\
+ 479599&284387&103581&377798
+ \end{array}
+\end{equation}
+These are obtained by the Fermat quotients in
+Section~\ref{sec:higher}. The three columns have $72,756,84$
+factors respectively. None vanishes, so the coordinate test
+applies after every permutation. Apply
+Proposition~\ref{prop:sections} and Lemma~\ref{lem:linecomplex}.
+\end{proof}
+
+\subsection{Reduction and capitulation between finite layers}\label{sec:capitulation}
+
+Keep the hypotheses of Proposition~\ref{prop:sections}. Put
+$F=\widetilde K^H$, $\Gamma=\Gal(F/K)\simeq\Zp^3$ and let $E_r$
+be the fixed field of $p^r\Gamma$. We study the map on ordinary
+$p$-primary class groups given by extending ideals. For background
+on capitulation and pseudo-nullity in several variables see
+Fujii \cite[Theorems 2--5]{Fcap}. His Condition A requires a unique
+place over $p$ with total ramification. Here there are $2d$ places,
+and we compute the maps between specified finite layers.
+
+\begin{proposition}\label{prop:transfer}
+Write $Y=X(F)$ and assume also $p>d-2$. For $1\le r\le s$ there
+are natural identifications and maps
+\begin{align}
+ C(E_r)&\simeq Y/p^rY, \label{eq:control}\\
+ N_{s,r}&\colon u\bmod p^sY\longmapsto u\bmod p^rY,\notag\\
+ \iota_{r,s}&\colon u\bmod p^rY\longmapsto
+                   p^{3(s-r)}u\bmod p^sY .\label{eq:extension}
+\end{align}
+Here $N$ is norm and $\iota$ is extension of ideals.
+In particular,
+\[
+          \iota_{r,s}=0\quad\Longleftrightarrow\quad 2s\ge3r.
+\]
+The group $Y$ is a finitely generated $\Zp$-module with
+\begin{equation}\label{eq:boundY}
+ 3(d-3)\le\operatorname{rank}_{\Zp}Y\le
+      \dim_{\Fp}Y/pY\le\binom{d-1}2,\qquad J^{d-2}Y=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\Theta$ be the Galois group over $K$ of the extension
+defining $Y$. Since the inertia in $\widetilde K/K$ injects into
+the cyclotomic quotient, $\widetilde K/F$ is unramified. Thus
+$\Theta^{\rm ab}=\mathcal A$. The group $\Theta$ is the quotient
+of $\Pi$ by the closed derived group of the inverse image of
+$H$. Indeed the extension defining $X$ is unramified over
+$F$. Conversely every unramified abelian pro-$p$ extension
+of $F$, after compositum with $\widetilde K$, is one over
+$\widetilde K$. In particular the derived group $D=\Theta'$
+is a quotient of $X_H$.
+
+In $\Pi$ modulo the commutators of lifts of $H$ with $X$, a
+commutator of two lifts of $H$ depends only on their images
+in $H$ and is fixed by conjugation. Its class modulo $JX_H$
+is their wedge in $W_\infty$. By the independence proved above
+these commutators give a copy of $\bigwedge^2 H$ mapping to a
+direct summand of $W_\infty$. Killing them gives precisely $D$.
+Consequently
+\[
+ D/JD\simeq\Zp^{d-3},\qquad JD/J^2D\simeq\Zp^{d-4},
+ \qquad J^{d-3}D=0.
+\]
+In particular the second quotient is unchanged because the
+killed subgroup intersects $JX_H$ trivially. In the sequence
+\[
+                 0\longrightarrow D\longrightarrow Y
+                         \longrightarrow H\longrightarrow0
+\]
+the action on $H$ is trivial. This proves~\eqref{eq:boundY}
+using~\eqref{eq:piece} and the splitting over $\Zp$. For the
+upper bound the sum is $b+\sum_{i=0}^{b-2}(b-1-i)$.
+
+We record the power calculation to avoid any issue with
+torsion. Write $n=p^r$. For an endomorphism $U$ with
+$(U-1)^b=0$ on a $\Zp$-module, the sum of powers is
+\begin{equation}\label{eq:sumU}
+  \sum_{i=0}^{n-1} U^i =
+     \sum_{j=0}^{b-1}\binom{n}{j+1}(U-1)^j
+                 = n(1+B)
+\end{equation}
+where $B$ is a polynomial in $U-1$ with zero constant term.
+Indeed $1\le j+1\le b<p$ and
+$\binom n{j+1}=\frac{n}{j+1}\binom{n-1}j$.
+In particular $1+B$ is invertible even on modules with torsion.
+
+For $g,h\in\Theta$ let $G_1,G_2$ be their conjugation operators
+on $D$, written additively. These commute. The error
+$(gh)^n(g^nh^n)^{-1}$ in $D$ is
+\[
+     \sum_{i=0}^{n-1}G_1^i\sum_{j=0}^{i-1} G_2^j [h,g].
+\]
+Indeed passing from $i$ to $i+1$ moves the new $g$ past $h^i$
+and conjugates the resulting commutator by $g^i$. The double
+sum of operators is the upper right block of the sum of the
+first $n$ powers, starting at zero, of
+\[
+            U=\begin{pmatrix}G_1&G_1\\0&G_1G_2\end{pmatrix}.
+\]
+In $(U-1)^b$ every term contains at least $b-1$ factors from
+$J$, so this power vanishes on $D^2$. By~\eqref{eq:sumU} the
+error lies in $nD$. In particular taking $n$th powers is a
+homomorphism modulo $nD$. The same argument works in every
+quotient, using its own derived group.
+
+Let $P$ be the group over $K$ of the Hilbert $p$-class field
+of $E_r$. It is a quotient of $\Theta$ by base change to $F$.
+All inertia generators $\sigma_v$ have order $n$ in $P$,
+by the cyclotomic component and unramifiedness over $E_r$.
+Their images generate $P$ since they already generate the
+abelianization of $\Theta$ and $P$ is a finite $p$-group.
+For any $h\in P$, the equality $[\sigma_v^n,h]=1$ says
+\[
+        \bigg(\sum_{i=0}^{n-1}\sigma_v^i\bigg)[\sigma_v,h]=0
+                       \qquad\text{in }P'
+\]
+using conjugation in the sum. By~\eqref{eq:sumU} this kills
+$n[\sigma_v,h]$. These commutators generate $P'$ as a normal
+subgroup, so $nP'=0$. The power homomorphism in $P$ now
+vanishes on generators and hence everywhere.
+
+Conversely take the quotient of $\Theta$ by its closed subgroup
+of $n$th powers. This subgroup contains $nY$ and modulo $nY$
+it is the image of the power homomorphism, which is compact.
+Its intersection with $Y$ is exactly $nY$, since $\Gamma$ is
+torsion free. Its image in $\Gamma$ is $n\Gamma$. Hence the
+quotient is finite and over $E_r$ its kernel is $Y/nY$,
+abelian. The local images in $\Theta$ are abelian since inertia
+injects into $\Gamma$ and the unramified quotient is abelian.
+In the new quotient inertia has order at most $n$, hence exactly
+$n$ by projection to $E_r$. This proves unramifiedness over
+$E_r$, giving the reverse factorization and~\eqref{eq:control}.
+The quotients are natural in $r$, and the compatibility of the
+Artin map with norms gives the stated reduction map.
+
+Finally the composite $\iota_{r,s}N_{s,r}$ on $C(E_s)$ is the sum
+over $p^r\Gamma/p^s\Gamma$. Choose three generators of $\Gamma$.
+For each generator with operator $T$ on $Y$, one has
+$(T-1)^b=0$ and $T^{p^r}-1$ is divisible by $p^r$ as an operator,
+by~\eqref{eq:sumU}. Applying the same formula to $U=T^{p^r}$
+with length $p^{s-r}$ gives precisely the scalar $p^{s-r}$
+modulo $p^s$ since each other term is divisible by
+$p^{s-r}p^r$. Multiplying the three sums and using surjectivity
+of the norm proves~\eqref{eq:extension}. The free quotient $H$
+of $Y$ proves necessity of $3(s-r)\ge s$ for the zero map.
+Sufficiency follows directly.
+\end{proof}
+
+\begin{remark}
+The prime bound matters for the group argument. Over $\Fp$ take
+a single Jordan block $T$ of size $p$ with ones on the diagonal,
+and the semidirect product of its translation space with a cyclic
+group of order $p$ acting by $T$. A generator of the latter group
+and a translation by a cyclic vector $v$ both have order $p$
+and generate the group. The $p$th power of their product is
+translation by $\sum_{i=0}^{p-1}T^iv=(T-1)^{p-1}v\ne0$.
+The nilpotence class here is $p$, since each further commutator
+with the cyclic generator applies $T-1$ to the translation group.
+\end{remark}
+
+For $d=4,5$ the bounds in~\eqref{eq:boundY} coincide, giving
+$Y\simeq\Zp^3,\Zp^6$ respectively. In particular the transition
+formulas apply to every good plane of Theorem~\ref{thm:J}.
+Indeed the two rank-two members of the pencil over the
+algebraic closure have radicals equal to the kernels of
+$\pi_1,\pi_2$. Their two dual planes meet the annihilator
+of $H$ trivially precisely when both projections of $H$ are
+invertible. For the seven primes in degree eighteen we obtain
+\[
+       p^{18r}\le |C(E_r)|\le p^{28r},\qquad
+       \min\{s\ge r\mid\iota_{r,s}=0\}=\lceil 3r/2\rceil
+\]
+for every choice in Corollary~\ref{cor:sevenH}. In particular
+the direct limit of the primary class groups by extension of
+ideals is zero even though their orders grow without bound.

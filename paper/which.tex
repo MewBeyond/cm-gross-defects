@@ -1,0 +1,391 @@
+\section{Which primes admit positive defect?}\label{sec:which}
+
+There is a simpler criterion for the first positive level than
+for individual higher strata. Write $H=|J|-g=H_p(K)$. Use the
+following two conditions on the places over $p$ in $K^+$:
+\begin{equation}\label{eq:decision}
+       |J|\ge2,\qquad e_i\le d-2\quad\text{for every }i\in D .
+\end{equation}
+
+\begin{proposition}\label{prop:which}
+Let $K$ be CM of degree $2d$ with $d\ge5$.
+\begin{enumerate}
+\item For every prime satisfying~\eqref{eq:decision} there is an
+anticyclotomic projective line with positive defect off finitely
+many points, unconditionally. This includes every prime with at
+least five places in $K$.
+\item Under the two ranks~\eqref{eq:rankpartial}, existence of
+any direction of positive defect is equivalent to~\eqref{eq:decision}.
+In particular the equivalence holds under $\mathrm{Log}_{\Cp}$
+without a representation hypothesis.
+\end{enumerate}
+The same assertions hold for $d<5$ except possibly if $d=3$ or $4$
+and $p$ splits completely in $K$. In the sextic completely split
+case Log implies nonexistence. The completely split octic case
+under the two ranks is decided by a quadratic form over $\Qp$.
+\end{proposition}
+
+\subsection{Using the dual of the local equations}
+
+Here is a useful dual description over any infinite field. Let
+$W=\bigoplus_{j\in J} W_j$ and suppose $V_0\subset W$ is the
+kernel of a surjection $\pi$ to a space $G$ of dimension $g$.
+Write $\pi_j$ for restriction to $W_j$, each $W_j$ nonzero.
+Call a subspace of $V_0$ thin if its projection to every $W_j$
+has dimension at most one.
+
+\begin{lemma}\label{lem:dualtest}
+For $1\le k\le |J|$, there is a thin $k$-space if and only if
+there is a subspace $Y\subset G^\vee$ of dimension
+$\max(0,g+k-|J|)$ such that
+\[
+                     \rk(\pi_j^\vee|_Y)<\dim W_j\qquad(j\in J).
+\]
+\end{lemma}
+\begin{proof}
+Choose lines $\ell_j$ containing the projections of a thin
+$k$-space. Then $\pi(\bigoplus_j\ell_j)$ has dimension at most
+$|J|-k$. Take $Y$ in its annihilator. Conversely choose a line
+in each $W_j$ annihilated by $\pi_j^\vee(Y)$. The sum of their
+images has dimension at most $g-\dim Y\le |J|-k$. The kernel on
+the direct sum of the lines therefore contains a $k$-space.
+\end{proof}
+
+Apply the lemma to the minus space using
+$W_j=E_j\oplus\Qp$ at split places and $W_j=E_j$ at nonsplit ones.
+The surjection to $G=\Qp^g$ is $(x,a)\mapsto Rx-a$. The graph
+is exactly the global minus space by Lemma~\ref{lem:localtypes}.
+A thin two-space inside this graph gives a whole projective line
+of positive defect off a finite set: avoid the kernels of the
+nonzero restrictions. This conclusion is unconditional.
+Conversely under~\eqref{eq:rankpartial} any positive direction
+gives such a plane by Lemma~\ref{lem:partial}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:which}]
+For $|J|=1$ no thin two-space exists in the graph. Let $|J|\ge2$
+and $k=2$.
+
+If $H\ge2$ take $Y=0$. If $H=1$ we need a line in $G^\vee$.
+Only the one nonsplit block can have dimension one. If its
+degree is at least two, every line works. If its degree is one
+and $g\ge2$, choose a line annihilating its image. For $g=1$
+and nonsplit degree one the unique row is nonzero on that
+one-dimensional block by Lemma~\ref{lem:localtypes}, so there
+is no such line. This last case has a split place of degree $d-1$.
+
+Now suppose $H=0$. Here $g=|J|$ and we need a two-space in
+$G^\vee$ thin for the $c$ dual maps at places of degree one.
+All other conditions are automatic. If $g=2$ this is possible
+exactly when $c=0$: a degree-one block maps onto $G$ since it
+contributes its own valuation axis and a nonzero entry in the
+other row. If $g\ge3$ and $c<g$, it is always possible. For
+$c>0$ take a nonzero vector in the kernel of the first dual map.
+For each of the other $c-1$ maps, require the second vector to
+map to a fixed line containing the first image, imposing at most
+$c-1$ linear conditions. At least two dimensions remain, so the
+second vector can be chosen independent of the first. When $c=0$
+there are no constraints. Finally if $c=g\ge5$ use the split
+assertion of Theorem~\ref{thm:B}.
+
+With at least two places the only way for the second condition
+in~\eqref{eq:decision} to fail is a split place of degree $d-1$
+and one other place of degree one. Both possible types of that
+other place have been treated. Also, failure of the first
+condition gives at most two places in $K$, and failure of the
+second with $|J|\ge2$ gives at most four. This proves the assertion
+about five places.
+
+For $c=g=3$ a thin plane would meet each of the three kernels of
+the original local maps in a line. Each map has rank two by
+Lemma~\ref{lem:localtypes}. The three kernel lines lie in a plane
+if and only if
+\[
+                     R_{12}R_{23}R_{31}=R_{13}R_{21}R_{32}.
+\]
+Indeed take the cross products of the standard coordinate row
+and regulator row at each index. Under Log this equality is
+impossible. By transitivity on three letters the group on pairs
+contains a three-cycle. A signed lift belongs to $\mathcal A$
+of Lemma~\ref{lem:groupalg}, and only one of the two products is
+nonzero there. Genericity precludes the equality at $R$.
+
+For $c=g=4$, take the kernel on six coordinates of the four
+linear forms $\sum_j R_{ij}p_{ij}$, with $p_{ji}=-p_{ij}$.
+The test is whether
+\[
+                   p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}
+\]
+has a nontrivial zero on that kernel. Indeed the quadratic
+equation is equivalent to decomposability in four variables.
+One may also verify this by taking a nonzero $p_{ij}$ as pivot
+and solving for the two vectors. The four linear forms give
+exactly the vanishing of the local exterior products on their
+span. Under the two ranks this decides existence without a
+complementarity assumption.
+\end{proof}
+
+\subsection{The negative cases and ordinary units}
+
+There are tests using only low-dimensional linear systems even
+when the two ranks have not been verified. Let
+$u=\dim V^+-1$ be the ordinary Leopoldt defect of $K^+$.
+In particular $\dim V=d+1+u$. In this subsection we consider
+failure of~\eqref{eq:decision}.
+
+\begin{proposition}\label{prop:few}
+If $K$ has a single place over $p$ there is no positive direction.
+If $g=1$ and either $H=0$ or $H=1$ with nonsplit degree one,
+a positive direction exists precisely when $u>0$.
+
+In the remaining case $g=2$, $H=0$ with one degree one, let
+$v,\bar v$ lie over the other place and let $w,\bar w$ lie over
+the degree-one place. Put $N_v=\ker L_v$ and
+\[
+       F(y,z)=\det(L_wy,L_{\bar w}z)\qquad(y,z\in N_v),
+\]
+identifying the two local fields at the degree-one pair.
+There is a positive direction if and only if one of the
+following holds.
+\begin{enumerate}
+\item $\dim N_v\ge3$.
+\item $\dim N_v=2$ and either $F$ is symmetric or $F(y,y)$ has
+a nontrivial zero.
+\item $\dim N_v=1$ and $F=0$.
+\end{enumerate}
+Here $\dim N_v\ge1+u$ in all cases.
+\end{proposition}
+\begin{proof}
+One place suffices to separate the characters when there is
+only one. With $g=1$ the trace entry of $RT_0$ is always nonzero.
+Indeed multiplying the conjugates of $q_i$ for the embeddings
+over the chosen place gives an algebraic number of strictly
+positive valuation and of absolute value one at every complex
+embedding. Its logarithm is nonzero by the power argument of
+Lemma~\ref{lem:localtypes}. Thus $u=0$ gives nonexistence by
+the proof of Proposition~\ref{prop:which}.
+
+For $g=1,H=0$ and $u>0$ each of the two local kernels has
+dimension at least $u$, by the dimensions of the targets. Their
+intersection is zero. A nonzero vector from each gives a thin
+plane in the full space.
+
+Suppose there is just one other place of $K^+$ and it has degree
+one. Write $v,\bar v$ for the large pair. The subspaces $N_v$
+and $N_{\bar v}$ have dimension at least $1+u$ and intersect
+trivially. To see the latter take the two sign components of
+a character in the intersection. On the remaining block a
+plus unit coefficient must vanish by evaluating on a nontorsion
+ordinary unit of $K^+$. Such a unit exists since $d\ge2$ and
+its logarithm is nonzero at the degree-one place. The minus
+coefficient vanishes by the row of~\eqref{eq:blocks} for the
+large pair, which is nonzero on the remaining one-dimensional
+block. This accounts for all unit coordinates.
+
+With one nonsplit place of degree one and $u>0$, the images of
+these two kernels in the remaining local space of dimension
+three either meet nontrivially or one map on the kernels has
+a nonzero kernel. In either case choose nonzero vectors from
+$N_v,N_{\bar v}$ whose remaining images span at most a line.
+Their span is thin.
+
+Finally let the two other places be $w,\bar w$. Every thin
+plane must meet both $N_v$ and $N_{\bar v}$ nontrivially, so it
+has basis $y,cz$ for nonzero $y,z\in N_v$ with $c$ complex
+conjugation. The two remaining conditions are
+$F(y,z)=F(z,y)=0$. These are sufficient as well. In dimension
+at least three fix $y$ and solve the two linear conditions for
+a nonzero $z$. In dimension two this works for symmetric $F$.
+Otherwise the alternating part is nondegenerate, forcing $z$
+to be proportional to $y$. Dimension one gives the stated
+zero test. The passage between thin planes and existence uses
+Lemma~\ref{lem:realize} and~\eqref{eq:basic}.
+\end{proof}
+
+\begin{corollary}\label{cor:abelplaces}
+Suppose $d\ge5$ and $K^+/\Q$ is Galois.
+\begin{enumerate}
+\item At every prime unramified in $K^+$ there is positive
+defect if and only if $p$ has at least two places in $K^+$.
+In particular all such primes work if the real Galois group is
+noncyclic.
+\item If the real Galois group is abelian this criterion holds
+also at ramified primes. The prime density for existence is one
+in the noncyclic case and $1-\varphi(d)/d$ in the cyclic case.
+\end{enumerate}
+The statements are unconditional and do not require $K$ itself
+to be Galois.
+\end{corollary}
+\begin{proof}
+When $|J|\ge2$ all local degrees are at most $d/2$ by Galois
+symmetry. Apply Proposition~\ref{prop:which}. If $|J|=1$ and
+$p$ is unramified in $K^+$, the real Galois group is generated
+by a single Frobenius element. For an abelian real field the
+ordinary Leopoldt defect vanishes at every prime by the
+Ax--Brumer theorem, as recalled in \cite[p.~1441]{M}.
+Proposition~\ref{prop:few} proves the converse. The density
+follows by counting generators and applying Chebotarev.
+\end{proof}
+
+For the degree-eighteen field of Section~\ref{sec:higher}
+the density is therefore $1/3$. In fact away from $19$ a prime
+works precisely when its class modulo $19$ has order at most
+three in $(\Z/19\Z)^\times/\{\pm1\}$. At $19$ the real field is
+totally ramified and there is no positive direction. Compare
+the smaller density $1014/4608$ for positive \emph{generic}
+minus defect from~\eqref{eq:negcycles}.
+
+For a general CM field with $d\ge5$, the two ranks give a
+similar count. A Frobenius element must avoid a single cycle
+of length $d$ on pairs and also a positive cycle of length
+$d-1$. Without the ranks the proportion avoiding both gives
+a lower density bound. For the full signed group over $S_d$
+it is
+\begin{equation}\label{eq:fullprob}
+                  1-\frac1d-\frac{1}{2(d-1)} .
+\end{equation}
+Indeed the two events are disjoint and the sign of the long
+cycle in the second is uniform. Under $\mathrm{Log}_{\Cp}$ this
+is the exact density. For every field the primes satisfying
+\eqref{eq:decision} give existence without that hypothesis.
+\subsection{Closure on both sides of the generic value}
+
+Suppose again that~\eqref{eq:rankpartial} holds and all entries
+of the block matrix $R$ are algebraically independent over the
+countable field $F$. Work in the projective minus space. Closures
+in this subsection are taken there in the local topology. Set
+\[
+ b_j=e_j+\mathbf1_{j\in D}=\dim W_j,\qquad
+ V_C=\{x\mid x_j=0\ (j\in C),\ R_i x=0\ (i\in D\cap C)\}
+\]
+for $C\subset J$. Thus $V_C$ prescribes vanishing of the
+\emph{entire} local restriction at every marked place. It is
+a linear space of dimension $\max(0,d-\sum_{j\in C} b_j)$.
+Indeed the indicated rows on the remaining columns have the
+maximum possible rank. Use the empty projectivization in dimension
+zero and write $\mathcal D_k=\{[x]:1+\delta(x)=k\}$ for minus
+directions.
+
+\begin{proposition}\label{prop:bothsides}
+For $1\le k\le H$,
+\begin{equation}\label{eq:lowclosure}
+ \overline{\mathcal D_k}
+ =\overline{\bigcup_{j\le k}\mathcal D_j}
+ =\bigcup_{\substack{C\subset J\\|C|=H-k}}\PP(V_C).
+\end{equation}
+None of these projective subspaces can be omitted. The
+codimension of the union is the sum of the $H-k$ smallest
+numbers $b_j$.
+
+For $k\ge\max(1,H)$, if $\bigcup_{j\ge k}\mathcal D_j$ is nonempty
+its closure equals the closure of the full-support part of
+$\mathcal D_k$. In every open part meeting this closure the
+Hausdorff dimension of each of these sets and their common
+closure is
+\begin{equation}\label{eq:highclosure}
+                   d-1-(k-1)(k-H).
+\end{equation}
+\end{proposition}
+\begin{proof}
+With $C$ the exact vanishing set of $x$, Proposition~\ref{prop:generic}
+gives $1+\delta(x)\ge H-|C|$. This proves containment in the
+right side of~\eqref{eq:lowclosure}. Conversely take $|C|=H-k$.
+Let $I=J\setminus C$, $Z=D\cap C$. Then $s=g+k$, $q=g$, $m=0$.
+The matrix of rows on $Z$ restricted to $I$ has $z$ independent
+rows. The space $V_C$ has positive dimension since
+$d_I-z\ge s-z\ge k$.
+
+Generically in $V_C$ all blocks in $I$ are active and the $g$
+rows in~\eqref{eq:act}--\eqref{eq:off} are independent. Here is a
+direct specialization. Give each $x_j$, $j\in I$, first coordinate
+one and others zero. Choose distinct indices $j_0,j_i$ for all
+$i\in Z$, all from $I\setminus D$ and with $j_0$ common. There
+are $z+k$ such indices available. On the first coordinates let
+row $i\in Z$ be the difference at $j_i$ and $j_0$. In each row of
+$T$ keep just the value one at $j_0$. Take all unused entries
+zero. This realizes independent differences, since rows in $T$
+then give $c_{j_0}-c_i$. Eliminate the first coordinates at the
+$j_i$ in the equations for $V_C$. The needed pivot determinant
+and the rank and support tests after elimination are nonzero at
+the specialization. They remain nonzero polynomials in the
+remaining coordinates for the given independent $R$. Thus the
+exact value $k$ occurs on a dense open part of every $\PP(V_C)$,
+with precisely the given vanishing set. This also proves
+irredundancy and the codimension formula.
+
+For the upper levels return to $W=\bigoplus W_j$. The graph
+$V_0$ is a generic $d$-plane of $W$, since the entries of $R$
+are independent coordinates on its graph chart. Use the incidence
+\[
+      ((\ell_j)_j,U,[x],V'),\qquad
+      U\subset\bigoplus_j\ell_j,\quad [x]\in\PP(U),\quad
+      U\subset V'\subset W ,
+\]
+where the $\ell_j$ are lines in $W_j$, $\dim U=k$ and $\dim V'=d$.
+The construction in~\eqref{eq:levels} identifies the desired
+closure with the image of its rational points above $V'=V_0$.
+It applies also at $k=1$. At all nonzero local images the linear
+span is intrinsic, and at zero one may choose any local line
+containing the image of $U$.
+
+The incidence is an iterated bundle of projective spaces and
+Grassmannians. In particular it is smooth, integral and has
+rational charts, obtained by choosing pivot minors in that order.
+Its dimension is
+\[
+       \sum_j(b_j-1)+k(|J|-k)+(k-1)+(d-k)g .
+\]
+Subtracting $dg$ gives~\eqref{eq:highclosure}. As in
+Section~\ref{sec:dimensions}, the rational charts above independent
+$R$ have surjective differential to the graph parameters. In every
+neighbourhood of a point in the fibre we may take the remaining
+local coordinates independent over $F(R)$, giving a point generic
+in the total incidence over $F$. In particular it has every unit
+block active and $V'\cap\bigoplus_j\ell_j=U$. These are nonempty
+open conditions on the total incidence: take general lines,
+a vector on their sum with every component nonzero, a $k$-space
+containing it, and then a general $V'$ containing that space. In
+the quotient by $U$ the last intersection can be zero because
+$k\ge H$. Being in the graph chart is itself a nonempty open by
+the assumed rational point. Thus these nearby points have exact
+value $k$. The dimension upper bound follows from the locally
+Lipschitz projections, and the matching lower bound follows
+from Proposition~\ref{prop:capacity} on full support.
+\end{proof}
+
+In particular with $H\ge2$ the lower levels form a linear
+arrangement after taking closures. An intersection of components
+is obtained by taking the union of their indexing sets. For
+higher levels the codimension in the minus space depends only
+on $H$ and $k$ once existence is known.
+
+\begin{corollary}\label{cor:geometricmaximum}
+The largest geometric value of $1+\delta$ in the minus space is
+the largest $k$ with $\max(1,H)\le k\le |J|$ satisfying
+\begin{equation}\label{eq:geometricmaximum}
+           \sum_{j\in J}\min(b_j-1,k-H)\ge k(k-H).
+\end{equation}
+For arithmetically equivalent CM fields satisfying the stated
+independence and rank hypotheses, this maximum agrees at every
+prime unramified in their common normal closure.
+\end{corollary}
+\begin{proof}
+The full-support generic value is $\max(1,H)$. For $k$ at least
+this large the test for the full support is~\eqref{eq:capacity}
+with $m=k-H$. At any other support and silent set the required
+$m$ is at least $k-H$. When positive, divide the inequality by
+$m$ and use that $\min(f,m)/m$ is nonincreasing in $m$. Adding the
+other blocks cannot hurt. If $k=H$ the full-support test is
+automatic.
+
+For the last assertion, the permutation characters on the real
+and full embeddings agree for both fields by Corollary~\ref{cor:primes}.
+The cycle counts at an unramified prime follow from the fixed
+point counts of the powers of Frobenius. One recovers the number
+of split places in every degree $a$ successively. Twice that
+number is the count of full cycles of length $a$ minus the count
+of nonsplit real cycles of length $a/2$, using zero for a
+nonintegral index. The remaining real cycles of length $a$
+are nonsplit. Thus the multisets in~\eqref{eq:geometricmaximum}
+agree. This comparison of geometric values leaves room for the
+rational distinction in Theorem~\ref{thm:G}.
+\end{proof}

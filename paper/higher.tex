@@ -1,0 +1,208 @@
+\section{Seven split primes in degree eighteen}\label{sec:higher}
+
+The enumerative problem with $42$ solutions already occurs for
+actual characters. Here the first seven completely split primes
+of one CM field give four different answers to the question of
+how many planes carry defect two.
+
+Let $\theta=2\cos(2\pi/19)$ and put
+\begin{align*}
+ f(T)&=T^9+T^8-8T^7-7T^6+21T^5+15T^4-20T^3-10T^2+5T+1,\\
+ A(T)&=-T^5-T^4+4T^3+4T^2-2T,\\
+ K^+&=\Q(\theta),\qquad K=K^+(\omega),\qquad \omega^2=-A(\theta).
+\end{align*}
+We use the term plane in projective space, so its underlying
+vector space has dimension three.
+
+\begin{proposition}\label{prop:seven}
+At the first seven completely split primes of $K$, the maximum
+Gross defect and the number $l$ of projective planes in the closure
+of the defect-two locus are as follows. The planes are pairwise
+disjoint and their union is the closure. On each plane the defect
+is two off nine lines, one at points of exactly one line
+and zero at the $36$ intersections. The wedge nullity everywhere on the
+plane is three. These assertions are unconditional.
+\begin{center}
+\small\upshape
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{r|rr|l|rr}
+$p$&plus&minus&cycle lengths&$l$&maximum\\ \hline
+237689&41057&225642&$1,1,3,7,10,10,10$&2&2\\
+260983&220611&16592&$5,11,26$&0&1\\
+319541&281189&215800&$1,3,15,23$&1&2\\
+354047&100093&9943&$1,2,3,5,13,18$&1&2\\
+443347&197754&318374&$1,4,6,11,20$&1&2\\
+468463&210016&119604&$1,8,9,10,14$&1&2\\
+479599&260295&291454&$1,1,1,2,2,2,7,9,17$&3&2
+\end{tabular}
+\end{center}
+For the local linear model over a finite extension of $\Qp$ of
+residue degree $b$, replace $l$ by the sum of those cycle lengths
+that divide $b$, counted with multiplicity. The maximum is two if
+this sum is positive and one otherwise.
+\end{proposition}
+
+\subsection{Field and logarithms}
+
+Let $T_0=2,T_1=T$ and $T_{i+1}=T T_i-T_{i-1}$. The real cyclotomic
+field $K^+$ has degree nine and the equation of $\theta$ is
+$f=1+\sum_{i=1}^9T_i$. In the power basis, multiplication by
+$A(\theta)$ has determinant $37$. The successive leading minors
+of the matrix of $\operatorname{Tr}_{K^+/\Q}(A(\theta)xy)$ are
+\[
+\begin{gathered}
+ 21,\ 950,\ 22021,\ 644746,\ 11077285,\ 257514296,\\
+ 5786643363,\ 85811686944,\ 628391832517 .
+\end{gathered}
+\]
+Hence the form is positive definite. In real embedding coordinates
+it is diagonal with entries the conjugates of $A(\theta)$. Thus
+$K$ is CM of degree eighteen. The prime $37\equiv-1\bmod 19$
+splits completely in $K^+$. Each conjugate of $-A(\theta)$
+generates a different prime above it by the norm and the free
+action on the places. This gives nine independent square classes
+and proves the sign condition for this field.
+
+Away from $19$, splitting in $K^+$ is equivalent to $p\equiv\pm1
+\bmod 19$, and $19$ itself ramifies. The power basis discriminant
+is $19^8$. For primes in these two classes test
+\[
+                    (-A)^{(p-1)/2}=1\quad\text{in }\Fp[T]/(f).
+\]
+This requires a nonzero square at every root. It characterizes
+complete splitting, since $37$ ramifies at the prime of odd
+valuation and every other candidate is an odd prime with
+$A(\theta)$ a unit at every place. The sieve through $479599$
+gives $4449$ candidates and the seven primes in the table.
+
+The audit uses only integer data. For each $p$ the file named by
+that prime in \code{audit/local} lists nine pairs $(t_j,w_j)$
+modulo $p$ with distinct $t_j$, satisfying $f(t_j)=0$ and
+$w_j^2=-A(t_j)$, with $0<2w_j<p$. Lift the two roots in that
+order. These give the embeddings $\sigma_j$ used in~\eqref{eq:R}.
+For each $i$ the data give $h_i$ and the two consecutive lists of
+nine coefficients in ascending order defining
+\[
+                     \pi_i=B_i(\theta)+\omega C_i(\theta).
+\]
+Verify $0<h_i<p$ and
+$N_{K^+/\Q}(B_i^2+A C_i^2)=p^{h_i}$, evaluating at $\theta$.
+The valuation at the indicated place is $h_i$, verified by
+substitution modulo $p^{h_i+2}$. Integrality and the norm then
+prove the ideal identity. For the plus test take the eight units
+$T_i(\theta)$, $1\le i\le8$, whose norms have absolute value one.
+
+As in Section~\ref{sec:examples}, scale the logarithms by
+$(p-1)/p$. Evaluating a scaled logarithm modulo $p$ amounts to
+removing the power of $p$ and taking the Fermat quotient of the
+unit. Thus all tests require at most the precision just specified.
+The two residue columns of the table give the determinant on the
+first eight embeddings of the eight units, and the determinant
+of $\widetilde R=((p-1)/p)R$, respectively. Both are nonzero.
+The rows of $\widetilde R$ are indexed by generators and the
+columns by embeddings. We can apply Theorem~\ref{thm:C}.
+
+\subsection{The complete local list}
+
+For each prime we supply a monic polynomial $P$ of degree $42$
+and nine polynomials $g_i$ of degree below $42$, again in ascending
+order. In particular $g_2(T)=T$. The following checks in
+$E=\Fp[T]/(P)$ are implemented in \code{audit/degree18.py}
+and \code{audit/etale.py}.
+\begin{enumerate}
+\item Check $\gcd(P,P')=1$. For $j=1,2,\ldots$, compute
+$\deg\gcd(P,T^{p^j}-T)$ by successively raising to the $p$th power
+in $E$. Subtract the contributions of the already known factor
+degrees dividing $j$ and divide by $j$ to get the multiplicity
+of $j$. Stop at total degree $42$. These are the cycle lengths
+listed in the table.
+\item For $M=\widetilde R-\diag(g_1,\ldots,g_9)$ over $E$,
+eliminate the leading six by six block using unit pivots.
+The remaining three by three block is zero. Use the last three
+rows as identity rows for frames $X,Y$ of the right kernels of
+$M,M^\top$. Check the two matrix equations and check that the
+product of the $84$ maximal minors of each frame is a unit.
+\item Form the nine rows of length nine given by the products
+of corresponding rows of $Y$ and $X$ as in~\eqref{eq:tensors}.
+Elimination with unit pivots gives the identity.
+\end{enumerate}
+Thus the $42$ distinct roots give $42$ distinct solutions by the
+second coordinate. At every one the nine equations given by the
+entries of the Schur complement have invertible Jacobian. Indeed
+its differential is $Y^\top(dM)X$ with the specified normalizations,
+as follows by differentiating the Schur complement. Multivariate
+Hensel lifting gives unique solutions over the unramified extensions
+with these residue fields, now for the actual $\widetilde R$.
+The frames lift by the same block elimination. In characteristic
+zero these are still simple solutions in the sense of
+Lemma~\ref{lem:exhaust}, so there are no other geometric solutions,
+even with infinite slopes. Frobenius permutes the lifts as it
+permutes the roots by uniqueness. A lift is defined over a finite
+extension of residue degree $b$ exactly when its cycle length
+divides $b$. Necessity follows from its second residue coordinate,
+and sufficiency from the unramified subextension.
+
+\begin{proof}[Proof of Proposition~\ref{prop:seven}]
+A thin subspace of vector dimension three is contained in the
+minus space since any vector with nonzero cyclotomic component
+has wedge nullity one. On the minus space its defining condition
+is exactly the existence of the projective choices in
+Lemma~\ref{lem:exhaust}. The preceding checks thus list every
+such space. All coordinate forms are nonzero there, so each space
+recovers its slopes and has their field of definition. A larger
+thin subspace would contain infinitely many three-spaces.
+
+Fix one listed space $U=\im X$ in characteristic zero and a
+nonzero $x\in U$. Let $j$ count the zero coordinates of $x$.
+The minors of $X$ give $j\le2$, and those $j$ pairs are precisely
+the silent ones. For the wedge equations delete the corresponding
+$j$ rows of $M$. The remaining rows still have rank six. In fact
+the relations among all nine rows form $\im Y$, on which projection
+to the deleted indices has rank $j$, leaving $3-j$ relations among
+$9-j$ rows. Consequently the wedge kernel is $U$ itself. The
+exact fibre further requires the vanishing of the same $j$
+coordinates, independent conditions on $U$. Its dimension is
+$3-j$. This proves the asserted values on the plane and shows
+that a point cannot belong to two planes, since it recovers $U$
+from its wedge kernel. The nine lines are distinct, with no
+triple intersection, by the same minors.
+
+Every direction of defect two has a thin three-dimensional fibre.
+The complements of the nine lines are dense on their planes, which
+are closed. This proves the description of the closure. In the
+absence of such a plane there is still a thin two-space by the
+construction of Theorem~\ref{thm:B} with $d=9$. Its general member
+has defect one by Lemma~\ref{lem:realize}. The same argument
+works over finite coefficient extensions. Only the original
+$\Qp$-directions are interpreted here as $\Zp$-extensions of $K$.
+\end{proof}
+
+\subsection{Three planes over one local field}
+
+At $p=479599$ take the roots $14686,49583,98730$ of $P$ in this
+order. The determinant of the concatenation of the three right
+frames is $156050$ modulo $p$. Thus the minus space is a direct
+sum of the three corresponding spaces over $\Qp$.
+
+\begin{corollary}\label{cor:three}
+Assume Log. At $479599$ the $27$ slopes and the $54$ entries in
+the first six rows of the three normalized right frames are
+jointly algebraically independent over $F_*$. Over $K_0=F_*(R)$,
+choosing one slope from each solution gives three elements
+that jointly generate an extension of degree $68880$. Any individual slope has degree $42$.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:largefield}, the sign condition and
+Proposition~\ref{prop:sim} with $m=3$. Apply
+Proposition~\ref{prop:product} with a single prescription,
+$r=3,z=0,s=9$, no frozen values. Each slope distinguishes the
+solutions, so the stabilizer of the three chosen numbers is the
+pointwise stabilizer of three distinct labels in $S_{42}$. Its
+index is $42\cdot41\cdot40=68880$. The common scaling of the
+slopes is rational.
+\end{proof}
+
+In particular the projective planes can be defined over $\Qp$
+even though none can be defined over any odd degree extension
+of $K_0$ under Log. The rank and cycle calculations giving the
+planes did not assume logarithmic independence.

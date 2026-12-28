@@ -1,0 +1,153 @@
+\section{Split CM characters and the exact support formula}\label{sec:split}
+
+Let $K/K^+$ be CM of degree $2d$ over $\Q$ and suppose $p$ splits
+completely in $K$. Both local fields of the pair indexed by $i$ are
+$\Qp$. We use the basis $(-\log_p,\ord_p)$ for their characters and
+write the coefficients as
+\[
+             (s_i^+,t_i^+),\qquad (s_i^-,t_i^-).
+\]
+Superscripts here index places. A plus or minus \emph{character} will
+instead mean an eigenvector for complex conjugation. We order pairs
+as in~\eqref{eq:R}, with $\sigma_i$ at $\mathfrak p_i$ and
+$\sigma_i\circ c$ at $\bar{\mathfrak p}_i$, where $c$ is conjugation.
+
+\subsection{The reciprocity equations}
+
+Recall the following segment of the character sequence from class field
+theory, as in \cite[(5.2)]{M} with trivial auxiliary extension,
+\begin{equation}\label{eq:cft}
+ 0\longrightarrow V\longrightarrow
+ \bigoplus_{v\mid p}\Hom_{\mathrm{cont}}(K_v^\times,\Qp)
+ \longrightarrow \Hom(\OO_K[1/p]^\times,\Qp).
+\end{equation}
+The right map is the sum of evaluations on the diagonal $p$-units.
+Only exactness through the middle term is used. One can also see this
+by taking characters of the ideles modulo local units away from $p$
+and the connected archimedean part. The remaining ideal class quotient
+is finite, and homomorphisms to $\Qp$ extend uniquely across such an
+index after imposing the relations from principal ideles.
+
+Take a set of generators $\varepsilon_j$ for the units of $K^+$ modulo
+torsion. Define
+\[
+  U_{ji}=\log_p\sigma_i(\varepsilon_j),\qquad
+  B_{ij}=h_i^{-1}\log_p\sigma_j(\pi_i\bar\pi_i).
+\]
+Let $\mathbf1$ be the all-ones column. Norms of units are $\pm1$ and
+$N_{K^+/\Q}(\pi_i\bar\pi_i)=p^{h_i}$, so that
+\begin{equation}\label{eq:norms}
+              U\mathbf1=0,\qquad B\mathbf1=0.
+\end{equation}
+These two equalities have no rank hypothesis. The matrix $R$ in
+\eqref{eq:R} is independent of the choices of $\pi_i,h_i$ for the fixed
+places. For two choices, raise to a common ideal exponent. Their ratio
+is a unit $u$ of $K$, and $u/\bar u$ is a root of unity by Kronecker's
+theorem since every conjugate has absolute value one. Its logarithm
+vanishes.
+
+\begin{lemma}\label{lem:rec}
+The four columns $s^+,s^-,t^+,t^-$ describe a global character exactly
+when
+\begin{align}
+ U(s^++s^-)&=0,                                      \label{eq:unit}\\
+ B(s^++s^-)&=t^++t^-,                               \label{eq:plus}\\
+ R(s^+-s^-)&=t^+-t^-.                               \label{eq:minus}
+\end{align}
+The character is then unique.
+\end{lemma}
+\begin{proof}
+The units of $K^+$ span the units of $K$ after tensoring with $\Q$,
+since the two Dirichlet ranks are $d-1$. The valuations of the $2d$
+elements $\pi_i,\bar\pi_i$ span all the coordinates above $p$ over
+$\Q$. These elements and the real units therefore span the $p$-units
+over $\Q$. In each pair we can replace the generators by their product
+and quotient. On a real unit the equation in~\eqref{eq:cft} is
+\eqref{eq:unit}. On the product the valuations at the two primes of
+the $i$th pair are both $h_i$, with equal logarithms at the two
+places of every pair. On the quotient the valuations are $h_i,-h_i$
+and the logarithms in every pair are opposite. Evaluation and division
+by $h_i$ give~\eqref{eq:plus} and~\eqref{eq:minus}. Exactness proves
+both sufficiency and uniqueness.
+\end{proof}
+
+\begin{proposition}\label{prop:signed}
+There is an injective linear map $\Qp\oplus\Qp^d\to V$ whose local
+restrictions at the two primes in pair $i$ are
+\begin{equation}\label{eq:signed}
+       (a+x_i,(Rx)_i),\qquad(a-x_i,-(Rx)_i).
+\end{equation}
+Its minus summand is the entire minus character space. If
+$\rk U=d-1$, the displayed parametrization covers $V$.
+\end{proposition}
+\begin{proof}
+Substitute~\eqref{eq:signed} into Lemma~\ref{lem:rec}, using
+\eqref{eq:norms}. The resulting map is linear by uniqueness. The first
+coordinates recover $a$ and $x$ by half sums and half differences.
+For a minus character the two local columns are opposite and
+\eqref{eq:minus} forces $t^+=Rx$. Conversely these opposite
+columns give a minus character by equivariance and injectivity of
+restriction. The scalar column is the cyclotomic line by local
+reciprocity and the normalization of the logarithm.
+
+If $\rk U=d-1$, then~\eqref{eq:unit} gives $s^++s^-=2a\mathbf1$
+for some $a$. Equation~\eqref{eq:plus} gives $t^++t^-=0$ and
+\eqref{eq:minus} gives $t^+-t^-=2Rx$ with $x=(s^+-s^-)/2$.
+All these divisions take place in $\Qp$, including at $p=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The generic defect at arbitrary primes is proved in
+Proposition~\ref{prop:generic}. We prove the two completely split
+assertions here. On the minus summand the local maps occur in opposite pairs
+\[
+         L_i^-(x)=(x_i,(Rx)_i),\qquad -L_i^-(x).
+\]
+There are $d$ maps to consider on a space of dimension $d$. Use
+Corollary~\ref{cor:threshold} and the pencil construction of
+Section~\ref{sec:grow}. A $k$-dimensional thin subspace of the minus
+space is still thin in the full system. To obtain the second assertion
+apply Proposition~\ref{prop:gap} with $r=\lfloor(d-1)/2\rfloor$.
+\end{proof}
+
+\subsection{Separating the cyclotomic coordinate}
+
+Suppose now that $\rk U=d-1$ and $R$ is invertible. Let $(a,x)\ne0$,
+and let $(b,y)$ be in its fibre. The two exterior equations from
+\eqref{eq:signed}, with the second one multiplied by $-1$, are
+\[
+       (a\pm x_i)(Ry)_i=(b\pm y_i)(Rx)_i .
+\]
+Adding them and canceling $2$ gives $aRy=bRx$, hence $ay=bx$.
+If $a\ne0$, the whole fibre is the line of $(a,x)$. If $a=0$, then
+$x\ne0$, so $b=0$. The remaining fibre is exactly the fibre of the
+minus maps $L_i^-$. This use of exterior equations provides a necessary
+condition. We return to the full span condition for the converse.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Only the case $a=0$ remains. If $x_i=0$ then $y_i=0$ in the exact
+fibre, even when $(Rx)_i$ vanishes too. Delete those columns. At $i\in I$
+the local proportionality factor must be $y_i/x_i$. Thus the remaining
+equation is
+\[
+                 (Ry)_i=\lambda_i y_i .
+\]
+If $x_i=0$ and $(Rx)_i\ne0$, the condition $y_i=0$ suffices. If
+$i\in Z$, we also need $(Ry)_i=0$. This is precisely the system
+\eqref{eq:rect}. Conversely any solution extended by zeros outside $I$
+satisfies the local conditions just listed. Restriction and extension
+by zero are inverse linear maps. The result follows from
+\eqref{eq:basic}.
+\end{proof}
+
+\begin{example}[The appended row matters]\label{ex:row}
+Over a characteristic-zero field take
+\[
+ R=\begin{pmatrix}1&0&0\\0&2&0\\1&-1&1\end{pmatrix},
+ \qquad x=(1,1,0)^{\top}.
+\]
+The principal block after subtracting the slopes is zero, but the
+silent row imposes $y_1-y_2=0$. The exact nullity is one. This is a
+linear example illustrating the formula, with no claim that the
+matrix is the regulator of a number field.
+\end{example}

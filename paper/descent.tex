@@ -1,0 +1,426 @@
+\section{When the closure is not constructible}\label{sec:descent}
+
+In Theorem~\ref{thm:A} the requirement that a thin space be
+defined over the ground field matters from the second level
+onwards. We show this in an abelian CM field, with no hypothesis
+on logarithmic independence. In fact the closure can meet a
+projective line in a nonempty proper union of residue discs.
+We also give sharp dimension thresholds in the independent-entry
+model of Section~\ref{sec:both}.
+
+For this section, let $\mathcal C_r$ denote the $p$-adic
+closure of $\Exc_{\ge r}$, and $\mathcal G_r$ the rational
+points of the geometric incidence image in~\eqref{eq:levels}.
+Thus $\mathcal G_r$ allows a thin space over an algebraic closure.
+It is Zariski closed by projectivity of the Grassmannian.
+On extending the coefficient field we always use the extended
+linear maps. This operation on linear systems makes no assertion
+about changing the base number field.
+
+\begin{proposition}\label{prop:nonconstructible}
+Let $K=\Q(\zeta_{29})$ and $p=233$. There is a projective line
+$\ell$ of minus directions with the following properties.
+\begin{enumerate}
+\item Every point of $\ell(\Qp)$ has defect zero and wedge
+nullity six. All belong to $\mathcal C_1$ and to $\mathcal G_2$.
+None belongs to $\mathcal G_3$.
+\item Of the $234$ residue discs on $\ell(\Qp)$, exactly $157$
+are contained in $\mathcal C_2$. The other $77$ are disjoint
+from it. On this line $\mathcal C_2$ also equals the intersection
+with the $p$-adic closure of $\Exc_2$.
+\item Both closures in part 2 fail to be Zariski constructible,
+even on this line.
+\end{enumerate}
+\end{proposition}
+
+In particular, every homogeneous polynomial vanishing on
+directions of defect two vanishes on the entire line, although
+$77$ discs contain no limits of such directions. In
+Section~\ref{sec:curve} we identify the smooth curve behind
+this calculation and give the law over finite extensions of
+the coefficient field.
+
+\begin{proposition}\label{prop:isolated}
+Let $K$ be the degree-$26$ subfield of $\Q(\zeta_{79})$ and
+$p=1423$. There are exactly $1716$ directions with at least
+six silent pairs. All have exactly six silent pairs, defect
+zero and wedge nullity six. All lie in $\mathcal G_2$ and
+outside $\mathcal G_3$. Exactly $598$ fail to lie in
+$\mathcal C_2$.
+\end{proposition}
+
+\subsection{The problem after removing the marked direction}
+
+Consider first the general linear problem with two coordinates
+at each place over a field $E$. Every thin space through $x$
+lies in $\Weak(x)$, and at a place with $L_i x\ne0$ the image
+of this whole kernel is contained in $E L_i x$. At all the
+remaining places $L_i$ kills $\Fibre(x)$. Thus adding
+$\Fibre(x)$ to a thin space through $x$ preserves thinness.
+With
+\begin{equation}\label{eq:residualspace}
+        H_x=\Weak(x)/\Fibre(x),\qquad e=w-k,
+\end{equation}
+the test for a thin space of dimension at least $r+1$ is
+automatic if $k\ge r+1$. Otherwise it is the existence of an
+$(r+1-k)$-plane in $H_x$ whose images under the remaining
+maps have dimension at most one. This reduction commutes
+with scalar extension.
+
+For both arithmetic calculations $k=1$, $w=6$. We take
+$r=2$. At a silent pair in the model~\eqref{eq:signed} the
+two local maps on minus vectors differ by a sign, so only
+one is needed. In our cases this leaves six pairs of linear
+forms $u_i,v_i$ on a five-space $H$. The six equations on
+a bivector $b$ are
+\begin{equation}\label{eq:pluckerlinear}
+                   (u_i\wedge v_i)(b)=0.
+\end{equation}
+We need a nonzero decomposable $b$, up to scalar. The kernel
+of the six equations will have dimension four. In it the
+Pl\"ucker equations on the ten coordinates $b_{ij}$ are
+the five quadrics
+\begin{equation}\label{eq:fiveplucker}
+ b_{ij}b_{lm}-b_{il}b_{jm}+b_{im}b_{jl}=0
+                    \qquad(i<j<l<m).
+\end{equation}
+Indeed if one coordinate is nonzero we can take its two
+rows in the skew matrix as the spanning vectors, with
+one rescaling. On this chart only the three equations
+containing those two indices are needed. The argument
+works over any local ring when the coordinate is a unit.
+
+\subsection{Regulators from one Jacobi sum}
+
+Here are the input data with a verification by finite sums.
+The conductor is denoted by $q$, the half-degree by $d$,
+and $H_0\subset(\Z/q)^\times$ fixes $K$, with order
+$h=(q-1)/(2d)$. Use the following primitive roots $a,g$
+at $q,p$ respectively, and exponents $t_i$ modulo $q$,
+$0\le i<d$.
+\[
+\begin{array}{r|r|r|r|r|r|r|r}
+ q & d &p & h&a&g&t_i&g^{(p-1)/q}\bmod p\\ \hline
+ 29 &14&233&1&2&3&2^i&37\\
+ 79 &13&1423&3&3&3&3^{2i}&201
+\end{array}
+\]
+In each case the $\pm t_i H_0$ are distinct. Send $\zeta_q$
+to the Teichm\"uller lift of the last entry and let $\sigma_i$
+be this embedding preceded by the automorphism $t_i$. Both
+primes split completely. Use the character $\chi(g)=\zeta_q$.
+Put
+\[
+ J=\sum_{b\in\Fp\setminus\{0,1\}}\chi(b)\chi(1-b),\qquad
+ P=N_{\Q(\zeta_q)/K}(J),\qquad
+ U=N_{\Q(\zeta_q)/K^+}(1-\zeta_q).
+\]
+The identity $J\bar J=p$ may be checked by convolution in
+$\Z[T]/(T^q-1)$, where after subtracting $p$ the coefficients
+are all equal. Hence $P\bar P=p^h$. The ratios of conjugates
+of $U$ to $U$ are units by total ramification at $q$.
+
+For $\tau_i$ acting by $t_i$ define
+\[
+ V_{ij}=\ord_p\sigma_j(\tau_i P/\tau_i\bar P),\qquad
+ B_{ij}=p^{-1}\log_p\sigma_j(\tau_i P/\tau_i\bar P).
+\]
+The $d-1$ rows of normalized logarithms of $\tau_i U/U$
+for $1\le i<d$ have rank $d-1$ modulo $p$ in both cases.
+Also $V$ is invertible modulo $p$. Evaluation of the minus
+character equation on $\tau_i P/\tau_i\bar P$ gives $V R=p B$.
+Use $\widehat R=R/p$ in what follows, which amounts to the
+same invertible change of second coordinate at every place.
+The first rows of $\widehat R\bmod p$ are
+\begin{equation}\label{eq:resrows}
+\begin{aligned}
+29 &: (145,110,208,14,135,162,64,199,181,217,64,128,24,108),\\
+79 &: (1171,323,917,1168,835,314,283,842,1381,456,937,1257,460).
+\end{aligned}
+\end{equation}
+Row $i$ is the right shift by $i$, with the wrapped part
+negated for $29$ only. Both matrices have full rank modulo $p$.
+The rule follows from the same shifts on the conjugates in
+$V$ and $B$, with inversion when a representative changes sign.
+It can also be verified on the full matrices.
+
+For clarity, compute the individual conjugates of $J$ modulo
+$p^3$. Their valuations are zero or one. For a unit part $u$,
+the normalized logarithm is
+$-(u^{p-1}-1)/p\bmod p$. Add over $H_0$ and double to obtain
+the entries of $B$. The corresponding valuation is twice the
+sum of the valuations minus $h$. The other computation in
+\code{descent.py} expands the whole norm polynomial first,
+evaluates it and its conjugate modulo $p^{h+3}$, divides
+out the powers of $p$ and computes the principal unit of
+the ratio before taking the first digit. The two calculations
+of $V,B$ agree entry by entry.
+
+\subsection{A line and a finite set}
+
+Write $Z$ for six indices and $S$ for their complement. In
+this calculation some coordinates on $S$ are allowed to be
+zero. Use the space
+\begin{equation}\label{eq:descentline}
+     x_Z=0,\qquad \widehat R_{Z,S}x_S=0.
+\end{equation}
+For $q=29$ take $Z=\{0,1,2,3,4,7\}$. The submatrix on
+the first six columns of $S$ is invertible modulo $p$.
+Use the last two coordinates in increasing order as parameters
+$[T_0:T_1]$ and put $T=T_0/T_1$. The two basis vectors
+on $S$ reduce to
+\[
+ (56,57,69,97,32,194,1,0),\qquad
+ (57,113,137,22,45,12,0,1).
+\]
+This defines $\ell$. Each of the eight maps
+$(x_i,(\widehat R x)_i)$ with $i\in S$ is invertible on
+this two-space modulo $p$. Thus at every parameter these
+eight pairs are nonsilent and the exact fibre is the marked
+line. Indeed a vector in the fibre must be minus by
+Section~\ref{sec:split}, must satisfy~\eqref{eq:descentline}
+and must be proportional at any one of the eight pairs.
+
+For $q=79$ take all $\binom{13}{6}$ choices of $Z$, up to
+simultaneous cyclic shift. The $132$ orbits have size $13$.
+In every case the matrix in~\eqref{eq:descentline} has
+rank six modulo $p$ with kernel generator having no zero
+coordinate on $S$. This again gives the exact fibre and
+proves distinctness. Any direction silent on six pairs has
+to be minus by~\eqref{eq:signed}, so this exhausts the list.
+
+In both cases write $y=\widehat R x$. The rows
+\begin{equation}\label{eq:pleading}
+              x_i\widehat R_{i,*}- y_i e_i^\top\quad (i\in S)
+\end{equation}
+have full row rank modulo $p$ for all the parameters in
+$\PP^1(\Fp)$ or all the orbit representatives, respectively.
+Their common kernel has dimension six. These are the full
+wedge equations on minus vectors, and there is no further
+plus variable since $\widehat R$ is invertible. We have thus
+verified $w=6$ in each case, also after any lift of the
+residue parameter.
+
+\subsection{The five points and their fields of definition}
+
+For each of the $234+132$ tests we give the elimination
+procedure in detail. All operations until lifting are over
+$\Fp$. Use ordinary elimination from left to right. For a
+kernel basis, set one free coordinate at a time to one
+and the others to zero, in increasing order.
+\begin{enumerate}
+\item Add to~\eqref{eq:pleading} the row selecting the last
+nonzero coordinate of $x$. This takes a complement to the
+marked line. On its five kernel coordinates use the rows of
+the coordinate maps and of $\widehat R$ at $Z$ as the pairs
+$u_i,v_i$. Form~\eqref{eq:pluckerlinear} in lexicographic
+order of index pairs. The six rows are independent.
+\item Use the four coordinates $t_0,\ldots,t_3$ of this
+last kernel. Form the five quadrics~\eqref{eq:fiveplucker}.
+Modulo their span, quadratic forms have dimension five, and
+modulo their linear multiples, cubics also have dimension
+five. Write $M_i$ for multiplication by $t_i$ between
+these quotients. These matrices are obtained by row reduction
+with the $10$ quadratic and $20$ cubic monomials in
+lexicographic order of their sorted tuples of indices.
+\item Use $D=t_0$, $N=t_1$, except at $T=39,111$ for
+$q=29$ where $D=t_0+t_2+t_3$ and $N=t_1+t_3$.
+In each case $M_D$ is invertible. Thus there is no point with
+$D=0$, since every cubic would vanish there. With $D=1$ all
+cubics reduce to quadratics, so the affine algebra has dimension
+at most five.
+\item In the quadratic quotient put $A=M_D^{-1}M_N$ and use
+the class of $D^2$ as initial column. The first five iterates
+starting at exponent zero are a basis. Express the sixth in
+this basis, obtaining a monic quintic $h$. Likewise the columns
+$M_D^{-1}M_i D^2$ give the coordinates $t_i$ as polynomials
+in $N$. The checks are that $h$ is square-free, that on
+substitution modulo $h$ the denominator is one and the numerator
+the residue variable, and that all five quadrics vanish.
+This supplies five distinct geometric points and exhausts the
+upper bound. We also check rank three of the affine Jacobian
+at every point by the ideal of its maximal minors modulo $h$.
+\end{enumerate}
+
+Every geometric point lifts uniquely over the unramified
+extension corresponding to its residue field, for each lift
+of the parameter. Indeed all kernel calculations use unit
+pivots, and on a nonzero Pl\"ucker chart the three equations
+described after~\eqref{eq:fiveplucker} have independent
+differentials. Apply Hensel's lemma. Conversely every solution
+over a finite extension reduces to one of these points by
+projective normalization. Uniqueness on the chart gives no
+additional solutions even in ramified extensions.
+
+The following are the factor degrees of $h$. The two count
+columns are for residue discs on $\ell$ and cyclic orbits in
+degree $26$. The parameter column gives one instance on $\ell$
+and the last five entries give $h_0,\ldots,h_4$ in
+$h(X)=X^5+\sum_{i=0}^4 h_i X^i$ there.
+\begin{equation}\label{eq:descentcounts}
+\begin{array}{c|rr|r|rrrrr}
+\text{degrees}&\text{discs}&\text{orbits}& T&h_0&h_1&h_2&h_3&h_4\\ \hline
+1,1,1,1,1&4&1&9 &96&229&220&185&144\\
+1,1,1,2&16&11&23&65&23&53&135&170\\
+1,1,3&41&23&5&127&86&8&194&77\\
+1,2,2&38&16&7&164&100&82&230&228\\
+1,4&58&35&0&148&217&170&10&42\\
+2,3&41&22&3&161&21&98&183&138\\
+5&36&24&1&34&183&35&12&117
+\end{array}
+\end{equation}
+For example in degree $26$ the choice $Z=\{0,1,2,3,4,8\}$
+gives the irreducible quintic with coefficient list
+$(1074,1009,110,477,1048)$. The counts use gcds with
+$X^{p^j}-X$ for $1\le j\le5$. Independently, for a type
+$(d_i)$ the fixed space of the $j$th Frobenius power on
+$\Fp[X]/h$ has dimension $\sum_i\gcd(d_i,j)$. We check
+this by matrices, and enumerate the $\Fp$-roots to recover
+actual alternating matrices of rank two. The full calculation
+is in \code{descent.py}.
+
+\begin{proof}[Conclusion of Propositions~\ref{prop:nonconstructible}
+and~\ref{prop:isolated}]
+The five points give the five geometric thin three-spaces
+through the marked direction. There is no thin four-space
+there, since it would supply infinitely many geometric
+three-spaces. Over $\Qp$ at least one of the five exists
+exactly for the first five rows of~\eqref{eq:descentcounts}.
+Theorem~\ref{thm:A} proves the closure assertions, with
+$41+36=77$ missing discs and $13(22+24)=598$ missing
+directions in the second calculation. The closure of
+$\Exc_{\ge3}$ misses all these marked points, so every
+limit from $\Exc_{\ge2}$ here is already a limit from
+$\Exc_2$. Finally, a constructible subset of the rational
+points of a projective line, in the sense of finite Boolean
+combinations of polynomial equations, is finite or cofinite.
+Both parts of the partition into discs are infinite.
+\end{proof}
+
+\subsection{Thresholds for an independent matrix}\label{sec:descmin}
+
+In the signed model~\eqref{eq:signed} consider a matrix over
+$\Qp$ with entries algebraically independent over a countable
+subfield $F$. By Theorem~\ref{thm:D} the results in this
+subsection apply to the arithmetic setting under its hypotheses.
+The two cyclotomic computations above have dependent entries.
+We use them here only as centres of open sets of matrices.
+
+\begin{proposition}\label{prop:descmin}
+For $d\le12$, $\mathcal C_r=\mathcal G_r$ for every $r$.
+For $d=13$ each difference $\mathcal G_r\setminus\mathcal C_r$
+is finite, so the closures are Zariski constructible.
+The thresholds are sharp for independent matrices. In size
+$13$ over $\mathbb Q_{1423}$ there are such matrices with
+at least $598$ points of difference at level two, and in
+every size $d\ge14$ over $\mathbb Q_{233}$ there are such
+matrices with nonconstructible second closure.
+\end{proposition}
+
+\begin{proof}
+We can assume the direction is minus, since otherwise $w=1$.
+Use~\eqref{eq:residualspace}. In dimension $e\le3$ all
+existence tests descend. Lines need no test. For hyperplanes
+the defining linear form must lie in the span of the two
+forms for each remaining map of rank two. Intersect these
+spans and test for a nonzero vector. For the full space
+one simply checks the given ranks. Thus failure requires
+$e\ge4$, and at $e=4$ only a plane can cause failure.
+
+By~\eqref{eq:both},
+\begin{equation}\label{eq:descmin}
+ d\ge s+z\ge Q+z=k^2+ke+e^2+(k+1-e)z,\qquad z\le k+e.
+\end{equation}
+For $k\ge2$ the right hand side is greater than $13$:
+when the coefficient of $z$ is negative use $z=k+e$ for
+the lower bound $2k^2+k+(k+1)e$. For $k=1$ the lower
+bound becomes $3+2e$. Substituting the possibilities at
+$d\le13$ leaves exactly
+\[
+\begin{array}{c|c|c}
+ e&z&s\\ \hline
+ 5&6&7\\
+ 4&4&9\\
+ 4&5&6,7,8 .
+\end{array}
+\]
+
+Here is the parameter count needed to deal with all three
+rows. Normalize a coordinate of $x_I$ to one. Before the
+wedge rank condition the projective vector gives $s-1$
+parameters, and the rows of $D=R_{Z,I}$ lose $z$ entries
+because $D x_I=0$. All other entries of $R$ are free at
+this stage. In particular $A=R_{I,I}-\diag\lambda$ is
+arbitrary subject to $A x_I=0$, with the original diagonal
+entries of $R_{I,I}$ still free. Thus after removing the
+marked column by a change of basis, $[A\ C]$ with
+$C=R_{I,Z}$ is a free matrix of size $s$ by $s-1+z$.
+All parameter bounds below may be read as transcendence
+degree bounds for the tuple $(R,[x])$ over $F$. A matrix
+of size $a$ by $b$ constrained to rank at most $u$ loses
+at least $(a-u)(b-u)$ parameters for $u\le\min(a,b)$,
+by keeping independent rows and columns.
+
+In the first row of the table the surplus $s-1-z$ is zero.
+In the second the surplus is four but the horizontal matrix
+must lose one rank, costing four parameters. Thus in both
+rows the projective vector is algebraic over $F(R)$. In
+the third row we show a loss of at least two further
+parameters whenever descent fails. This will force $s=8$
+and again algebraicity over $F(R)$.
+
+Indeed if $\rk A\le s-2$, use the $s$ by $s-1$ free block
+to get this loss. Otherwise take a generator $l$ of the
+left kernel of $A$. The quotient $H_x$ identifies under
+projection onto $Z$ with the hyperplane
+$\ker(l C)\subset E^5$ where $E=\Qp$. The horizontal
+matrix has full row rank by~\eqref{eq:twokernels}, so $l C$
+is nonzero. Two zero entries in $l C$ already cost two
+parameters in $C$. Otherwise any three restrictions $u_i$
+of the five coordinate forms to this hyperplane are independent.
+With a fixed linear section back to $\Weak(x)$ the second
+forms $v_i$ on the hyperplane are freely variable, using
+the five rows of $R_{Z,Z}$.
+
+The five bivector equations in a space of dimension six
+must now be dependent. If independent, their common kernel
+would be a rational line and the decomposability test on it
+would descend. A dependence with $j$ nonzero coefficients
+up to scalar costs at least
+\[
+             6-\binom{4-\min(j,3)}{2}-(j-1)\ \ge\ 2
+                  \qquad(1\le j\le5)
+\]
+parameters. Indeed for fixed coefficients the linear map
+in the $v_i$ has image the sum of the spaces $u_i\wedge H_x^*$
+on the indicated support. Then allow the $j-1$ coefficients.
+This proves the claimed loss.
+
+For the finiteness conclusion the loci used in these bounds
+are finite unions of locally closed rank conditions over
+$F(R)$, on finitely many pivot charts. In the dependence
+test one uses ordinary matrix minors. The counts apply also
+to their geometric generic points. Since the entries of $R$
+already use $d^2$ parameters, these loci have dimension at
+most zero. This proves both upper assertions.
+
+For the converse in size $13$, perturb the normalized regulator
+for $q=79$ without changing its reduction. The calculations
+for each individual $Z$ persist, since the ranks and the
+five simple points are certified on the special fibre.
+The symmetry used to shorten the calculation need not
+persist. For $d=14$ use the line~\eqref{eq:descentline}
+for the perturbed matrix and apply the same argument in
+every disc. For larger $d$ use its leading $14$ by $14$
+block and extend directions by zeros. Each further row
+can be chosen nonzero on the parameter two-space, so that
+away from finitely many parameters it forces the corresponding
+coordinate of every vector of the wedge kernel to vanish.
+On that kernel each further local image then has dimension
+at most one. Thus deletion of at most finitely many points
+preserves the failure of constructibility. In all cases
+algebraically independent entries can be chosen in the
+indicated open sets since $F$ is countable. These perturbations
+are in the linear model. No arithmetic realization of arbitrary
+perturbations is used.
+\end{proof}

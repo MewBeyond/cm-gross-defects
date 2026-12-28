@@ -1,0 +1,433 @@
+\section{Allowing exponential presentations}\label{sec:exponentials}
+
+At $1619$ a point on either punctured line needs at least two
+parameters over the logarithm field in Theorem~\ref{thm:D}. Could
+one parameter suffice if exponentials of expressions in it were
+available as well? In this section we give a conditional negative
+answer, allow the exponential equations to be simultaneous, and
+determine the extent to which such operations can save parameters
+in all the strata of Section~\ref{sec:spectrum}.
+
+\subsection{The additional hypothesis}
+
+Write $\ell=\log_p$ with the normalization of Section~\ref{sec:logs}.
+Put $\mathcal D=\{z\in\Qp:v_p(z)>1/(p-1)\}$, with $v_p(0)=+\infty$,
+and $E(z)=\exp_p(z)$ on this disk. In particular $v_2(z)>1$ at two.
+We use the following restriction of \cite[Theorem A]{PS}.
+
+\medskip
+\noindent\textbf{Hypothesis Exp.}
+For every finite tuple $z$ in $\mathcal D$, put
+$r=\dim_{\Q}\Span_{\Q}\{z_i\}$. Then
+\[
+ \tau_{\Q}(z,Ez)\ge r,\qquad
+ \dim_{\Cp}\Span_{\Cp}\left\{\frac{dE(z_i)}{E(z_i)}-dz_i\right\}=r
+       \quad\text{in }\Omega^1_{\Cp/\Q}.
+\]
+Here $d$ is the universal field derivation.
+\medskip
+
+In particular the displayed forms need not vanish. The second
+assertion concerns field differentials, whereas $E'=E$ holds for
+the analytic derivative. We use the numerical assertion alone
+for the lower bounds on the number of parameters.
+
+For $y\in\Qp^\times$, write $y=p^v u$ with $u$ a unit. Some positive
+power $u^m$ lies in $1+p^2\Zp$. Then $m\ell y\in\mathcal D$ and
+$E(m\ell y)=u^m$. Consequently for any finite tuple $y$ of nonzero
+elements, Exp implies
+\begin{equation}\label{eq:inverse-exp}
+ \tau_{\Q}(y,\ell y)\ \ge\ \rk_{\Q}(\ell y)
+    \ =\ \rk_{\Cp}\{dy_i/y_i-d(\ell y_i)\}_i .
+\end{equation}
+Here the ranks are dimensions of linear spans. Indeed each form
+in Exp is the corresponding form on the right multiplied by $m$,
+and adjoining a root of a nonzero element is algebraic. Taking
+algebraic $y_i$ gives Log.
+
+\subsection{Counting parameters}
+
+Let $F\subset\Qp$ be generated over $\Q$ by any set of logarithms
+of nonzero algebraic elements of $\Qp$. For a finite tuple $u$ in
+$\Qp$ define
+\begin{equation}\label{eq:ecost}
+ e_F(u)=\min_y \tau_{F(y)}(u,\ell y)
+       =\min_{z\in\mathcal D^n,\ n\ge0}\tau_{F(Ez)}(u,z).
+\end{equation}
+The first minimum runs over finite tuples of nonzero elements of
+$\Qp$, including the empty tuple. The equality follows by the
+power argument and $\ell E(z)=z$. Equivalently, $e_F(u)$ is the
+least size of a tuple $a$ of parameters in $\Qp$ for which there
+exists a finite list $z$ of inputs such that
+\[
+                (u,z)\text{ is algebraic over }F(a,Ez).
+\]
+Indeed one may take a transcendence basis from $(u,z)$.
+This allows finitely many successive exponentials interspersed
+with algebraic operations. It also allows simultaneous equations
+such as $z=b E(z)$ with $b$ algebraic. Specifying $E(z)$ alone
+does not make $z$ free. For instance a nonzero logarithm of an
+algebraic number needs one parameter over $\Q$ under Exp, as we
+prove below.
+
+This distinction matters in comparing with exponential algebraic
+closure \cite{Kir} and \cite[Theorem 3.2]{PS}. The latter minimizes
+an excess in which the rational rank of the inputs is subtracted.
+In~\eqref{eq:ecost} we subtract the transcendence degree of the
+outputs over $F$. Even the submodular inequality need not hold for
+$e_F$, as Example~\ref{ex:nonsub} shows.
+
+Both $e_F$ and $\tau_F$ are monotone under algebraic determination
+over $F$. They are subadditive on concatenating tuples. For $e_F$
+one concatenates the two presentations, retaining both lists of
+outputs. We also have
+\begin{equation}\label{eq:diffcost}
+ 0\le e_F(u)\le\tau_F(u),\qquad
+ e_F(u,v)\le e_F(u)+\tau_{F(u)}(v).
+\end{equation}
+For the last inequality adjoin parameters from $v$ to a minimal
+presentation of $u$. Thus the saving $\tau_F-e_F$ is nonnegative
+and monotone on passing to larger tuples.
+
+\subsection{How large a set can be described?}
+
+\begin{lemma}\label{lem:expdim}
+Assume Exp. Let $T$ consist of $h$ rational linear combinations of
+logarithms of nonzero algebraic elements of $\Qp$, algebraically
+independent over $F$. Then $e_F(T)=h$. For $d,m\ge0$ the set
+\[
+            \{u\in\Qp^d:e_F(T,u)\le m\}
+\]
+is empty for $m<h$. For $m\ge h$ it is covered by countably many
+analytic images of dimension at most $m-h$ and has Hausdorff
+dimension $\min(d,m-h)$ in every nonempty open ball. It is countable
+when $m=h$.
+\end{lemma}
+
+\begin{proof}
+In the first minimum in~\eqref{eq:ecost} one may always retain
+just a transcendence basis of the $y_i$ over $\Q$, chosen among
+the $y_i$. The omitted outputs are algebraic over those retained,
+and omitting the corresponding logarithms can only decrease the
+degree. Let $y$ be a resulting tuple of length $r$, witnessing
+$e_F(T,u)\le m$.
+
+The $\ell y_i$ are rationally independent modulo the span of
+\emph{all} logarithms of algebraic elements. Indeed after clearing
+denominators a relation would make a nonconstant Laurent monomial
+in the $y_i$ algebraic, since the kernel of $\ell$ consists of powers
+of $p$ times roots of unity. This contradicts the choice of $y$.
+The entries of $T$ are independent modulo the span of the logarithms
+generating $F$. Take any finite list of the latter, reduce it to a
+rational basis $b$, and clear the denominators in $T$. Apply
+\eqref{eq:inverse-exp} to the combined lists, realizing multiples
+of $T$ and $b$ by algebraic inputs. It gives
+\[
+             \tau_{\Q}(b,T,y,\ell y)\ \ge\ |b|+h+r .
+\]
+This implies $\tau_F(T,y,\ell y)\ge h+r$. Indeed any smaller
+degree would already be witnessed over a finite list of generators
+by the coefficients of algebraic equations. Hence
+\begin{equation}\label{eq:relative-graph}
+ h+r\le \tau_F(T,u,y,\ell y)\le m+r .
+\end{equation}
+This proves the numerical assertions.
+
+For the upper dimension bound work over the countable field
+$F(T)$. At $a=(u,y,\ell y)$ put $j=\tau_{F(T)}(a)\le m+r-h$.
+Choose $j$ independent coordinates. Each remaining coordinate
+satisfies a polynomial over $F(T)$ in itself and the chosen
+coordinates with nonzero derivative in itself at $a$. This follows
+from separability after clearing denominators. These polynomial
+rows of the Jacobian are independent.
+
+In the ambient variables $(U,Y,Z)$ impose also $\ell Y_i-Z_i=0$
+for $1\le i\le r$. Their derivative rows are independent modulo
+the polynomial rows. Indeed map a row $(c_l)$ to
+$\sum_l c_l\, da_l$ modulo the $\Cp$-span of $dF$ and $dT$.
+Polynomial rows map to zero. The new rows map to the forms in
+\eqref{eq:inverse-exp} for $y$. They are independent in the
+quotient by the differential assertion applied to the same finite
+lists as above, since for algebraic inputs the forms are the
+negatives of the logarithm differentials. Every relation uses only
+finitely many generators of $F$.
+
+Thus local inversion gives a chart of dimension $j-r\le m-h$.
+There are countably many choices of $r$, the independent
+coordinates and polynomial equations. For each choice, the solutions
+where the indicated rows have full rank admit a countable cover by
+such charts by second countability. Projection onto $u$ is locally
+Lipschitz. This gives the upper bound and countability at equality.
+For the lower bound vary $\min(d,m-h)$ coordinates freely and
+fix the others at rational values in the given ball.
+\end{proof}
+
+\begin{corollary}\label{cor:expFourier}
+Suppose $p$ splits completely in the CM field. Assume just the
+numerical inequality in Exp. With no restriction on the signs, let
+$e=e_{F_*}([x])$ for any minus direction. Then
+\[
+          c_x\le e,\qquad w\le e+1\quad\text{if $d$ is prime}.
+\]
+In prime half-degree $e\le1$ forces $w=1$. For prime $d\ge5$
+the minimum exponential cost of a positive direction is exactly
+two, also if one asks only for membership in the first closure.
+For $e=0$ all the conclusions of Proposition~\ref{prop:pole},
+Corollary~\ref{cor:sylow} and Proposition~\ref{prop:thirty} hold.
+\end{corollary}
+\begin{proof}
+Use a maximal independent list $T$ of entries of $R$ as in
+Lemma~\ref{lem:groupalg}. It has length $D=\dim\mathcal A$
+and recovers $R$ by rational linear combinations. By the numerical
+part of Lemma~\ref{lem:expdim} and~\eqref{eq:diffcost},
+\[
+   D=e_{F_*}(T)\le e_{F_*}(x,T)
+                 \le e+\tau_{F_*(x)}(T)=e+D-c_x ,
+\]
+using a normalized representative of $[x]$. Apply
+\eqref{eq:primeFourier}, Proposition~\ref{prop:onecost} and
+the observation at the beginning of Section~\ref{sec:sylow}.
+The directions with $c_x=b=2$ there necessarily have $e=2$
+since $c_x\le e\le b$.
+\end{proof}
+
+\begin{example}\label{ex:nonsub}
+For every $n\ge1$ the failure of submodularity can be at least $n$
+under Exp. Work over $F=\Q$. Let $T$ be $n$ independent logarithms
+in $\mathcal D$, for instance suitable positive integer multiples
+of logarithms of distinct rational primes other than $p$. Their
+independence follows from unique factorization and Log. Choose
+$U\in\mathcal D^n$ with $e_{\Q}(T,U)=2n$ and $e_{\Q}(EU)=n$.
+Almost every $U$ works by Lemma~\ref{lem:expdim} applied with
+and without $T$, since $E$ is locally bi-Lipschitz. The tuples
+$(U,EU)$ and $(U+T,EU)$ each have cost $n$. One inequality follows
+from the common $EU$, the other from $E(U+T)=EU\cdot ET$ with
+$ET$ algebraic. Their union recovers $T,U$ and has cost $2n$.
+The two costs therefore sum to $2n$, while the cost of the union
+plus that of the common tuple is $3n$.
+\end{example}
+
+\subsection{Two triples at the same point}
+
+Use the notation of Proposition~\ref{prop:spectrum}. Let $F$ be
+as above and assume all entries of $R$ are rational combinations
+of algebraic input logarithms and algebraically independent over
+$F$. This applies in particular to the fields in
+Theorem~\ref{thm:D} under Exp and the sign hypothesis.
+
+\begin{proposition}[Simultaneous parameter counts]\label{prop:simcost}
+Assume Exp. On a nonempty stratum $\mathcal S$ put
+\[
+ \begin{aligned}
+ (\alpha,\beta,\gamma)&=(e_F(\lambda),e_F([x]),e_F(\lambda,[x])),\\
+ (A,B,C)&=(\tau_F(\lambda),\tau_F([x]),\tau_F(\lambda,[x])) .
+ \end{aligned}
+\]
+The possible pairs in every nonempty relatively open subset are
+exactly those for which both triples satisfy~\eqref{eq:spectrum} and
+\begin{equation}\label{eq:savings}
+         0\le A-\alpha\le C-\gamma,\qquad
+         0\le B-\beta\le C-\gamma .
+\end{equation}
+Each pair occurs on a set of Hausdorff dimension $\gamma-L$ there,
+countable if $\gamma=L$.
+
+Furthermore these dimensions and density still hold if one also
+requires the following for all three tuples $u$ and every $j\ge0$.
+With at most $j$ exponential evaluations in~\eqref{eq:ecost}, the
+minimum is exactly
+\begin{equation}\label{eq:limited}
+                 \max\{e_F(u),\,\tau_F(u)-j\},
+\end{equation}
+achievable using only exponentials of algebraic inputs.
+\end{proposition}
+
+\begin{proof}
+Let $Y$ be the $n=s^2+2sz$ entries used in~\eqref{eq:chart}.
+By Lemma~\ref{lem:expdim}, $e_F(Y)=n$. Given the slopes,
+Proposition~\ref{prop:both} reconstructs $Y$ with $n-Q$ extra
+parameters. Given both slopes and direction, it uses $n-L$.
+By~\eqref{eq:diffcost},
+\[
+    e_F(\lambda)\ge Q,\qquad e_F(\lambda,[x])\ge L,\qquad
+    e_F([x])\ge L-s=Q-k .
+\]
+The remaining inequalities follow from the numbers of coordinates,
+subadditivity, Proposition~\ref{prop:spectrum}
+and~\eqref{eq:diffcost}. Moreover
+$e_F(Y,\lambda,[x])\le n-L+\gamma$. Lemma~\ref{lem:expdim} with
+$T=Y$ gives the upper bound on dimension and countability at
+$\gamma=L$. Each output can save at most one parameter, which
+proves the lower bound in~\eqref{eq:limited}.
+
+For realization set
+\[
+ \begin{gathered}
+ a=s-\alpha,\quad b=s-1-\beta,\quad h=\alpha+\beta-\gamma,
+       \quad c=\gamma-L,\\
+ r=A-\alpha,\qquad t'=B-\beta,\qquad g=C-\gamma,\\
+ m=\max(0,r+t'-g),\qquad l=\max(0,g-r-t').
+ \end{gathered}
+\]
+We have $r\le a$, $t'\le b$, $m\le\min(r,t')$, $l\le h$ and
+$r+t'-m+l=g$. In fact the bound on $m$ is~\eqref{eq:savings}
+and that on $l$ follows from $C\le A+B$.
+
+Choose $g$ exponentials of algebraic inputs in $\mathcal D$
+algebraically independent over $F(Y)$. We recall the first step of
+\cite[Corollary 3.7]{PS}, related to \cite[Theorem 1]{Cheng} in
+the complex setting. Take $g$ rationally independent algebraic
+inputs. Such lists exist in $\Qp$ in every length. For $g>0$
+choose a monic polynomial of degree $g$ Eisenstein at some prime
+other than $p$ with a simple root modulo $p$, using the Chinese
+remainder theorem on coefficients. Lift the root and scale the
+first $g$ powers, starting at one, into $\mathcal D$ by rational
+factors. By Log the span of any independent list of logarithms
+of algebraic numbers contains no nonzero algebraic element.
+Applying Exp to the chosen inputs and a scaled basis of any finite
+list of these logarithms proves the stated independence of the
+outputs. Denote them by $v_1,\ldots,v_g$.
+
+Choose the local coordinates of Section~\ref{sec:spectrum}, with
+$a$ selected slopes, $b$ unpaired vector entries, $h$ differences
+$x_i-\epsilon\lambda_{j(i)}$ and $c$ free vector entries. In the
+product of balls prescribe the first three groups as follows.
+\begin{itemize}
+\item Use $r$ distinct $v_i$ in $r$ selected slopes.
+\item Use $t'$ distinct $v_i$ in $t'$ unpaired entries, sharing
+exactly $m$ of them with the first group.
+\item Use the remaining $l$ distinct $v_i$ in $l$ differences.
+\end{itemize}
+To use a number means to prescribe a nonconstant rational affine
+function of it, chosen separately to fall in the required ball.
+Use rational constants for the other slots in these three groups.
+Every prescribed value costs zero in~\eqref{eq:ecost}.
+
+Let $\theta$ be the remaining $c$ entries. For almost all choices
+in their balls we have
+\begin{equation}\label{eq:theta}
+ e_F(Y,\theta)=n+c,\qquad
+ \tau_F(Y,v_1,\ldots,v_g,\theta)=n+g+c .
+\end{equation}
+The first assertion follows from Lemma~\ref{lem:expdim}, the second
+from countability and polynomial avoidance. At $c=0$ both hold
+without a choice.
+
+The joint tuple recovers all the $v_i$ and $\theta$. Using $n-L$
+more entries it recovers $Y$ as well. Thus~\eqref{eq:theta} forces
+joint counts at least $L+c=\gamma$ and $L+c+g=C$. Conversely,
+given the $v_i$, just $\alpha$ slopes and $\beta-h$ unpaired
+vector coordinates generate the joint tuple. This proves both
+joint equalities. The individual upper bounds follow by counting
+the $\alpha$ and $\beta$ unconstrained entries, with $r$ and $t'$
+additional parameters respectively in the ordinary count.
+
+For the reverse bounds, from all slopes one needs at most
+$\beta-h$ vector entries and the $t'-m+l$ outputs still missing
+to generate the joint tuple. From the vector one needs at most
+$\alpha-h$ slopes and $r-m+l$ outputs, since each paired slope can
+be solved for using $\epsilon\ne0$. In the ordinary count this
+gives
+\[
+   C-(\beta-h+t'-m+l)=A,\qquad
+   C-(\alpha-h+r-m+l)=B
+\]
+as lower bounds. In the other count the outputs cost zero, giving
+the lower bounds $\alpha$ and $\beta$. Using any $j$ of the
+relevant outputs, or all of them if fewer, now gives
+\eqref{eq:limited}. The free choices of $\theta$ have dimension $c$
+in the chart. This gives the full lower bound for all the
+requirements simultaneously.
+\end{proof}
+
+For example $k=w=2$, $s=4$, $z=0$ on the punctured lines at $1619$.
+Write $P=(4,2,6)$, $U=(4,3,6)$ and $V=(4,3,7)$. In the order
+$(e_F,\tau_F)$, the five pairs are
+\[
+                    (P,P),\ (P,V),\ (U,U),\ (U,V),\ (V,V).
+\]
+The first four occur on countable dense sets and the last off a
+countable set. Even with an unlimited finite number of simultaneous
+exponential equations, a direction there costs at least two
+parameters. More generally positive defect requires at least
+$k(k-1)$ parameters since $Q\ge k^2$.
+
+\subsection{The two counts along a list of entries}
+
+The distinction between the two counts can be made separately
+at selected entries of the matrix. Use the list $P$ of $f=d^2-L$
+entries and the neighborhood in Proposition~\ref{prop:flag}.
+For $J\subseteq\{1,\ldots,f\}$ write $P_J$ for the corresponding
+sublist. Retain the notation $U=(\lambda,[x])$.
+
+\begin{proposition}\label{prop:expflag}
+Under the assumptions of Proposition~\ref{prop:simcost}, prescribe
+an allowed pair of triples. For any ordering of $P$, the successive
+increases in $(e_F,\tau_F)$ starting with $U$ can be prescribed
+arbitrarily in
+\[
+                     (0,0),\quad (0,1),\quad (1,1)
+\]
+provided the first two types together occur at most $c=\gamma-L$
+times. These are the only possibilities. With $m$ positions of
+those two types together, the locus has Hausdorff dimension $c-m$
+in every nonempty open part of the neighborhood. It is countable
+for $m=c$. The dimension and density conclusions still hold if the
+same increases, attached to the entries, must work in every ordering
+and~\eqref{eq:limited} must hold also for all $(U,P_J)$.
+\end{proposition}
+\begin{proof}
+The list of possible increases follows from~\eqref{eq:diffcost}.
+Since $U,P$ recover $R$, necessarily
+\[
+        d^2\le e_F(R,U)=e_F(U,P)=\gamma+f-m=d^2+c-m.
+\]
+This proves necessity and, by Lemma~\ref{lem:expdim} applied to
+$T=R$, the upper dimension bound and the countability assertion.
+
+For sufficiency let $m_0,m_1$ count the two types $(0,0),(0,1)$,
+so $m=m_0+m_1$. Run the proof of Proposition~\ref{prop:simcost}
+with $g+m_1$ independent outputs $v_i$, using the first $g$ as
+before. Among the last $c$ vector slots reserve one slot for
+each entry of the first two types. For type $(0,0)$ prescribe a
+nonconstant rational affine function of that entry. For type
+$(0,1)$ prescribe a nonconstant rational affine function of
+\[
+                           P_i+v_{g+j},
+\]
+using each $1\le j\le m_1$ once. These are constants in the
+local chart with $R$ fixed. Vary the remaining $c-m$ vector slots
+$\theta$ freely. For almost every choice,
+\[
+       e_F(R,\theta)=d^2+c-m,\qquad
+       \tau_F(R,v_1,\ldots,v_{g+m_1},\theta)=d^2+g+m_1+c-m .
+\]
+All these data are recovered from $U,P$. Conversely, given $U$,
+each entry of type $(0,0)$ is known and each of type $(0,1)$
+requires at most its one additional output. The other $f-m$
+matrix entries can each be supplied as a parameter. Consequently
+\[
+ \begin{aligned}
+   d^2+c-m &\le e_F(U,P)\le e_F(U)+f-m\le\gamma+f-m,\\
+   d^2+g+m_1+c-m &\le \tau_F(U,P)\le\tau_F(U)+f-m_0\le C+f-m_0 .
+ \end{aligned}
+\]
+Both strings are equalities. The upper bounds on $U$ here still
+hold because the last $c$ vector slots were already counted as
+arbitrary entries. The marginal argument is therefore unchanged.
+All the indicated one-entry upper bounds must be equalities in
+every order. For any sublist one can supply the $g$ original
+outputs and those of type $(0,1)$ occurring in that sublist.
+Supplying just a subset and paying for the others gives the limited
+evaluation assertion. The free variation gives dimension $c-m$.
+\end{proof}
+
+In particular, for every allowed pair, the additional ordinary
+degree $\tau_{F(R)}(U)$ ranges over all integers from $C-\gamma$
+to $C-L$. At degree $b$ in this interval the Hausdorff dimension
+is $b-(C-\gamma)$. Indeed $b=C-L-m_0$ and the maximum dimension
+is obtained with $m_1=0$. There are only finitely many minor
+choices and words. Thus a positive saving on the joint tuple forces
+a positive degree over the entire matrix field. With no saving one
+can work algebraically over that field, as in
+Proposition~\ref{prop:flag}.

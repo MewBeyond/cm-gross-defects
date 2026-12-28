@@ -1,0 +1,243 @@
+\section{An octic field at two primes}\label{sec:examples}
+
+We prove Theorem~\ref{thm:E} without the hypothesis on logarithms.
+All entries used for rank or square tests are reduced modulo the
+specified prime. Lifts to higher precision serve as a separate check.
+
+\subsection{The field}
+
+Let
+\[
+ f(Y)=Y^4-9Y^3+27Y^2-31Y+11,\qquad
+ g(X)=f(-X^2)=X^8+9X^6+27X^4+31X^2+11 .
+\]
+The reduction of $f$ modulo $2$ has no root and has nonzero remainder
+modulo $Y^2+Y+1$, so $f$ is irreducible. Its values at $0,1,2,3,5$
+are $11,-1,1,-1,31$, respectively. Thus its four roots are real and
+positive. Let $\theta$ be one root and set
+\[
+            K^+=\Q(\theta),\qquad K=K^+(\alpha),\qquad
+            \alpha^2=-\theta.
+\]
+As $-\theta$ is totally negative, $K$ is CM of degree eight with
+defining polynomial $g$ and $\bar\alpha=-\alpha$. The elements
+$c-\theta$ for $c=1,2,3$ are units by their norms $f(c)$.
+
+For context, this field also satisfies the sign condition in
+Theorem~\ref{thm:D}. The discriminant of $f$ is $725$, obtained as the
+determinant of multiplication by $f'(\theta)$ on the power basis.
+In the splitting field of $f$ the prime $11$ is unramified, since
+$11\nmid725$. At each place above $11$ the roots have distinct
+reductions, exactly one reducing to zero. Their product is $11$, so
+that root has valuation one. Transitivity gives such a place for
+each root. Hence the four negatives of the roots represent independent
+square classes. Adjoining their square roots gives all four independent
+involutions by the elementary theory of multiquadratic extensions.
+This verifies the group hypothesis in the conditional applications
+at $1619$. We will also use the sign action to construct a second
+field in Section~\ref{sec:partner}. The calculations establishing
+Theorem~\ref{thm:E} are unconditional.
+
+\subsection{Ideal generators and precision}
+
+We give the data needed to reconstruct both regulators. In the table,
+$r$ denotes the chosen simple root of $g$ modulo $p$, and the row
+$e_0,\ldots,e_7$ represents $\pi=\sum e_j\alpha^j$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{r r c|rrrrrrrr}
+$p$&$r$&$h$&$e_0$&$e_1$&$e_2$&$e_3$&$e_4$&$e_5$&$e_6$&$e_7$\\ \hline
+$509$&$45$&$2$&$25$&$0$&$43$&$8$&$21$&$6$&$3$&$1$\\
+&$123$&$1$&$-8$&$7$&$-14$&$14$&$-7$&$7$&$-1$&$1$\\
+&$140$&$1$&$4$&$1$&$13$&$0$&$7$&$0$&$1$&$0$\\
+&$251$&$2$&$-15$&$26$&$-23$&$46$&$-9$&$22$&$-1$&$3$\\
+\hline
+$1619$&$32$&$2$&$-15$&$36$&$-37$&$57$&$-20$&$24$&$-3$&$3$\\
+&$89$&$1$&$-2$&$8$&$0$&$14$&$0$&$7$&$0$&$1$\\
+&$312$&$2$&$-28$&$16$&$-44$&$31$&$-21$&$15$&$-3$&$2$\\
+&$495$&$2$&$-25$&$-2$&$-53$&$11$&$-28$&$7$&$-4$&$1$\\
+\end{tabular}
+\end{center}
+
+Both numbers $509,1619$ are prime by trial division. For each $p$
+the four displayed roots and their negatives are eight distinct roots
+of $g$ modulo $p$. This proves complete splitting by Hensel lifting.
+These are in fact the first two completely split primes for $K$.
+Here is a short exhaustive check. If an arbitrary prime $\ell$ splits
+completely, all eight roots of the monic polynomial $g$ belong to
+$\Z_\ell$. Thus its reduction is a product of linear factors, with
+repetitions allowed. Equivalently
+\[
+            g(X)\ \text{divides}\ (X^\ell-X)^8
+                       \quad\text{in }\mathbb F_\ell[X].
+\]
+For the $256$ primes up to $1619$ the only successes are $509$ and
+$1619$. The file \code{octic.py} verifies this both by modular
+squaring and by repeated division by $X-a$ for $a\in\mathbb F_\ell$.
+Both successes have eight distinct roots. This necessary-condition
+sieve does not assume that the power basis is an integral basis.
+
+The following are lifts $b_i$ of the four chosen roots to modulus $p^4$
+in the same order.
+\begin{center}
+\small
+\begin{tabular}{r|rrrr}
+$p$ & $b_1$ & $b_2$ & $b_3$ & $b_4$\\ \hline
+509&45173878313&45126559715&45700350851&30552201999\\
+1619&4328607912290&2378022507241&1097870116&2286030700987\\
+\end{tabular}
+\end{center}
+
+Denote the row polynomial of the $i$th generator by $P_i$. For each
+row the integer norm is $p^{h_i}$, and $P_i(b_i)$ has valuation $h_i$.
+For a direct norm calculation take the determinant whose columns are
+the coefficients of $X^jP_i(X)\bmod g$ for $0\le j<8$. This gives
+\[
+        (\pi_i)=\mathfrak p_i^{h_i},\qquad
+        \mathfrak p_i\ \text{specified by } \sigma_i(\alpha)\equiv b_i
+                              \pmod {p^4}.
+\]
+The formal certificates use a different check. They give polynomials
+$A_i,Q_i$ with integer coefficients of degrees at most seven and six
+such that
+\begin{equation}\label{eq:bezout}
+                P_i A_i=p^{h_i}+g Q_i .
+\end{equation}
+The two sides have degree at most fourteen, so it suffices to test
+the fifteen integers from $0$ to $14$. Evaluating at $\alpha$ shows
+that no prime away from $p$ divides $\pi_i$. Direct evaluation at
+the eight lifted roots checks the valuation at every prime over $p$,
+including the zero valuations. The coefficient lists and all these
+tests are in \code{OcticData.lean}.
+
+For computing the matrices, multiply every logarithm by the same
+nonzero scalar $(p-1)/p$ and use a tilde for the resulting matrices.
+This rescales the second local coordinate in~\eqref{eq:signed} and
+does not change any fibre. If $v$ is a $p$-adic unit, its scaled
+logarithm is integral and
+\begin{equation}\label{eq:fermat}
+     \frac{p-1}{p}\log_p v
+      =\frac{\log_p(v^{p-1})}{p}
+      \equiv q_p(v):=\frac{v^{p-1}-1}{p}\pmod p .
+\end{equation}
+Indeed all terms of degree $j\ge2$ in the numerator's logarithm
+have valuation at least $j-\ord_p(j)\ge2$ for these odd primes.
+A general nonzero argument is first divided by its valuation power
+of $p$, which does not change the logarithm. Since $h_i\le2$, the
+lifts modulo $p^4$ determine all unit parts modulo $p^2$.
+
+\subsection{The matrices}
+
+For clarity, the exact modular recipes are
+\begin{align*}
+ \widetilde U_{cj}&\equiv q_p(c+b_j^2),\qquad c=1,2,3,\\
+ h_i\widetilde R_{ij}
+  &\equiv q_p\big(P_i(b_j)/p^{h_i\mathbf1_{i=j}}\big)-q_p(P_i(-b_j))
+     \pmod p.
+\end{align*}
+The inverses of $h_i$ exist modulo $p$. A nonzero minor on these
+three units suffices for the plus rank, regardless of their index
+in the full unit group.
+
+\begingroup\small
+\noindent For $p=509$ the reductions of the two matrices are
+\[
+ \widetilde U\equiv\begin{pmatrix}191&398&483&455\\426&446&63&83\\372&420&461&274\end{pmatrix},\qquad
+ \widetilde R\equiv\begin{pmatrix}298&456&412&64\\323&171&213&360\\157&454&17&149\\271&332&158&145\end{pmatrix}.
+\]
+\noindent For $p=1619$ their reductions are
+\[
+ \widetilde U\equiv\begin{pmatrix}252&16&1387&1583\\136&1483&1176&443\\152&116&1140&211\end{pmatrix},\qquad
+ \widetilde R\equiv\begin{pmatrix}514&59&116&586\\141&1113&658&1547\\506&616&317&421\\1386&491&1469&365\end{pmatrix}.
+\]
+\endgroup
+
+In the next table the plus minor uses columns $1,2,3$. The symbol
+$m_{ij}$ denotes the determinant of the four rows stacked in the order
+$e_i,\widetilde R_i,e_j,\widetilde R_j$, with $e_i$ now the $i$th
+coordinate row. These numbers are residues.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{r|rr|rrrrrr}
+$p$&plus minor&$\det\widetilde R$&$m_{12}$&$m_{13}$&$m_{14}$&
+$m_{23}$&$m_{24}$&$m_{34}$\\ \hline
+509 &153&506&197&204&93&249&437&159\\
+1619&1289&901&523&615&1046&1347&1025&1443
+\end{tabular}
+\end{center}
+This verifies all rank and complementarity hypotheses over $\Qp$.
+Every inverse in~\eqref{eq:T} can be taken integrally. For example,
+inverting the first stack is integral because $m_{12}$ is a unit.
+The invertibility of each of $C,D,G,H$ modulo $p$ follows from the
+other pair minors. One may check the normal form directly on the
+two-row maps $L_i=(e_i,\widetilde R_i)$ by the identities
+\[
+           L_3=CL_1+DL_2,\qquad JL_4=CL_1+TDL_2 .
+\]
+Here are the rows of $C,D,J$ modulo $p$.
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{r|rr|rr|rr}
+$p$&$C_1$&$C_2$&$D_1$&$D_2$&$J_1$&$J_2$\\ \hline
+ 509&$(127,471)$&$(168,422)$&$(292,52)$&$(88,252)$&$(264,45)$&$(389,63)$\\
+ 1619&$(443,449)$&$(779,1567)$&$(791,1001)$&$(58,268)$&$(410,57)$&$(961,41)$\\
+\end{tabular}
+\endgroup
+\end{center}
+
+Here is a way to lift the change of coordinates without inverting
+large matrices symbolically. Write $S_1,S_2$ for the stacks of
+pairs $(1,2)$ and $(3,4)$, respectively. Solve
+\[
+   P S_1=S_2,\quad P=\begin{pmatrix}C&D\\G&H\end{pmatrix},
+   \qquad JG=C,\qquad TD=JH .
+\]
+At both primes $S_1$ has invertible reduction, so the first equation
+has a unique integral solution. Its reduction is the solution of
+the reduced system. Repeat with $G,D$ for the last two equations.
+For every needed square matrix, a right inverse modulo $p$ certifies
+that its determinant is a unit. The file \code{FrameChecks.lean}
+includes these right inverses, including one for the plus matrix
+augmented by the last coordinate row.
+
+\subsection{Square classes and explicit directions}
+
+The two endomorphisms and the associated tests reduce to
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{r|c|rrr}
+$p$&$T$&$\det T$&$\det(1-T)$&$\Delta$\\ \hline
+509 &$\begin{pmatrix}437&488\\101&505\end{pmatrix}$&373&450&212\\[5pt]
+1619&$\begin{pmatrix}1492&319\\707&242\end{pmatrix}$&1154&1040&514
+\end{tabular}
+\end{center}
+In particular $T_{12}$ and $\Delta$ are units in both cases. At $509$
+one has $212^{254}\equiv-1\bmod 509$. A square root of the discriminant
+in $\Q_{509}$ would be a unit and give a square root of $212$ in
+the residue field, contradicting Fermat's theorem. At $1619$ one has
+$335^2\equiv514\bmod 1619$, and the derivative $2\cdot335$ is a unit.
+The two simple roots lift to $\Q_{1619}$. Corollary~\ref{cor:octic}
+now proves Theorem~\ref{thm:E}.
+
+For an explicit point of each exceptional line at $1619$, let $w$
+be the unique root of the actual discriminant with the indicated
+residue. Form $z$ from~\eqref{eq:sqrt} and use $u=v=(1,z)$, hence
+$t=1$. Invert~\eqref{eq:T} and then the first stack to recover $x$.
+All entries in the following table are reductions modulo $1619$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r|rrr|l|l}
+$w$&$z$&$\lambda$&$-\lambda^{-1}$&$x$&$\widetilde R x$\\ \hline
+335&1006&225&1288&$(152,67,2,1430)$&$(701,835,393,1051)$\\
+1284&1548&1509&1045&$(105,493,2,1258)$&$(1263,1506,1477,1345)$
+\end{tabular}
+\end{center}
+Neither eigenvalue reduces to $-1$. The constructed points are
+therefore admissible. The residues alone do not specify exceptional
+directions. The formula with the lifted square root does. In
+particular substituting arbitrary integer representatives of the
+displayed four-tuples into the original logarithmic equations is
+not justified.

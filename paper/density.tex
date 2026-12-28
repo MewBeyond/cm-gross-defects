@@ -1,0 +1,184 @@
+\section{Varying the primes removed from the class group}\label{sec:density}
+
+Examples of arithmetically equivalent fields with different
+ordinary class numbers are classical. See \cite{deS} for bounds
+on the degree when an odd primary part differs. For our pair
+the ordinary class groups agree. The discrepancy in
+Proposition~\ref{prop:classes} concerns localization. We determine
+how often it occurs.
+
+\begin{proposition}\label{prop:density}
+For every finite set $U$ of rational primes there is a surjection
+\[
+     \mathcal C_1(U)\longrightarrow\mathcal C_2(U)
+\]
+with kernel of order one or three. For $U=\{q\}$, the set of
+rational primes $q$ for which the kernel has order three has
+natural density $23/243$. Among completely split primes its
+relative density is $8/81$.
+\end{proposition}
+
+\subsection{A map in one direction}
+
+An integral intertwiner between permutation modules on embeddings
+induces a map on ideal classes. Here is a direct verification.
+For a fractional ideal take its conjugate ideals extended to $N$,
+one component for each embedding. Act on this vector by the matrix,
+using additive notation on ideals. To see that each output component
+descends, fix its embedding. The matrix row is constant on each
+orbit of its stabilizer on the input embeddings. The product of
+input ideals over one orbit descends by the norm from the compositum
+of the two embedded fields to the output field. Indeed on extending
+back to $N$ this identity follows by taking the product over the
+whole stabilizer and cancelling the common multiplicity in the
+free abelian ideal group. This also proves descent for principal
+ideals with principal image. The resulting maps respect composition
+because extension of ideals is injective. They preserve support over
+any set of rational primes.
+
+Use $V$ from Section~\ref{sec:equal} to define
+$\Phi\colon\operatorname{Cl}(K_1)\to\operatorname{Cl}(K_2)$.
+Both composites with the map of $W$ are multiplication by three.
+Thus the induced maps are isomorphisms on the $2$-parts, including
+after localization. To prove $\Phi$ itself is an isomorphism,
+it suffices to test the $3$-parts.
+
+For a completely split prime fix a prime of $N$ above it.
+By contraction along the positive embeddings obtain vectors
+$x,y$ of four prime classes each, projected to the respective
+$3$-parts. The other four entries in each case are their negatives.
+By evaluating the ideal vectors at the chosen prime one gets
+\begin{equation}\label{eq:transfer}
+                             \Phi(x)=S y .
+\end{equation}
+Indeed the valuations of the conjugates of a single prime ideal
+give the corresponding coordinate vector in eight positions.
+The extra term $-[i=j]$ in $V$ cancels on forming the class,
+since the two opposite primes sum to a principal class.
+
+At $q=419$ the second vector has precisely two nonzero entries.
+To check this, let $Q$ be specified by the first two columns
+below in $K_2$, and let $P$ again be the first positive prime
+over $101$. For $h=0,1,-1$ use $P[0]=\OO_{K_2}$ and $P[\pm1]$
+as in the preceding section. Each row gives
+$Q^8P[h]^8=(a+b\beta)$.
+\begingroup\small
+\setlength{\arraycolsep}{3.2pt}
+\begin{equation}\label{eq:419}
+\begin{array}{rrr|r|r}
+ \theta&\beta&h&a&b\\ \hline
+ 51&24&0&(-5755,2936,-352,10)&(2432,-1832,412,-28)\\
+ 143&110&1&(-440316,337229,-70913,4524)&(-28963,-3840,12063,-1413)\\
+ 305&123&-1&(465,-59536,25060,-2253)&(655760,-623280,171932,-13304)\\
+ 360&144&0&(1347,-87,-151,18)&(-3168,3188,-944,76)
+\end{array}
+\end{equation}
+\endgroup
+The four displayed quartic roots are distinct, both quadratic
+extensions split above them, and the norm and prime-power tests
+are exactly as in~\eqref{eq:pcert}. Since $[P]$ has order $24$,
+the support assertion follows, independently of ordering or signs.
+A vector of weight two cannot lie in the kernel of $S$ over
+$\mathbb F_3$. Look at a row whose index is in the support.
+Therefore $\Phi$ is nonzero on the two groups of order three.
+It is an isomorphism on ordinary class groups, and gives the
+asserted surjection on localization.
+
+\subsection{The two vectors of cubic characters}
+
+Identify the $3$-parts with $\mathbb F_3$ compatibly with $\Phi$.
+Let $\chi_i$ be the corresponding unramified characters of the
+absolute Galois groups of $K_i$ under class field theory, using
+arithmetic Frobenius. For each field choose lifts $d_j$ of the
+eight embeddings to the absolute Galois group of $\Q$, one lift
+per signed label. Choose $d_{-j}=d_j c$ with $c$ complex
+conjugation. Define a vector for an absolute automorphism $g$ by
+\[
+            b_i(g)_{gj}=\chi_i(d_{gj}^{-1}g d_j).
+\]
+Conjugation acts by negation on the class groups, so the entries
+at opposite labels are negatives. We identify this space with
+$V_i=\mathbb F_3^4$, on which the action is $\rho_i$. Then
+$b_i(gh)=b_i(g)+\rho_i(g)b_i(h)$. All these maps factor through
+a common finite Galois group, for instance by taking the compositum
+of the conjugates of the two cubic extensions with $N$.
+
+On the absolute group of $N$ we have $b_1=S b_2$ by
+\eqref{eq:transfer} and Chebotarev. In detail, every element of
+the finite group over $N$ is a Frobenius at a suitable prime over
+a rational prime split completely in $N$. We may choose the prime
+above it to give the element itself. The resulting vectors are
+the vectors of prime classes used in~\eqref{eq:transfer}.
+Consequently $d=b_1-S b_2$ descends to a cocycle on $G$.
+Since the image of $c$ is central and acts by $-1$, comparison
+of $d(cg)$ and $d(gc)$ gives
+\begin{equation}\label{eq:twist}
+             d(g)=(1-\rho_1(g))d(c)/2 .
+\end{equation}
+
+The image of $b_2$ on the group over $N$ is a $G$-stable
+subspace of $V_2$, and contains a vector of weight two
+by~\eqref{eq:419}. A transposition fixing its support pointwise
+has lifts with opposite signs on those two positions, as in
+Section~\ref{sec:equal}. Adding and subtracting isolates a
+coordinate and transitivity gives all four. Thus the joint image
+of $(b_2,g|_N)$ is the entire semidirect product $V_2\rtimes G$.
+
+Let $q$ now be any unramified prime in this finite extension and
+take its Frobenius with image $(y,g)$ in this product. Write
+$D_i(g)=(\rho_i(g)-1)V_i$. A cycle of length $l$ in the action on
+the eight embeddings corresponds to a prime in $K_i$ over $q$.
+Its class under $\chi_i$ is the sum of the entries of $b_i$ over
+that cycle. Indeed the sum gives $\chi_i(d_j^{-1}g_0^l d_j)$
+for a Frobenius lift $g_0$ and an index $j$ on the cycle.
+All cycle sums vanish exactly on the image of permutation minus
+identity, by successive subtraction around each cycle. This remains
+true in the signed summand by projecting with $(1-c)/2$, including
+for cycles of length divisible by three. By~\eqref{eq:twist} the
+$3$-part survives localization in the first field precisely when
+$Sy\in D_1(g)$, and in the second precisely when $y\in D_2(g)$.
+
+\subsection{Counting Frobenius elements}
+
+For clarity we give the full enumeration. Group the elements of
+$G$ by cycle lengths on the eight embeddings. In the last two
+columns count vectors $y\in V_2$ for one element $g$ of that type.
+\begin{equation}\label{eq:densitytable}
+\begin{array}{c|r|rr}
+ \text{cycle lengths}&\#g&\#D_2(g)&
+                    \#\{y:Sy\in D_1(g)\}\\ \hline
+ 1^8&1&1&9\\
+ 1^2 2^3&12&9&27\\
+ 1^2 3^2&8&9&27\\
+ 2^4&1&81&81\\
+ 2,6&8&81&81\\
+ 4,4&6&81&81\\
+ 8&12&81&81
+\end{array}
+\end{equation}
+One can reproduce the table as follows. For each $\sigma\in S_4$
+and signs $\epsilon_i$, keep the tuple if, for all $i,j$,
+\[
+ \epsilon_i S_{ij}=\operatorname{sgn}(\sigma)\epsilon_j
+                   S_{\sigma i,\sigma j}.
+\]
+There are two choices per permutation by the signed actions of
+Section~\ref{sec:equal}. The columns of the two matrices are
+$\epsilon_i e_{\sigma i}$ and
+$\operatorname{sgn}(\sigma)\epsilon_i e_{\sigma i}$. Form the
+images of the $81$ vectors under each matrix minus identity
+and test membership. The script \code{audit/density.py} also
+computes the counts by oriented cycle sums.
+
+The two tests are invariant under conjugacy in the semidirect
+product, since conjugation by vectors changes the argument by
+an element of $D_2(g)$ and the matrices intertwine the actions.
+The second survival condition implies the first. Thus the desired
+density is the weighted difference of the two columns divided
+by $48\cdot81$. This gives
+\[
+         \frac{8+12\cdot18+8\cdot18}{48\cdot81}
+                   =\frac{23}{243}.
+\]
+The first row gives the relative density $8/81$ among completely
+split primes. This proves Proposition~\ref{prop:density}.

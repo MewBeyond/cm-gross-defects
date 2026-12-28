@@ -1,0 +1,542 @@
+\section{Five local pairs and an elliptic scroll}\label{sec:scroll}
+
+Every pattern in the four-field test occurs in a single CM field.
+There are five further choices if one asks for the other local
+coordinate to vanish. These choices affect the counts of finite
+layers even when the largest Gross defect stays the same.
+
+Use the real cyclotomic field of conductor eleven. In the notation
+of Proposition~\ref{prop:periodfields} take
+\begin{equation}\label{eq:decic}
+\begin{gathered}
+ q=11,\quad d=5,\quad n=1451,\qquad
+ a=(-4,-5,-7,-7,-6),\quad b=(1,1,1,0,0),\\
+ \eta_i=\zeta_{11}^{2^i}+\zeta_{11}^{-2^i}\quad(0\le i<5),
+ \qquad K=\Q(\eta_0)\Big(\sqrt{-\sum_i a_i\eta_i}\Big).
+\end{gathered}
+\end{equation}
+Order the places by the powers of $2$ as in that proposition.
+Write $M=R/p$. On the five minus coordinates put
+\[
+         L_i x=(x_i,(Mx)_i),\qquad H_i=\ker L_i .
+\]
+A \emph{ruling} is the projective line of a thin two-space.
+Let $A$ be the set of indices for which some rational ruling has
+$x_i$ identically zero, and $B$ the set for which some rational
+ruling has $(Mx)_i$ identically zero. Rational here means over
+$\Qp$. At the indicated index call the local line of such a ruling
+vertical or horizontal respectively.
+
+\begin{proposition}\label{prop:scroll}
+For each of the $1024$ ordered pairs $(A,B)$ of subsets of
+$\{0,1,2,3,4\}$ there is a different completely split prime of
+the field~\eqref{eq:decic} giving that pair. At each listed prime
+the following hold unconditionally.
+\begin{enumerate}
+\item The closure of the locus of positive Gross defect is the
+set of $\Qp$-points of a smooth surface of degree five in the
+projective minus space. It is ruled by disjoint lines parametrized
+by an elliptic curve $C$ of good reduction.
+\item The positive locus is the surface with five plane cubic
+sections removed. Each missing section is isomorphic to $C$.
+Every two meet transversely once and the ten intersections are
+on ten different rulings. The defect is one everywhere in the
+positive locus and zero everywhere else.
+\item Each index in $A$ has two vertical rulings and each in
+$B$ has two horizontal ones. These counts also hold over the
+residue field. The points of positive defect with fewer than
+five nonzero coordinates have support four and lie on the
+$2|A|$ distinct vertical rulings.
+\end{enumerate}
+\end{proposition}
+
+For another construction of the classical quintic elliptic scroll,
+by secants of an elliptic normal curve, see \cite{CH}. We derive
+the surface from the character equations. This also identifies
+the curves to be deleted and gives an integral local model.
+
+\subsection{Certificates for the primes and the curves}
+
+The rows of \code{periods11.json} are indexed by
+\[
+                 m=\sum_{i\in A}2^i+32\sum_{i\in B}2^i .
+\]
+A row gives $p$, the root $w_0$ of order eleven, the five square
+roots modulo $p$, and five ten-coordinate elements in the
+basis $(\eta_j,\theta\eta_j)$, with $\theta$ as in the proof
+of Proposition~\ref{prop:periodfields}. The smallest prime is
+$617$ and the largest is $39850427$. Here are some entries,
+with the two subsets written as integers between zero and $31$.
+\begin{equation}\label{eq:deciclabels}
+\begin{array}{r|rr|r|r}
+ p&A&B&\det(M)\bmod p&\#C(\Fp)\\\hline
+ 617&0&19&397&573\\
+ 2663&23&8&2216&2678\\
+ 64439&31&5&54343&64286\\
+ 340957&31&0&314003&341320\\
+ 636043&0&0&379771&636825\\
+ 5954873&0&31&1996556&5958325\\
+ 6118003&31&31&1473009&6117176
+\end{array}
+\end{equation}
+
+The following finite checks are in \code{decic.py}. First apply
+the period calculation of Proposition~\ref{prop:periodfields}.
+The trace form is positive definite, the quadratic generator
+is integral, and the norm of $\sum_i a_i\eta_i$ is the prime
+$1451\equiv-1\bmod 11$. Thus $K$ is CM and the sign changes
+are independent. In every row of the file the norm of each of
+the five elements is $p^5$, the determinant of the signed valuation
+matrix is $16$, the unit rank modulo $p$ is four and $M$ is
+invertible modulo $p$. In particular these are integral local
+coordinates. For example at $617$ use $w_0=418$ and square roots
+$(208,114,251,378,561)$. We get
+\[
+            M\equiv
+\begin{pmatrix}
+174&26&26&219&250\\
+88&143&62&145&523\\
+586&431&474&337&211\\
+334&576&160&450&177\\
+41&230&65&258&605
+\end{pmatrix}\pmod {617}.
+\]
+
+Next make the following tests over $\Fp$.
+\begin{enumerate}
+\item For each $i$ delete row and column $i$ of $M$. The four
+pairs for this principal block are pairwise complementary,
+and the discriminant of $T$ in~\eqref{eq:T} is nonzero. Record
+the squares. Do the same for $M^{-1}$. The two lists reproduce
+the index $m$ exactly. For example at $617$ the two rows
+of discriminants are
+\[
+              (439,492,556,182,254),\qquad (434,305,435,378,568).
+\]
+The computation also uses the binary quadratic on the pencil
+of bivectors as an independent test of both square classes
+at each index.
+
+\item In $H_i$ use three homogeneous coordinates $X$. Restrict
+the four rows other than $i$ of the matrix
+\begin{equation}\label{eq:scrollmatrix}
+               D(x)=\diag(x)M-\diag(Mx)
+\end{equation}
+by substituting $x=x(X)\in H_i$. Express the columns in a
+basis beginning with the chosen basis of $H_i$. The signed maximal
+minors are a common cubic $f_i(X)$ times $(X,0,0)$.
+The products of the three partial derivatives of $f_i$ by
+the six quadratic monomials have rank $15$ in degree four.
+Thus $f_i=0$ is smooth even over the algebraic closure.
+Indeed a common zero of the partials would annihilate all
+quartics.
+
+\item Each $H_i\cap H_j$ for $i\ne j$ has dimension one,
+with generator $x_{ij}$. No such generator belongs to any
+third $H_l$. The ten kernels of $D(x_{ij})$ have dimension two
+and are distinct. Neither coordinate of any $L_l$ vanishes
+identically on any of these kernels.
+\end{enumerate}
+For the cubic computation, the cofactor column must lie in the
+kernel of the four rows, which already contains $(X,0,0)$.
+When one maximal minor is nonzero over the fraction field these
+vectors are proportional, and the common factor is polynomial
+by coprimality of the coordinates. If all vanish take the zero
+cubic, which fails the test. The same calculation with $\Zp$
+coefficients gives integral cubics reducing to those tested.
+Bases can be lifted by unit minors.
+
+To compute the last column of~\eqref{eq:deciclabels}, project the
+cubic in $H_i$ from $[x_{ij}]$. In coordinates with this point
+first, the polynomial has degree at most two in its first
+variable. The residual intersection on each line of the pencil
+is a binary quadratic. Sum one plus the quadratic character of
+its discriminant over the projective line, using character zero at
+zero. Each other point is counted once, and the center itself
+once on the tangent, including at a flex. We use two different
+cubics for each count.
+
+\subsection{From the cubic to the surface}
+
+\begin{proof}[Proof of Proposition~\ref{prop:scroll}]
+All computations of ranks in this proof can be made over the
+algebraic closure of the residue or fraction field. The unit
+minor tests, including those in degree four for the cubics,
+give both conclusions. We explain also the scheme structures
+over $\Zp$ for use in counting.
+
+Let $C$ be the locus in $\operatorname{Gr}(2,5)$ of the two-spaces
+$P$ with $\rk(L_i|_P)\le1$ for all five indices. These are linear
+equations in the Pl\"ucker coordinates. For each $i$ there are
+inverse morphisms
+\begin{equation}\label{eq:cubicplane}
+ C\longleftrightarrow \{f_i=0\}\subset\PP(H_i),
+ \qquad
+ P\longmapsto \PP(P\cap H_i),\qquad [x]\longmapsto\ker D(x).
+\end{equation}
+To see this, each $P$ meets $H_i$ nontrivially. Every point of
+that intersection annihilates the cofactors since $\ker D(x)$
+contains $P$. Containment $P\subset H_i$ is impossible since a
+smooth plane cubic contains no line. Hence $L_i$ on every $P$
+has rank one. Conversely, on the cubic the four rows have rank
+exactly three. At rank at most two every derivative of every
+maximal minor would vanish, contradicting smoothness on any chart
+with some $X_j$ a unit. Thus the kernel has rank two, contains
+$x$ and is thin by the exterior equations. These constructions
+work in families: the asserted ranks have unit minors locally,
+and the next minors vanish identically by the defining equations.
+They give subbundles and are inverse by inclusion and equal rank
+on the fibres. The curve is smooth of genus one. For a rational
+point use any $[x_{ij}]$ on the $i$th model, with the pair
+intersection taken over $\Zp$.
+
+No two rulings can meet. Otherwise for their common point $[x]$
+the space $\ker D(x)$ has dimension at least three, so the
+two-spaces through $x$ in this kernel contain a Pl\"ucker line.
+Indeed after fixing $x$ one may vary the other basis vector in
+a pencil modulo $x$. This gives a line in $C$, impossible by
+genus one and geometric irreducibility. It follows likewise that
+the kernel at every point of a ruling has dimension exactly two.
+
+In $\PP^4$ let $S$ be defined by the minors for $\rk D(x)\le3$.
+Every point of $S$ gives a thin two-space through it by taking a
+second kernel vector. Thus $\rk D(x)=3$ on $S$. As above, the
+kernel construction gives an inverse to the projection of the
+projective bundle of lines in the tautological two-space on $C$.
+In particular $S$ is smooth over $\Zp$ of relative dimension two.
+Its sections cut out by the vanishing of $L_i x$ are precisely
+the plane cubics of~\eqref{eq:cubicplane}. The intersection
+is scheme-theoretic since on a ruling the restriction has
+rank one. At a pair intersection the tangent lines of the two
+cubics are distinct, since even their ambient planes meet in
+just that point. The last finite test above gives the other
+intersection assertions.
+
+The local image line of $P$ gives a morphism $C\to\PP^1$ for
+each $i$. Its vertical fibre is obtained by solving four pairs
+on $x_i=0$, that is, by deleting row and column $i$ of $M$.
+In the normal form~\eqref{eq:four} a thin two-space must be
+a product of its first two image lines, since the two maps are
+jointly invertible. The third map makes the lines equal,
+and the fourth requires an eigenline. These equations on the
+two projective lines give two reduced points for distinct
+eigenvalues. This also proves the fibre assertion as schemes,
+since the product construction works in families. Thus the
+morphism has degree two and is unramified there. Its horizontal
+fibre is given by the same calculation with $M^{-1}$, by changing
+coordinates to $Mx$ and exchanging the two entries of all maps.
+The discriminants are units, so simple roots and the two
+possible splitting types lift by Hensel's lemma.
+
+For degree, the hyperplane $x_i=0$ cuts the cubic section and
+the two geometric vertical rulings. Indeed locally $x_i$ on a
+ruling is a primitive linear form on the two-space times the
+first coordinate of its local image line. The preceding fibre
+computation gives multiplicity one. The degree is therefore
+$3+2=5$.
+
+By Theorems~\ref{thm:A} and~\ref{thm:C} and the two ranks, the
+positive locus is in the minus space and its closure is exactly
+$S(\Qp)$. At a point of $S$, the whole ruling gives the exact
+fibre in vector coordinates unless a local restriction vanishes.
+In that case the fibre is a line of vectors since the vanishing
+on a two-space imposes one nonzero linear equation. This proves
+the defect assertions. In particular a positive point with
+$x_i=0$ must have the entire ruling vertical at $i$. Every
+ruling contains positive points since at most five points have
+been removed over an infinite field.
+
+Finally, no single ruling can be vertical or horizontal at two
+different indices. This uses one last unit minor test. Impose
+one of $x_i=0,(Mx)_i=0$ and one of $x_j=0,(Mx)_j=0$, for
+$i\ne j$. This leaves three dimensions. On their second
+exterior power the other three pairs give three independent
+linear forms. To check the determinant choose a basis $u,v,w$
+of the remaining space and in each remaining row $l$ take the
+three determinants of the pairs among $L_l u,L_l v,L_l w$.
+The $40$ determinants of order three are all units at every
+listed prime. This excludes any nonzero bivector of a two-space
+there, and proves the last assertion.
+\end{proof}
+
+There is a Galois counterpart to the two lists if we assume Log.
+By Theorem~\ref{thm:D}, $M$ is then independent over $F_*$.
+The ten quadratic splitting fields are jointly of degree $2^{10}$
+over $F_*(M)$. Indeed, vertical conditions use the five supports
+of size four in Proposition~\ref{prop:product}. Horizontal conditions
+use the full support with one slope fixed at zero. In both cases
+$r=2$ and $z=0$ in that proposition. No additional coordinate
+vanishes identically on one of the rulings, by the last determinant
+test. Thus each variable slope is recovered from the ruling and
+conversely the ruling is the kernel in the given coordinates.
+These are ten distinct prescriptions. The geometric Galois statement
+does not imply a distribution of the splitting types over $\Qp$ as
+$p$ varies. The $1024$ outcomes here were obtained by direct
+calculation.
+
+For the logarithm question of Corollary~\ref{cor:fivefields} in this
+field, the only degree-ten subfields giving any information about
+$R$ over $F_{\le9}$ are the five conjugates of $K$. Indeed the
+degree-five action admits no partition into pairs. Under Log,
+exactly the four-element subsets obtained by omitting an index
+of $A$ give a positive direction over an algebraic extension of
+their supplied field inside $\Qp$. This follows from
+\eqref{eq:confine} and the vertical test. The least number is five
+at $617$ and four at $2663$. By~\eqref{eq:withinU} this answer
+persists for cost zero under the numerical inequality in Exp.
+At $617$ every positive direction still has ordinary degree
+of transcendence at least two over \emph{each} field supplied
+by four conjugates, with the same bound for exponential cost
+under the respective hypotheses, by Proposition~\ref{prop:offU}.
+
+\subsection{The order of the coinvariants in every cyclic layer}
+\label{sec:scrollorder}
+
+The following formulas are unconditional for the same $1024$
+primes. Use $C'(E)$ as in Section~\ref{sec:class}. For $r\ge1$
+consider cyclic extensions $E/K$ of degree $p^r$, unramified away
+from $p$, and put $B_r=C'(E)_{\Gal(E/K)}$. Use $\eta=1$ for
+all such extensions and $\eta=0$ for just the anticyclotomic ones,
+that is, those on which complex conjugation acts by inversion.
+Let $N=\#C(\Fp)$.
+
+\begin{proposition}\label{prop:ellcount}
+Each $B_r$ is cyclic of order at most $p^r$. In either family the
+number attaining this order is
+\begin{equation}\label{eq:ellmax}
+                    p^{2(r-1)}\big((p-4)N+10\big).
+\end{equation}
+For instance the count is $351259\cdot617^{2(r-1)}$ at $617$.
+For $1\le m\le r$, set $L=r-m$ and use the sums
+\begin{align*}
+ P_\eta(L)&=(p-1)\sum_{e=1}^L p^{-(2+\eta)e},\\
+ D_\eta(L)&=(p-1)^2\sum_{e,f=1}^L
+                           p^{-2(e+f)-\eta\max(e,f)},\\
+ J_m(L)&=(p-1)\sum_{e=1}^L p^{-3e}
+ \left[p+(p-1)\min(e-1,m-2)\vphantom{\sum_{b=1}^{L-e}}\right.\\[-3pt]
+ &\hspace{75pt}\left.{}+
+       [e\ge m]\left(p-2+2(p-1)\sum_{b=1}^{L-e}p^{-2b}\right)\right].
+\end{align*}
+Then the number with $|B_r|\ge p^m$ is
+\begin{equation}\label{eq:ellcounts}
+\begin{aligned}
+ p^{2(r-1)+(2+\eta)L}\big[&
+           (p-4)N+10+(5N-20)P_\eta(L)\\
+        &{}+10D_\eta(L)+2\eta |B|\big(J_m(L)-P_1(L)\big)\big].
+\end{aligned}
+\end{equation}
+Here $B$ is the subset of horizontal indices in
+Proposition~\ref{prop:scroll}. As before, $C'(E)$ vanishes
+exactly when $B_r$ vanishes.
+\end{proposition}
+
+\begin{proof}
+\secmark{An integral character lattice.}
+By the basis and relative discriminant calculation in the period
+construction we have $|\operatorname{disc}(K)|\le11^8\cdot1451$.
+Indeed the period basis has discriminant $11^4$, and the relative
+basis $1,\theta$ has discriminant $-\sum_i a_i\eta_i$.
+The Minkowski ideal bound is less than $680$ using $\pi>3.14$.
+There are at most $349$ integral ideals of norm below $680$.
+For this upper bound start with the unit ideal. At $\ell=11$
+allow two primes of norm $11$, at each $\ell\equiv\pm1\bmod11$
+ten of norm $\ell$, and at each remaining prime two of norm
+$\ell^5$. This follows by splitting in the real field and allowing
+complete splitting in the quadratic step. A single prime of
+twice the residue degree is dominated by these counts at every
+exponent. For each allowed prime ideal of norm $q$ add the current
+count at $j$ to that at $qj$, in increasing order for $qj<680$.
+The final sum is $349$.
+
+Thus every prime here exceeds the class number. As in the proof
+of Lemma~\ref{lem:finite}, the unit minor of rank four gives a free
+abelian pro-$p$ quotient of rank six and all characters over
+$D_r=\Z/p^r\Z$ are obtained by reduction. More precisely this is
+the full maximal abelian pro-$p$ group unramified away from $p$.
+Using $-\log_p/p$ in the local basis, the two restrictions are
+\[
+                 (a\pm x_i,\ \pm(Mx)_i)
+\]
+with $(a,x)$ primitive, modulo scaling by a unit. Anticyclotomic
+characters have $a=0$, since $2$ is a unit. Formula~\eqref{eq:fingenus}
+and the vanishing equivalence carry over with six coordinates in
+place of five.
+
+\smallskip
+\secmark{Cyclicity and the order test.}
+For a second character $(b,y)$ in the localization formula we
+obtain $ay=bx$ and $D(x)y=0$ by the two exterior equations and
+invertibility of $M$. A unit $a$ gives no nonzero class. Otherwise
+normalize $x$ on one unit coordinate and subtract a multiple of
+$(a,x)$ to make the corresponding coordinate of $y$ zero. Then
+$b=0$ and $ay=0$. Modulo $p$ the matrix $D(x)$ has rank at
+least three, also on the complement of $x$ given by the chosen zero
+coordinate. Solving at a unit minor expresses $y$ in terms of
+at most one scalar. Thus the dual embeds in $D_r$ and the group
+is cyclic. For an element of order $p^m$ we must have
+\[
+         a\equiv0\bmod p^m,\qquad
+         y=p^{r-m}y',\qquad
+         y'\text{ primitive modulo }p^m .
+\]
+Then $x,y'$ are independent modulo $p$ and
+$D(x)y'=0\bmod p^m$. Thus $x$ is on the surface $S$ modulo
+$p^m$ and together the vectors generate the unique ruling
+through $x$ there. Conversely, given these conditions on $a,x$,
+take any such second vector. Its local proportionalities after
+multiplication by $p^{r-m}$ are automatic at indices with
+$L_i x$ primitive. The remaining indices require a more precise
+test.
+
+\smallskip
+\secmark{Coordinates at the omitted sections.}
+Fix the reduction of $[x]$ on $S$. Let $I$ be the set with
+$L_i x=0\bmod p$. Its size is zero, one or two. Work in the
+affine four-space with the chosen normalization. Choose three
+independent rows of $D(x)$ modulo $p$ and solve them for $y'$
+with the specified zero coordinate and one more coordinate
+normalized to one. The resulting regular vector $y'(x)$ on
+this residue class is defined by a unit minor. For each of the
+two remaining rows take the determinant of $L_i x,L_i y'(x)$.
+These two functions cut out $S$ and have independent differentials
+modulo $p$, by elimination at the minor and smoothness. They
+include the rows for $I$, which were zero in the reduction.
+We use these two functions, up to unit multiples, as the normal
+coordinates. They must belong to $p^m D_r$.
+
+For each $i\in I$ the vector $L_i y'(x)$ is primitive, since the
+ruling has nonzero local line. If its second component is a unit
+call its line $(c_i,1)$, and put
+\[
+           t_i=(Mx)_i,\qquad z_i=x_i-c_i t_i .
+\]
+Here $z_i$ is the normal coordinate for row $i$. The $t_i$ give
+one or two coordinates along the surface since they cut out
+the smooth sections transversely. Complete to two such coordinates
+if needed. When the second component is a nonunit, we are above
+one of the horizontal points for that index. Then $I=\{i\}$ by
+the pair test. Write the line as $(1,u)$, and take
+\[
+              t=x_i,\qquad z=(Mx)_i-ut .
+\]
+In this case use $t,u$ as the surface coordinates. Indeed $t$
+cuts the section there and $u$ varies with unit derivative along
+the section by the unramified horizontal fibre calculation.
+Both have residue zero. Thus in all cases the four coordinates
+give a bijection on lifts in the residue class, at every precision,
+by successive linear lifting with invertible derivative. They
+are independent of the extra parameter $a$.
+
+\smallskip
+\secmark{Counting the lifts.}
+There are $p^{2(r-1)+(2+\eta)L}$ lifts per surface point
+before imposing the local span conditions at $I$. The two surface
+coordinates have $r-1$ free digits each. Each normal coordinate
+has $L$ and, if $\eta=1$, so does $a$. We now give the fraction
+surviving in each case. Use $\nu$ for the valuation truncated at
+$r$, or equivalently take independent Haar lifts of the coordinates
+to their indicated balls and only test congruences through $r$.
+
+At a row in $I$ the condition is that the primitive local line
+of $y'(x)$, scaled by $p^L$, be in the span of each of the
+two original local pairs. In a basis beginning with a generator
+of the line, write the original pair as $(v,w)$. This condition
+is exactly
+\[
+                     e=\nu(v)\le L,\qquad \nu(w)\ge m+e .
+\]
+Indeed a multiplier taking $v$ to $p^L$ must have depth $L-e$,
+and conversely one of that depth exists and kills $w$.
+If the second component of $L_i y'(x)$ is a unit, take $v=t_i$
+for both signs after rescaling. The two other components are
+$z_i\pm a$. Thus the tests are
+\[
+              e_i=\nu(t_i)\le L,\qquad
+              \nu(z_i),\nu(a)\ge m+e_i.
+\]
+Each $e_i\ge1$ occurs with probability $(p-1)p^{-e_i}$.
+Divisibility of the normal costs a further factor $p^{-e_i}$,
+and the shared $a$ costs $p^{-\eta\max_i e_i}$.
+This gives $P_\eta$ for a single point and $D_\eta$ for a
+crossing of two sections. For $\eta=0$ the same single-point
+fraction holds even in the horizontal chart.
+
+It remains to count in that chart for $\eta=1$. We require
+\begin{equation}\label{eq:horiz}
+  e_\pm=\nu(t\pm a)\le L,\qquad
+                  z\equiv\pm ua\pmod {p^{m+e_\pm}}.
+\end{equation}
+With $j=\nu(a)$ and $e=\min(e_+,e_-)$ the two congruences are
+compatible exactly for $\nu(u)+j\ge m+e$. If compatible, the
+fraction for $z$ is $p^{-\max(e_+,e_-)}$.
+
+First take $\nu(t)<j$. Then $e_+=e_-=e=\nu(t)$. Write $j=m+h$.
+For fixed $e\le L$ the fraction over $a,u$, including the
+restriction $j>e$, is
+\[
+ (1-p^{-1})\sum_{h\ge\max(0,e-m+1)}
+     p^{-h-\max(0,e-1-h)}
+       =p^{-e}\big[p+(p-1)\min(e-1,m-2)\big].
+\]
+This follows by breaking at $h=e-1$, and includes $m=1$.
+Here $j$ is untruncated on the Haar lifts. Multiply by
+$(p-1)p^{-2e}$ for $t,z$.
+
+Now take $\nu(t)\ge j$. Then $e=j\ge m$ and $u$ must be in
+$p^m\Zp$. The combined fraction for $a,u$ at $j=e$ is
+$(p-1)p^{-e}$. Conditional on this $a$, the fraction of $t$
+in $p\Zp$ giving both depths $e$ is $(p-2)p^{-e}$: of the
+$p$ possibilities at digit $e$ exclude two. For maximum depth
+$e+b$ with $b>0$ the fraction is $2(p-1)p^{-e-b}$ by proximity
+to either $a$ or $-a$. Including the factor for $z$ and summing
+through $e+b=L$ gives exactly the rest of $J_m$.
+
+There are $(p+1)N$ points on the reduced surface. Of these,
+ten are double points of the deleted divisor, and $5N-20$
+lie on just one section, including $2|B|$ in the horizontal
+case for that section. The other $(p-4)N+10$ have no local
+test left. This proves~\eqref{eq:ellcounts}. Taking $m=r$
+gives~\eqref{eq:ellmax}.
+\end{proof}
+
+For example, at $p=617$ the coefficient of the horizontal
+correction is six in the full family, although there is no
+vertical ruling. For $r=2,m=1$ we have
+\[
+        J_1(1)-P_1(1)=(p-1)(p-2)/p^3 .
+\]
+Thus the order counts at just two depths in the full family
+recover both $N$ and $|B|$. The anticyclotomic counts alone
+use only $N$ and $p$. In~\eqref{eq:ellmax} those rulings
+that have a zero unit coordinate contribute exactly
+$2|A|(p-4)p^{r-1}$ layers if we require the coordinate to
+vanish modulo $p^r$. Indeed the ruling itself must have that
+vertical image modulo $p^r$, by primitivity of all the
+restrictions. The vertical fibres are simple, so there is just
+one lift through each such residue ruling. Its five omitted
+points have distinct reductions by the pair test.
+
+The local tests also describe individual towers. Fix a primitive
+integral character giving at least one nontrivial $B_r$. Its
+reduction is on the surface and we can take the same regular
+functions $y'(x)$ at all precisions. Write $e$ for the largest
+depth of the first components $v$ at the omitted indices in the
+above adapted bases, using zero for the empty set. This is finite
+because one test has succeeded. The remaining conditions on $m$
+are just upper bounds independent of $r$: the depth of $a$, the
+depths of the two normals, and the depths of the corresponding
+$w$ minus those of $v$. Write $n$ for the minimum of these
+bounds, allowing infinity. Consequently
+\[
+                   |B_r|=p^{\min(n,\max(0,r-e))}.
+\]
+By~\eqref{eq:project} the infinite coinvariants are procyclic,
+of order $p^n$ if $n$ is finite and isomorphic to $\Zp$
+otherwise. All $e\ge0$ and all positive $n$, including infinity,
+occur already with $a=0$. Use a point off the sections for
+$e=0$ or a simple point of a section outside the horizontal case
+for $e>0$. Both kinds exist, for instance since the ten distinct
+rulings through the pair intersections give $N\ge10$. In the
+latter chart take $\nu(t_i)=e$, put the associated normal equal
+to zero and choose the other normal of depth $n$. In the former
+chart set one normal to zero and take the other of depth $n$.

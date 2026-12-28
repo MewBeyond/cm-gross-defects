@@ -1,0 +1,200 @@
+\section{Rational points with prescribed support}\label{sec:rational}
+
+The construction in Section~\ref{sec:prescribed} gives a precise
+geometric condition. Its last field embedding can fail over $\Qp$.
+We now give a sufficient size condition over the original field.
+It works by solving a sequence of square linear systems. In
+particular, it yields rational functions in the entries of $R$.
+
+Let $E$ be a field of characteristic zero, $F\subset E$ a subfield,
+and $R$ a $d$ by $d$ matrix with entries algebraically independent
+over $F$. Use the signed model over $E$. As before, $I,Z$ are
+disjoint sets of sizes $s,z$. Put $J=I\cup Z$. For integers $e$
+and $j,f\ge0$ set
+\[
+ B(e,j,f)=(e+j-1)(2^j-1)+j+2^j f .
+\]
+We use this with $j=0$ or $e+j\ge1$. In particular $B(e,0,f)=f$.
+
+\begin{proposition}\label{prop:rational}
+Choose nonnegative integers $\ell,r$ such that either
+$r>0$ and $\ell<z+r$, or $r=0$ and $\ell>z$. Put
+\begin{equation}\label{eq:rational}
+ k=\max(r,\ell-z),\qquad w=\max(r,\ell+z),\qquad
+ m=B\bigl(z,\ell,B(z-\ell,r,0)\bigr).
+\end{equation}
+If $s\ge m$, there is a $k$-dimensional minus space $H$ over $E$
+with the following property. Off at most $d-z$ proper hyperplanes,
+every $x\in H$ has support $I$, silent set $Z$, defect $k-1$ and
+wedge nullity $w$. Its exact fibre is $H$ in minus coordinates.
+The slopes may be fixed in advance in $F$ at any $s-m$ positions
+of $I$.
+\end{proposition}
+
+The choice covers every pair $k,t$ in~\eqref{eq:prescribed} if the
+support is large enough. Here $w=t+z$. If $t=\max(k-z,0)$ take
+$(\ell,r)=(0,k)$. Otherwise take $(t,0)$ when $t=k+z$, and
+$(t,k)$ in the remaining cases. For the least wedge nullity the
+condition becomes
+\begin{equation}\label{eq:onebound}
+             s\ge (k+z-1)(2^k-1)+k .
+\end{equation}
+For example with one silent pair and $k=2$, the sufficient support
+sizes for $w=2,3,4$ are respectively $8,16,24$.
+
+\subsection{Replacing a column}
+
+Initially subtract the prescribed slopes on the diagonal, leaving
+other entries unchanged. The resulting matrix still has independent
+entries over $F$, by translation. During the construction let $M$
+denote the current matrix. Suppose that its rectangle on rows
+$\mathcal A$ and columns $\mathcal C$ is independent. There are
+constrained rows $V\subseteq\mathcal A$, available columns
+$U\subseteq\mathcal C$ and disjoint index sets $G,Q\subseteq V\cap U$
+such that
+\begin{equation}\label{eq:group}
+        |G|=|Q|+|V|-|U|+1>0 .
+\end{equation}
+We choose the diagonal on $G$ now, leaving $Q$ for later. Fix
+$p_0\in G$, put $W=U\setminus Q$, $T=V\setminus G$, and solve
+\[
+       v_{p_0}=1,\qquad v_{W^c}=0,\qquad (Mv)_T=0 .
+\]
+The remaining square matrix on $T$ and $W\setminus\{p_0\}$ is
+invertible by independence. This includes an empty system.
+
+Put $u=Mv$. Replace column $p_0$ of the independent rectangle by
+the list
+\[
+      (v_j)_{j\in W\setminus\{p_0\}},\qquad
+      (u_i)_{i\in\mathcal A\setminus T}.
+\]
+There are $|\mathcal A|$ entries. They recover the old column by
+\begin{equation}\label{eq:pivotback}
+        M_{i,p_0}=u_i-\sum_{j\in W\setminus\{p_0\}} M_{ij}v_j .
+\end{equation}
+Thus the new list and the retained entries are jointly algebraically
+independent. In particular every $v_i$ on $W$ is nonzero and
+$u_i\ne0$ on the external rows $\mathcal A\setminus V$.
+
+For $i\in G$ put $\lambda_i=u_i/v_i$ and subtract this number
+from $M_{ii}$. The shortened rectangle with column $p_0$ removed
+is still independent. Indeed in the list above replace $u_i$ by
+$\lambda_i$ on $G$. Both this replacement and the diagonal
+subtraction can be undone using the new list. The same reasoning
+retains independence with any earlier recorded lists. The new
+matrix kills $v$ on $V$, and all further changes to the diagonal
+on $Q$ preserve this relation. In particular column $p_0$ can be
+deleted when computing column rank on any subset of $V$.
+
+\subsection{Keeping enough positions for later steps}
+
+In a sequence of $j$ such steps keep $V$ fixed and delete each pivot
+from $U$ and $\mathcal C$. Write $e$ for the initial $|V|-|U|$.
+Plan the blocks in reverse order, leaving $f$ positions after the
+last step. At step $a$ in forward order, $1\le a\le j$, the
+required block size is the number of positions still to be used
+after that step, including the $f$ reserved positions, plus $e+a$.
+All block sizes are positive if $e+j\ge1$, since at least $j-a$
+positions are needed after step $a$. The total number required is
+\[
+                   2^j f+\sum_{a=1}^j2^{a-1}(e+a)=B(e,j,f).
+\]
+Choose the blocks from the variable positions. A new pivot belongs
+to the reserved set of every previous step. The matrix of the
+successive vectors on all pivot coordinates is therefore the
+identity. Earlier coordinates have been deleted and later ones
+are set to zero.
+
+\begin{proof}[Proof of Proposition~\ref{prop:rational}]
+Perform $\ell$ steps on the transpose with $V=J$ and $U=I$, starting
+with the whole matrix as the independent rectangle. Leave
+$f=B(z-\ell,r,0)$ diagonal positions. In the original orientation
+the deleted pivots form a set $T_0\subset I$ of $\ell$ rows.
+These rows are combinations of the other rows on columns $J$.
+The relations persist under every change at the reserved positions.
+
+Return to the original orientation. Perform $r$ steps with
+$V=J\setminus T_0$, $U=I$ and the independent rectangle obtained
+by deleting just the rows $T_0$. The initial excess of rows is now
+$z-\ell$. Write $P_0$ for the $r$ deleted columns and $N$ for
+the final matrix. Each right relation holds on all of $J$, since
+it is supported on $I$ and the rows $T_0$ are redundant there.
+Consequently both rectangles in~\eqref{eq:twokernels} have their
+ranks unchanged upon deleting the pivot rows and columns. All
+remaining entries are independent. Hence
+\[
+ \begin{aligned}
+ \rk N_{J,I}&=\min(s+z-\ell,s-r)=s-k,\\
+ \rk N_{I,J}&=\min(s-\ell,s+z-r)=s+z-w .
+ \end{aligned}
+\]
+Define $H$ by $x_{I^c}=0$ and $(Nx)_J=0$. Its dimension is $k$.
+
+When $r>0$, the $r=k$ normalized right vectors give a basis of $H$.
+The last vector is nonzero at every nonpivot in $I$, and each pivot
+is detected by its basis vector. Every row outside $J$ is nonzero
+on the last vector. If $r=0$, the remaining equations have
+$s-k<s$ independent rows. One can set any $k$ coordinates equal
+to one and solve for the others. Each solved coordinate is nonzero
+by replacing one of the fixed columns by the solved coordinates
+as in~\eqref{eq:pivotback}. The same replacement records the
+external row values, which are again nonzero.
+
+It follows that the $s$ equations $x_i=0$ on $I$ and the $d-s-z$
+equations $(Nx)_i=0$ outside $J$ cut out proper hyperplanes of $H$.
+Their union cannot cover $H$ over an infinite field. At every point
+off this union the given diagonal entries are the actual slopes,
+since $N$ is $R$ minus those entries on $I$. The support and silent
+set are as asserted. The two rank calculations and
+\eqref{eq:twokernels} finish the proof.
+\end{proof}
+
+One can take the sum of the normalized basis vectors when $r>0$.
+At every nonpivot the last vector contributes a new independent
+entry to the sum, and the same holds for every external row value.
+Replacing these last entries by the sums preserves independence.
+For $r=0$ use the solution with $k$ fixed ones above. Thus in both
+cases there is a marked point with
+\[
+       \tau_F(\lambda)=m,\qquad \tau_F([x])=s-k,\qquad
+       \tau_F(\lambda,[x])=m+s-k .
+\]
+All constructions use rational operations in the input field.
+
+\subsection{Consequences for extensions and matrix completion}
+
+Under the assumptions of Theorem~\ref{thm:D}, apply
+Proposition~\ref{prop:largefield} and take $E=\Qp$, $F=F_*$.
+In particular, if $s\ge1+(k-1)2^k$, every prescribed support of
+size $s$ carries an open part of a projective $(k-1)$-space of
+defect exactly $k-1$, with no prime over $p$ splitting completely
+in the tower. Primes outside the support have nonzero second
+coordinate there. Taking $k>1$ gives exceptional directions even
+within the finitely split locus of \cite{Kat}. The construction
+of Theorem~\ref{thm:B} remains valid without logarithmic independence.
+
+For ordinary square completion use $I$ equal to the whole index set,
+$z=\ell=0$, $r=k$. Only the off-diagonal entries need to be given.
+The preceding construction gave the $s-m$ surplus positions fixed \emph{slopes}, leaving their
+completed diagonal entries variable with the input. To obtain a
+section using only off-diagonal data, first work in all $s^2$ formal
+entries. The output diagonal is independent of the input diagonal
+at every variable position. In fact rows in $G$ are omitted from
+the solve, while at future positions the variable multiplies zero.
+After subtraction the new diagonal entry at $i\in G$ is
+$-\sum_{j\ne i} M_{ij}v_j/v_i$. Thus all variable diagonal
+indeterminates can be omitted. The remaining $s-m$ inputs can be
+specialized to suitable constants in the infinite base field while
+preserving a nonzero product of all denominators and a rank minor.
+This gives a rational completion of exact corank $k$ on a nonempty
+Zariski open set of off-diagonal data.
+
+For the real missing-diagonal problem, \cite[Proposition~3.12 and
+Corollary~3.14]{DK} already give typical corank two in orders five
+through eight. Proposition~4.1 there gives the sufficient order
+$(4^k-1)/3$ for generic real completion to corank $k$. The bound
+$1+(k-1)2^k$ here is strictly smaller for $k\ge3$. Indeed
+$2^k-3(k-1)>4/2^k$ at three and the left side increases thereafter.
+The first three improvements give $17,49,129$ in place of
+$21,85,341$. The optimal order for higher corank is left open.

@@ -1,0 +1,178 @@
+\section{Different local lines for the same signed action}\label{sec:partner}
+
+We now compare different number fields at a common split prime.
+The fields at the first loss in Proposition~\ref{prop:firstfields}
+have an additional property. Their regulator entries determine
+exactly the same field, even with no assumption on logarithms.
+The loci of positive defect can be different.
+
+\subsection{Transport of the regulator}
+
+Let $K_1,K_2$ be CM fields of degree $2d$ with $p$ split completely
+in both. Work in the compositum $N$ of the normal closures.
+It is CM since the conjugations on the conjugate fields are
+compatible and central. Write $\rho_1,\rho_2$ for the signed
+representations of $G=\Gal(N/\Q)$ in the bases of chosen differences
+of embeddings. Suppose a rational matrix $S$ satisfies
+\[
+                    \rho_1(g) S=S\rho_2(g)\qquad(g\in G).
+\]
+
+\begin{lemma}\label{lem:transport}
+For the same ordering and signs as in the two representations,
+\[
+                             R_1 S=S R_2 .
+\]
+No logarithmic independence is needed.
+\end{lemma}
+\begin{proof}
+Take a common ideal exponent for the two fields in~\eqref{eq:R}.
+By~\eqref{eq:val}, each entry of $R_1 S-S R_2$, after multiplication
+by a positive integer, is the logarithm of a product with all
+valuations zero. At the archimedean places its absolute value is
+one. It is torsion by the argument in Lemma~\ref{lem:groupalg}.
+\end{proof}
+
+This applies to any two fields in Proposition~\ref{prop:firstfields}.
+In fact the signed basis vectors of the corresponding orbit give the
+columns of an invertible $S$. These fields split completely at $p$
+since $N$ does. The choice of a sign and labeling is important for
+the matrix identity. Multiplying by a signed permutation amounts
+only to changing that choice.
+
+\subsection{Splitting fields after a change of basis}
+
+We record a distinction between recovering the matrix and
+recovering the individual exceptional subspaces. Take $d=r^2$,
+$r\ge2$. For an operator $M$ on $F^d$, consider the $r$-planes
+on which the restrictions $x\mapsto(x_i,(Mx)_i)$ have rank at
+most one for every $i$. The field of a plane means its field in
+the Grassmannian, given by ratios of Pl\"ucker coordinates.
+
+\begin{proposition}\label{prop:bases}
+Let $R$ have independent entries over a field $F$ of characteristic
+zero. Take finitely many $S_j\in\operatorname{GL}_d(F)$, distinct
+modulo right multiplication by monomial matrices. For each
+$S_j^{-1} R S_j$ take the splitting field over $F(R)$ of the
+above planes. The Galois group of their compositum is the product
+of one $S_{b_{r,0}}$ for each $j$.
+
+In particular, under Log, the fields of
+Proposition~\ref{prop:firstfields} up to isomorphism give such
+a product over $F_{\le 2d-1}(R)$. The regulator field over this
+base of smaller logarithms is the same for every one of them.
+\end{proposition}
+\begin{proof}
+With every slope free, Proposition~\ref{prop:product} gives
+the single factor. Here also the plane problem has no extra
+solutions. If some coordinate vanishes on the plane, retain the
+other $d-j$ coordinates after deleting all $j>0$ such positions.
+On the surviving positions all slopes are defined, giving the
+excluded problem at infinity from Section~\ref{sec:fields}.
+Thus the plane and the slopes recover one another.
+
+In matrix space, the vector space of translations preserving
+the branch hypersurface $\mathcal D$ in Section~\ref{sec:fields}
+is exactly the diagonal space. Indeed translations preserving
+a closed set form a vector space in characteristic zero, by
+iteration and Zariski closure. The free diagonal is contained in
+it. The hypersurface is preserved by separate row and column
+scalings, by scaling each slope by the product of the two
+corresponding factors. The translation space is therefore a sum
+of individual coordinate lines. One can project to a row and then
+a column by subtracting the original matrix from its rescaling.
+No off-diagonal coordinate line occurs, by~\eqref{eq:normal}.
+
+After the indicated changes of basis the translation spaces
+are the conjugates of the diagonal space. These are distinct
+since its normalizer permutes the simultaneous eigenlines.
+So the branch hypersurfaces are distinct. The other possible
+divisors from the compactification come from deleting at least
+one row and column and, before changing basis, are invariant
+under the $2d-1$ translations on that row and column. A component
+is itself invariant since the translation group is connected.
+Such a divisor cannot equal any of our branch hypersurfaces,
+whose translation spaces have dimension $d$. Smaller ranks
+have higher codimension. A loop at a general point of each
+chosen branch thus gives a transposition supported on that
+factor alone. Conjugation gives the product.
+
+For the application use Corollary~\ref{cor:jump} and
+Lemma~\ref{lem:transport}. If two of the signed bases agree up
+to a monomial matrix, their vectors lie on the same lines.
+Transitivity on the lines and preservation of the two signed
+sets imply that the scale factors agree up to sign. The sets
+therefore give isomorphic fields.
+\end{proof}
+
+\subsection{The other basis in Theorem E}
+
+The real quartic of Section~\ref{sec:examples} has just one invariant
+partition into pairs. Indeed the three sums
+$\theta_i\theta_j+\theta_k\theta_l$ for the three partitions are
+the roots of
+\[
+           (Y-8)(Y^2-19Y+83).
+\]
+They are distinct and only the first is rational. For the indicated
+pair the sum and product are $4+w,3+2w$, where $w^2=w+1$.
+This follows by multiplying out the two quadratic factors
+$Y^2-(4+w)Y+3+2w$ with the two choices of $w$. Put
+$v=\alpha_i\alpha_j$ and $b=\alpha_i+\alpha_j$. Then
+\[
+ v^2=3+2w,\qquad b^2=-4-w+2v,\qquad
+ b^8+18b^6+87b^4+94b^2+29=0.
+\]
+One recovers $w=(11-(b^2+4)^2)/(2b^2+1)$ and then $v$.
+The eight signed sums and differences are distinct since the
+signs are independent. Thus $K'=\Q(b)$ is the other field in
+Proposition~\ref{prop:firstfields}. Its signed representation is
+obtained by placing $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+on each paired block. With the labels of Section~\ref{sec:examples}
+the blocks are $(1,4),(2,3)$ at $509$ and $(1,2),(3,4)$ at $1619$.
+This follows by checking the sum of products modulo the prime.
+
+\begin{example}\label{ex:partner}
+At both primes the positive locus for $K'$ is two disjoint lines,
+each missing four points, of defect one. At $1619$ transport its
+planes into the coordinates for $K$ by $S$. The four lines in the
+two closures together are pairwise disjoint.
+\end{example}
+\begin{proof}
+For clarity we give the checks in the order of
+Section~\ref{sec:four}. At $\theta'=-b^2$ the polynomials with
+ascending coefficient lists $(6,-9,1),(4,-7,1),(-1,6,-7,1)$
+give three units, each of norm one in the real quartic. In the
+table the lists in the middle are the six stack determinants in
+lexicographic order, with the same scaling as in Theorem~\ref{thm:E}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{r|rr|c|cc}
+$p$&plus&minus&stacks&$\Delta$&$\sqrt{\Delta}$\\ \hline
+509&107&506&228, 442, 93, 249, 167, 160&11&$\pm198$\\
+1619&332&901&523, 1053, 1004, 719, 1257, 1443&1070&$\pm381$
+\end{tabular}
+\end{center}
+The plus column uses the first three places. For the other columns
+apply Lemma~\ref{lem:transport} and~\eqref{eq:T}. The matrices
+$T$ are respectively
+\[
+       \begin{pmatrix}234&107\\106&153\end{pmatrix},
+       \qquad\begin{pmatrix}1178&4\\599&1489\end{pmatrix}.
+\]
+Corollary~\ref{cor:octic} and simple lifting give the assertion.
+For the last test at $1619$, take the representatives $(1,z)$
+in increasing residue order on each side and the two columns
+corresponding to $(u,v)=((1,z),0),(0,(1,z))$ in~\eqref{eq:T}.
+The four determinants of the juxtaposed frames $[X,SY]$ reduce
+to $462,1284,823,1387$. Hence the planes are complementary in
+every cross comparison. The script \code{audit/partner.py} also
+computes the regulators separately using integral generators in
+the basis $1,w,v,wv,b,wb,vb,wvb$ and compares through $p^5$.
+\end{proof}
+
+Under Log the two pairs of planes in the last example give two
+independent quadratic extensions over the common regulator field
+of Proposition~\ref{prop:bases}. The assertion about disjoint
+lines in the example itself needs no independence hypothesis.
